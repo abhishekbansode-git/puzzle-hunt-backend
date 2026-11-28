@@ -70,9 +70,31 @@ export const MASTER_STATIC_PUZZLES = [
   { puzzleId: 32, name: "Picture Rebus Puzzle", location: "SINK", aliases: ["SINK"], maxLen: 4, isStatic: true }
 ];
 
+const PRE_SORTED_DYNAMIC_ASC = [...MASTER_DYNAMIC_PUZZLES].sort((a, b) => a.maxLen - b.maxLen || a.puzzleId - b.puzzleId);
+const PRE_SORTED_DYNAMIC_DESC = [...MASTER_DYNAMIC_PUZZLES].sort((a, b) => b.maxLen - a.maxLen);
+const PRE_SORTED_POOL_DESC_LENS = PRE_SORTED_DYNAMIC_DESC.map(p => p.maxLen);
+const PRE_SORTED_POOL_ASC_LENS = PRE_SORTED_DYNAMIC_ASC.map(p => p.maxLen);
+
+const STATIC_PUZZLE_BY_KEY = new Map();
+MASTER_STATIC_PUZZLES.forEach(sp => {
+  const keys = [sp.location, ...(Array.isArray(sp.aliases) ? sp.aliases : [])];
+  keys.forEach(k => {
+    const up = String(k || '').trim().toUpperCase();
+    if (up && !STATIC_PUZZLE_BY_KEY.has(up)) {
+      STATIC_PUZZLE_BY_KEY.set(up, sp);
+    }
+  });
+});
+
 export function getLetterCount(str) {
   if (!str) return 0;
-  return String(str).replace(/[^a-zA-Z]/g, '').length;
+  let count = 0;
+  const s = String(str);
+  for (let i = 0; i < s.length; i++) {
+    const code = s.charCodeAt(i);
+    if ((code >= 65 && code <= 90) || (code >= 97 && code <= 122)) count++;
+  }
+  return count;
 }
 
 export function limitToMaxLetters(str, maxLetters) {
@@ -81,7 +103,8 @@ export function limitToMaxLetters(str, maxLetters) {
   let result = '';
   for (let i = 0; i < str.length; i++) {
     const ch = str[i];
-    if (/[a-zA-Z]/.test(ch)) {
+    const code = ch.charCodeAt(0);
+    if ((code >= 65 && code <= 90) || (code >= 97 && code <= 122)) {
       if (count >= maxLetters) break;
       count++;
     }
@@ -92,17 +115,82 @@ export function limitToMaxLetters(str, maxLetters) {
 
 export function normalizeInputClues(rawClues) {
   const source = Array.isArray(rawClues) && rawClues.length > 0 ? rawClues : DEFAULT_HUNT_CLUES;
-  return source.map((item, idx) => ({
-    location: typeof item?.location === 'string' ? item.location.replace(/[0-9]/g, '') : '',
-    placeholder: typeof item?.placeholder === 'string' && item.placeholder
-      ? item.placeholder
-      : ((DEFAULT_HUNT_CLUES[idx] && DEFAULT_HUNT_CLUES[idx].placeholder) || `Location #${idx + 1}`),
-    disabled: !!item?.disabled,
-    staticChecked: item?.staticChecked !== false,
-    selectedForHunt: !!item?.selectedForHunt,
-    maxLen: Number(item?.maxLen) || 15,
-    isStatic: !!item?.isStatic
-  }));
+  return source.map((item, idx) => {
+    const rawLoc = typeof item?.location === 'string' ? item.location : '';
+    const cleanedLoc = /[0-9]/.test(rawLoc) ? rawLoc.replace(/[0-9]/g, '') : rawLoc;
+    return {
+      location: cleanedLoc,
+      placeholder: typeof item?.placeholder === 'string' && item.placeholder
+        ? item.placeholder
+        : ((DEFAULT_HUNT_CLUES[idx] && DEFAULT_HUNT_CLUES[idx].placeholder) || `Location #${idx + 1}`),
+      disabled: !!item?.disabled,
+      staticChecked: item?.staticChecked !== false,
+      selectedForHunt: !!item?.selectedForHunt,
+      maxLen: Number(item?.maxLen) || 15,
+      isStatic: !!item?.isStatic
+    };
+  });
+}
+
+function isFeasibleDescendingZeroAlloc(wordsDesc, skipSlotIndex, poolDesc, skipPoolIdx) {
+  let needed = wordsDesc.length;
+  for (let i = 0; i < wordsDesc.length; i++) {
+    if (wordsDesc[i].slotIndex === skipSlotIndex) {
+      needed--;
+      break;
+    }
+  }
+  if (needed > poolDesc.length - 1) return false;
+
+  let pIdx = 0;
+  for (let wIdx = 0; wIdx < wordsDesc.length; wIdx++) {
+    const w = wordsDesc[wIdx];
+    if (w.slotIndex === skipSlotIndex) continue;
+    if (pIdx === skipPoolIdx) pIdx++;
+    if (poolDesc[pIdx] < w.len) return false;
+    pIdx++;
+  }
+  return true;
+}
+
+function computeAllMaxCapacitiesInPlace(huntClues) {
+  const dynamicWordsDesc = [];
+  for (let idx = 0; idx < huntClues.length; idx++) {
+    const c = huntClues[idx];
+    if (c.disabled) continue;
+    const trimmed = (c.location || '').trim();
+    if (!trimmed) continue;
+    if (STATIC_PUZZLE_BY_KEY.has(trimmed.toUpperCase())) continue;
+    const ll = getLetterCount(trimmed);
+    if (ll > 0) dynamicWordsDesc.push({ slotIndex: idx, len: ll });
+  }
+  dynamicWordsDesc.sort((a, b) => b.len - a.len);
+
+  for (let idx = 0; idx < huntClues.length; idx++) {
+    const c = huntClues[idx];
+    if (c.disabled) {
+      c.maxCap = c.maxLen || 15;
+      continue;
+    }
+    const upper = (c.location || '').trim().toUpperCase();
+    const staticMatch = STATIC_PUZZLE_BY_KEY.get(upper);
+    if (staticMatch) {
+      c.maxCap = staticMatch.maxLen;
+      continue;
+    }
+
+    let maxCap = 15;
+    for (let pIdx = 0; pIdx < PRE_SORTED_POOL_DESC_LENS.length; pIdx++) {
+      if (isFeasibleDescendingZeroAlloc(dynamicWordsDesc, idx, PRE_SORTED_POOL_DESC_LENS, pIdx)) {
+        maxCap = PRE_SORTED_POOL_DESC_LENS[pIdx];
+        break;
+      }
+    }
+    c.maxCap = maxCap;
+    if (!c.isStatic && getLetterCount(c.location) > c.maxCap) {
+      c.location = limitToMaxLetters(c.location, c.maxCap);
+    }
+  }
 }
 
 export function getMaxAvailableCapacityForSpot(huntClues, slotIndex, testValue) {
@@ -111,63 +199,43 @@ export function getMaxAvailableCapacityForSpot(huntClues, slotIndex, testValue) 
   }
 
   const locToCheck = typeof testValue === 'string' ? testValue : (huntClues[slotIndex].location || '');
-  const currentLoc = locToCheck.trim().toUpperCase();
-  const staticMatch = MASTER_STATIC_PUZZLES.find(sp =>
-    sp.location === currentLoc || (sp.aliases && sp.aliases.includes(currentLoc))
-  );
+  const staticMatch = STATIC_PUZZLE_BY_KEY.get(locToCheck.trim().toUpperCase());
   if (staticMatch) return staticMatch.maxLen;
 
-  const activeClues = huntClues.filter(c => !c.disabled);
-  const otherWords = [];
-  activeClues.forEach(c => {
-    const origIdx = huntClues.indexOf(c);
-    if (origIdx === slotIndex) return;
+  const otherWordsDesc = [];
+  for (let i = 0; i < huntClues.length; i++) {
+    const c = huntClues[i];
+    if (c.disabled || i === slotIndex) continue;
     const loc = (c.location || '').trim();
-    if (!loc) return;
-    if (MASTER_STATIC_PUZZLES.some(sp => sp.location === loc.toUpperCase() || (sp.aliases && sp.aliases.includes(loc.toUpperCase())))) return;
+    if (!loc || STATIC_PUZZLE_BY_KEY.has(loc.toUpperCase())) continue;
     const ll = getLetterCount(loc);
-    if (ll > 0) otherWords.push(ll);
-  });
-
-  function isFeasible(wordsLens, poolLens) {
-    const wSorted = [...wordsLens].sort((a, b) => b - a);
-    const pSorted = [...poolLens].sort((a, b) => b - a);
-    if (wSorted.length > pSorted.length) return false;
-    for (let i = 0; i < wSorted.length; i++) {
-      if (pSorted[i] < wSorted[i]) return false;
-    }
-    return true;
+    if (ll > 0) otherWordsDesc.push({ slotIndex: i, len: ll });
   }
+  otherWordsDesc.sort((a, b) => b.len - a.len);
 
-  const sortedPool = [...MASTER_DYNAMIC_PUZZLES].sort((a, b) => b.maxLen - a.maxLen);
-  for (let i = 0; i < sortedPool.length; i++) {
-    const cand = sortedPool[i];
-    const poolAfter = MASTER_DYNAMIC_PUZZLES.map(p => p.maxLen);
-    const removeIdx = poolAfter.indexOf(cand.maxLen);
-    if (removeIdx !== -1) poolAfter.splice(removeIdx, 1);
-    if (isFeasible(otherWords, poolAfter)) {
-      return cand.maxLen;
+  for (let i = 0; i < PRE_SORTED_POOL_DESC_LENS.length; i++) {
+    if (isFeasibleDescendingZeroAlloc(otherWordsDesc, -1, PRE_SORTED_POOL_DESC_LENS, i)) {
+      return PRE_SORTED_POOL_DESC_LENS[i];
     }
   }
   return 15;
 }
 
-export function recalculateDynamicClueMapping(rawClues) {
+export function recalculateDynamicClueMapping(rawClues, options = {}) {
   const huntClues = normalizeInputClues(rawClues);
   const activeClues = huntClues.filter(c => !c.disabled);
   if (!activeClues.length) return huntClues;
 
-  const availDynamic = MASTER_DYNAMIC_PUZZLES.map(p => ({ ...p }));
-  const availStatic = MASTER_STATIC_PUZZLES.map(p => ({ ...p }));
+  const availDynamic = [...PRE_SORTED_DYNAMIC_ASC];
+  const availStatic = [...MASTER_STATIC_PUZZLES];
   const assigned = new Map();
 
   // PREFERENCE 1: Static Puzzle Matching (Exact location or alias match)
   activeClues.forEach(c => {
     const cleanLoc = (c.location || '').trim().toUpperCase();
     if (!cleanLoc) return;
-    const sIdx = availStatic.findIndex(sp =>
-      sp.location === cleanLoc || (sp.aliases && sp.aliases.includes(cleanLoc))
-    );
+    const candidate = STATIC_PUZZLE_BY_KEY.get(cleanLoc);
+    const sIdx = candidate ? availStatic.indexOf(candidate) : -1;
     if (sIdx !== -1) {
       assigned.set(c, availStatic[sIdx]);
       c.isStatic = true;
@@ -178,16 +246,15 @@ export function recalculateDynamicClueMapping(rawClues) {
   });
 
   // PREFERENCE 2: Dynamic Puzzle Freeflow Matching
-  availDynamic.sort((a, b) => a.maxLen - b.maxLen || a.puzzleId - b.puzzleId);
-
   const wordsInfo = [];
-  activeClues.forEach(c => {
-    if (assigned.has(c)) return;
+  for (let idx = 0; idx < huntClues.length; idx++) {
+    const c = huntClues[idx];
+    if (c.disabled || assigned.has(c)) continue;
     const wlen = getLetterCount(c.location);
     if (wlen > 0) {
-      wordsInfo.push({ clue: c, len: wlen, origIndex: huntClues.indexOf(c) });
+      wordsInfo.push({ clue: c, len: wlen, origIndex: idx });
     }
-  });
+  }
 
   wordsInfo.sort((a, b) => a.len - b.len || a.origIndex - b.origIndex);
 
@@ -221,8 +288,10 @@ export function recalculateDynamicClueMapping(rawClues) {
     }
   });
 
-  // Apply assignments & compute safe public capacities
-  activeClues.forEach(c => {
+  // Apply assignments
+  for (let idx = 0; idx < huntClues.length; idx++) {
+    const c = huntClues[idx];
+    if (c.disabled) continue;
     const p = assigned.get(c);
     if (p) {
       c.puzzleId = p.puzzleId;
@@ -230,19 +299,17 @@ export function recalculateDynamicClueMapping(rawClues) {
       c.maxLen = p.maxLen;
       c.isStatic = !!p.isStatic;
     }
-    const idx = huntClues.indexOf(c);
     if (!c.placeholder || c.placeholder.includes('Missing') || c.placeholder.includes('Decoder') || c.placeholder.includes('Cipher') || c.placeholder.includes('Maze') || c.placeholder.includes('Scramble') || c.placeholder.includes('Paths')) {
       c.placeholder = (DEFAULT_HUNT_CLUES[idx] && DEFAULT_HUNT_CLUES[idx].placeholder) ? DEFAULT_HUNT_CLUES[idx].placeholder : `Location #${idx + 1}`;
     }
-  });
+  }
+
+  if (options && options.skipMaxCap) {
+    return huntClues;
+  }
 
   // Compute max available capacity for each slot & enforce letter ceiling if needed
-  huntClues.forEach((c, idx) => {
-    c.maxCap = !c.disabled ? getMaxAvailableCapacityForSpot(huntClues, idx) : (c.maxLen || 15);
-    if (!c.isStatic && getLetterCount(c.location) > c.maxCap) {
-      c.location = limitToMaxLetters(c.location, c.maxCap);
-    }
-  });
+  computeAllMaxCapacitiesInPlace(huntClues);
 
   return huntClues;
 }
