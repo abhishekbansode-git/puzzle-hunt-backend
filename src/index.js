@@ -10,6 +10,7 @@ import {
   recalculateDynamicClueMapping,
   getActiveHuntClues,
   toPublicClues,
+  getPublicSlotLimits,
   getInitialDefaultPublicState
 } from './logic-builder.js';
 import { getThemeCardBorderHtml } from './borders.js';
@@ -54,6 +55,25 @@ async function readJsonBody(request) {
   }
 }
 
+function buildPreviewItem(activeClues, idx, themeId, isAnswer, assetBaseUrl) {
+  const clueNum = idx + 1;
+  const item = activeClues[idx];
+  const locText = (item && typeof item.location === 'string') ? item.location.trim() : '';
+  const puzzleId = item ? item.puzzleId : clueNum;
+
+  const rawBorderHtml = getThemeCardBorderHtml(idx, activeClues, themeId);
+  const rawCardHtml = renderPuzzle(puzzleId, locText, isAnswer, themeId, clueNum);
+
+  return {
+    clueNum,
+    totalClues: activeClues.length,
+    maxLen: item ? item.maxLen : 15,
+    isStatic: !!(item && item.isStatic),
+    borderHtml: applyAssetBaseUrl(rawBorderHtml, assetBaseUrl),
+    cardHtml: applyAssetBaseUrl(rawCardHtml, assetBaseUrl)
+  };
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -75,7 +95,8 @@ export default {
       const activeCount = publicClues.filter(c => !c.disabled && (c.isStatic ? c.staticChecked !== false : (c.location || '').trim().length > 0)).length;
       return jsonResponse({
         clues: publicClues,
-        activeCount
+        activeCount,
+        slotLimits: getPublicSlotLimits()
       }, 200, request, env);
     }
 
@@ -87,6 +108,7 @@ export default {
 
       const inStep2Or3 = !!body.inStep2Or3;
       const includePreview = body.includePreview !== false;
+      const includeBatchPreview = body.includeBatchPreview === true;
       const themeId = parseInt(body.themeId, 10) || 1;
       const isAnswer = body.mode === 'answer';
       const assetBaseUrl = typeof body.assetBaseUrl === 'string' ? body.assetBaseUrl : '';
@@ -96,33 +118,24 @@ export default {
       const publicClues = toPublicClues(mappedClues);
 
       let preview = null;
-      if (includePreview && activeClues.length > 0) {
-        let clueNum = parseInt(body.previewClueNum, 10) || 1;
-        if (clueNum < 1) clueNum = 1;
-        if (clueNum > activeClues.length) clueNum = activeClues.length;
+      let previews = null;
 
-        const idx = clueNum - 1;
-        const item = activeClues[idx];
-        const locText = (item && typeof item.location === 'string') ? item.location.trim() : '';
-        const puzzleId = item ? item.puzzleId : (idx + 1);
-
-        const rawBorderHtml = getThemeCardBorderHtml(idx, activeClues, themeId);
-        const rawCardHtml = renderPuzzle(puzzleId, locText, isAnswer, themeId, clueNum);
-
-        preview = {
-          clueNum,
-          totalClues: activeClues.length,
-          maxLen: item ? item.maxLen : 15,
-          isStatic: !!(item && item.isStatic),
-          borderHtml: applyAssetBaseUrl(rawBorderHtml, assetBaseUrl),
-          cardHtml: applyAssetBaseUrl(rawCardHtml, assetBaseUrl)
-        };
+      if (includeBatchPreview && activeClues.length > 0) {
+        previews = activeClues.map((_, idx) =>
+          buildPreviewItem(activeClues, idx, themeId, isAnswer, assetBaseUrl)
+        );
+        const requestedNum = Math.min(Math.max(parseInt(body.previewClueNum, 10) || 1, 1), activeClues.length);
+        preview = previews[requestedNum - 1] || null;
+      } else if (includePreview && activeClues.length > 0) {
+        const clueNum = Math.min(Math.max(parseInt(body.previewClueNum, 10) || 1, 1), activeClues.length);
+        preview = buildPreviewItem(activeClues, clueNum - 1, themeId, isAnswer, assetBaseUrl);
       }
 
       return jsonResponse({
         clues: publicClues,
         activeCount: activeClues.length,
-        preview
+        preview,
+        ...(previews ? { previews } : {})
       }, 200, request, env);
     }
 
