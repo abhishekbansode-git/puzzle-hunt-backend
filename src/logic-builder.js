@@ -282,6 +282,21 @@ export function toPublicClues(mappedClues) {
   }));
 }
 
+export function getPublicSlotLimits() {
+  return {
+    dynamicPool: MASTER_DYNAMIC_PUZZLES.map(p => p.maxLen),
+    staticRules: MASTER_STATIC_PUZZLES.map(sp => {
+      const merged = [sp.location, ...(Array.isArray(sp.aliases) ? sp.aliases : [])]
+        .map(s => String(s || '').trim().toUpperCase())
+        .filter(Boolean);
+      return {
+        keys: Array.from(new Set(merged)),
+        maxLen: sp.maxLen
+      };
+    })
+  };
+}
+
 export function getInitialDefaultPublicState() {
   const initial = DEFAULT_HUNT_CLUES.map(item => ({
     ...item,
