@@ -19,7 +19,10 @@ export function buildPrintDocumentHtml({
   themeId = 1,
   layout = 'portrait',
   paperSize = 'a4',
-  isAnswerMode = false
+  isAnswerMode = false,
+  clueStart = 0,
+  clueCount = null,
+  includeIntro = true
 }) {
   const theme = parseInt(themeId, 10) || 1;
   const safeLayout = (layout === 'landscape') ? 'landscape' : 'portrait';
@@ -28,6 +31,10 @@ export function buildPrintDocumentHtml({
   const fontClass = (theme === 2 || theme === 4) ? "theme-font-baskerville" : "theme-font-franklin";
 
   const cluesToPrint = Array.isArray(activeClues) ? activeClues : [];
+  const startIdx = Math.max(0, parseInt(clueStart, 10) || 0);
+  const endIdx = (clueCount !== null && clueCount !== undefined)
+    ? Math.min(cluesToPrint.length, startIdx + Math.max(0, parseInt(clueCount, 10) || 0))
+    : cluesToPrint.length;
 
   const renderClueInner = (i, locText) => {
     const clueItem = cluesToPrint[i] || null;
@@ -41,7 +48,7 @@ export function buildPrintDocumentHtml({
 
   let html = '';
   if (safeLayout === 'portrait') {
-    const page1Html = `
+    const page1Html = includeIntro ? `
       <div class="print-page portrait-page">
         <div class="card-scaler-portrait">
           <div class="clue-card-paper ${fontClass}">
@@ -54,9 +61,9 @@ export function buildPrintDocumentHtml({
           </div>
         </div>
       </div>
-    `;
+    ` : '';
 
-    const page2Html = `
+    const page2Html = includeIntro ? `
       <div class="print-page portrait-page">
         <div class="card-scaler-portrait">
           <div class="clue-card-paper ${fontClass}">
@@ -69,11 +76,13 @@ export function buildPrintDocumentHtml({
           </div>
         </div>
       </div>
-    `;
+    ` : '';
 
-    const cluesHtml = cluesToPrint.map((item, i) => {
-      const locText = (item.location && item.location.trim() !== '') ? item.location : '';
-      return `
+    const cluePages = [];
+    for (let i = startIdx; i < endIdx; i++) {
+      const item = cluesToPrint[i];
+      const locText = (item && item.location && item.location.trim() !== '') ? item.location : '';
+      cluePages.push(`
       <div class="print-page portrait-page">
         <div class="card-scaler-portrait">
           <div class="clue-card-paper ${fontClass}">
@@ -86,12 +95,14 @@ export function buildPrintDocumentHtml({
           </div>
         </div>
       </div>
-    `;
-    }).join('');
+    `);
+    }
 
-    html = page1Html + page2Html + cluesHtml;
+    html = page1Html + page2Html + cluePages.join('');
   } else {
-    let pagesHtml = `
+    const pages = [];
+    if (includeIntro) {
+      pages.push(`
       <div class="print-page landscape-page">
         <div class="landscape-half">
           <div class="card-scaler-landscape">
@@ -119,14 +130,15 @@ export function buildPrintDocumentHtml({
           </div>
         </div>
       </div>
-    `;
+    `);
+    }
 
-    for (let i = 0; i < cluesToPrint.length; i += 2) {
+    for (let i = startIdx; i < endIdx; i += 2) {
       const item1 = cluesToPrint[i];
-      const item2 = (i + 1 < cluesToPrint.length) ? cluesToPrint[i + 1] : null;
+      const item2 = (i + 1 < endIdx && i + 1 < cluesToPrint.length) ? cluesToPrint[i + 1] : null;
       const loc1 = (item1 && item1.location && item1.location.trim() !== '') ? item1.location : '';
       const loc2 = (item2 && item2.location && item2.location.trim() !== '') ? item2.location : '';
-      pagesHtml += `
+      pages.push(`
         <div class="print-page landscape-page">
           <div class="landscape-half">
             <div class="card-scaler-landscape">
@@ -156,9 +168,9 @@ export function buildPrintDocumentHtml({
             ` : '<div style="flex:1;"></div>'}
           </div>
         </div>
-      `;
+      `);
     }
-    html = pagesHtml;
+    html = pages.join('');
   }
 
   return {
