@@ -3,6 +3,8 @@
  */
 import { EmbeddedAssets } from './assets-manifest.js';
 
+const _eggFrameHtmlCache = new Map();
+
 export const EggBorderGenerator = {
   totalEggTypes: 20,
   globalEggWidth: 12,
@@ -34,6 +36,10 @@ export const EggBorderGenerator = {
   ],
 
   renderFrameHtml(eggNum = 1) {
+    const cacheKey = String(eggNum);
+    const cached = _eggFrameHtmlCache.get(cacheKey);
+    if (cached !== undefined) return cached;
+
     let eggSrc = (EmbeddedAssets.theme2Eggs) ? EmbeddedAssets.theme2Eggs[eggNum] : null;
     if (!eggSrc) {
       if (typeof eggNum === 'number' && eggNum >= 38 && eggNum <= 49) {
@@ -44,12 +50,14 @@ export const EggBorderGenerator = {
         eggSrc = `assets/theme 2/eggs/E${eggNum}.png`;
       }
     }
-    return this.slots.map(slot => `
+    const html = this.slots.map(slot => `
       <div class="egg-sprite" 
            style="left:${slot.x}%; top:${slot.y}%; --rot:${slot.rot}deg; --scale:${slot.scale};">
         <img src="${eggSrc}" alt="Egg ${eggNum}" style="width:100%; height:100%; object-fit:contain;">
       </div>
     `).join('');
+    _eggFrameHtmlCache.set(cacheKey, html);
+    return html;
   }
 };
 
