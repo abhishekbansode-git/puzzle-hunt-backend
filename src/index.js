@@ -121,11 +121,22 @@ export default {
       let previews = null;
 
       if (includeBatchPreview && activeClues.length > 0) {
-        previews = activeClues.map((_, idx) =>
-          buildPreviewItem(activeClues, idx, themeId, isAnswer, assetBaseUrl)
-        );
+        const batchStart = Math.min(Math.max(parseInt(body.batchStart, 10) || 0, 0), Math.max(activeClues.length - 1, 0));
+        const rawLimit = parseInt(body.batchLimit, 10);
+        const batchLimit = (rawLimit > 0) ? Math.min(rawLimit, activeClues.length - batchStart) : (activeClues.length - batchStart);
+        const batchEnd = batchStart + batchLimit;
+
+        previews = [];
+        for (let idx = batchStart; idx < batchEnd; idx++) {
+          previews.push(buildPreviewItem(activeClues, idx, themeId, isAnswer, assetBaseUrl));
+        }
+
         const requestedNum = Math.min(Math.max(parseInt(body.previewClueNum, 10) || 1, 1), activeClues.length);
-        preview = previews[requestedNum - 1] || null;
+        if (requestedNum >= batchStart + 1 && requestedNum <= batchEnd) {
+          preview = previews[requestedNum - 1 - batchStart] || null;
+        } else {
+          preview = buildPreviewItem(activeClues, requestedNum - 1, themeId, isAnswer, assetBaseUrl);
+        }
       } else if (includePreview && activeClues.length > 0) {
         const clueNum = Math.min(Math.max(parseInt(body.previewClueNum, 10) || 1, 1), activeClues.length);
         preview = buildPreviewItem(activeClues, clueNum - 1, themeId, isAnswer, assetBaseUrl);
@@ -151,8 +162,14 @@ export default {
       const paperSize = body.paperSize === 'letter' ? 'letter' : 'a4';
       const isAnswerMode = body.mode === 'answer';
       const assetBaseUrl = typeof body.assetBaseUrl === 'string' ? body.assetBaseUrl : '';
+      const clueStart = Math.max(0, parseInt(body.clueStart, 10) || 0);
+      const rawClueCount = body.clueCount;
+      const clueCount = (rawClueCount !== undefined && rawClueCount !== null)
+        ? Math.max(0, parseInt(rawClueCount, 10) || 0)
+        : null;
+      const includeIntro = body.includeIntro !== false;
 
-      const mappedClues = recalculateDynamicClueMapping(body.clues);
+      const mappedClues = recalculateDynamicClueMapping(body.clues, { skipMaxCap: true });
       const activeClues = getActiveHuntClues(mappedClues, inStep2Or3);
 
       const printDoc = buildPrintDocumentHtml({
@@ -160,7 +177,10 @@ export default {
         themeId,
         layout,
         paperSize,
-        isAnswerMode
+        isAnswerMode,
+        clueStart,
+        clueCount,
+        includeIntro
       });
 
       return jsonResponse({
