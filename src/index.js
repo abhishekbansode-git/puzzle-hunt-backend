@@ -69,6 +69,7 @@ function buildPreviewItem(activeClues, idx, themeId, isAnswer, assetBaseUrl) {
     totalClues: activeClues.length,
     maxLen: item ? item.maxLen : 15,
     isStatic: !!(item && item.isStatic),
+    noConsecutiveRepeats: puzzleId === 21,
     borderHtml: applyAssetBaseUrl(rawBorderHtml, assetBaseUrl),
     cardHtml: applyAssetBaseUrl(rawCardHtml, assetBaseUrl)
   };
