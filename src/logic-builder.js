@@ -70,10 +70,29 @@ export const MASTER_STATIC_PUZZLES = [
   { puzzleId: 32, name: "Picture Rebus Puzzle", location: "SINK", aliases: ["SINK"], maxLen: 4, isStatic: true }
 ];
 
-const PRE_SORTED_DYNAMIC_ASC = [...MASTER_DYNAMIC_PUZZLES].sort((a, b) => a.maxLen - b.maxLen || a.puzzleId - b.puzzleId);
-const PRE_SORTED_DYNAMIC_DESC = [...MASTER_DYNAMIC_PUZZLES].sort((a, b) => b.maxLen - a.maxLen);
+const PRE_SORTED_DYNAMIC_ASC = [...MASTER_DYNAMIC_PUZZLES]
+  .map(p => ({ ...p, noRepeat: p.puzzleId === 21 }))
+  .sort((a, b) => a.maxLen - b.maxLen || (a.noRepeat ? 1 : 0) - (b.noRepeat ? 1 : 0) || a.puzzleId - b.puzzleId);
+const PRE_SORTED_DYNAMIC_DESC = [...MASTER_DYNAMIC_PUZZLES]
+  .map(p => ({ ...p, noRepeat: p.puzzleId === 21 }))
+  .sort((a, b) => b.maxLen - a.maxLen || (a.noRepeat ? 1 : 0) - (b.noRepeat ? 1 : 0) || a.puzzleId - b.puzzleId);
 const PRE_SORTED_POOL_DESC_LENS = PRE_SORTED_DYNAMIC_DESC.map(p => p.maxLen);
 const PRE_SORTED_POOL_ASC_LENS = PRE_SORTED_DYNAMIC_ASC.map(p => p.maxLen);
+
+export function hasConsecutiveDuplicateLetters(str) {
+  if (!str) return false;
+  const s = String(str);
+  let prevCode = -1;
+  for (let i = 0; i < s.length; i++) {
+    let code = s.charCodeAt(i);
+    if (code >= 97 && code <= 122) code -= 32;
+    if (code >= 65 && code <= 90) {
+      if (code === prevCode) return true;
+      prevCode = code;
+    }
+  }
+  return false;
+}
 
 const STATIC_PUZZLE_BY_KEY = new Map();
 MASTER_STATIC_PUZZLES.forEach(sp => {
@@ -132,29 +151,85 @@ export function normalizeInputClues(rawClues) {
   });
 }
 
-function isFeasibleDescendingZeroAlloc(wordsDesc, skipSlotIndex, poolDesc, skipPoolIdx) {
-  let needed = wordsDesc.length;
-  for (let i = 0; i < wordsDesc.length; i++) {
-    if (wordsDesc[i].slotIndex === skipSlotIndex) {
-      needed--;
-      break;
+function isFeasibleAvoidingNoRepeat(words, pool, skipSlotIndex = -1, skipPoolIdx = -1) {
+  let effectiveWords = 0;
+  for (let i = 0; i < words.length; i++) {
+    if (words[i].slotIndex !== skipSlotIndex) effectiveWords++;
+  }
+  const effectivePool = (skipPoolIdx >= 0 && skipPoolIdx < pool.length) ? pool.length - 1 : pool.length;
+  if (effectiveWords > effectivePool) return false;
+  if (effectiveWords === 0) return true;
+
+  const regularSlots = [];
+  const noRepeatSlots = [];
+  for (let i = 0; i < pool.length; i++) {
+    if (i === skipPoolIdx) continue;
+    if (pool[i].noRepeat) noRepeatSlots.push(pool[i]);
+    else regularSlots.push(pool[i]);
+  }
+  regularSlots.sort((a, b) => b.maxLen - a.maxLen);
+  noRepeatSlots.sort((a, b) => b.maxLen - a.maxLen);
+
+  const maxRestrictedCap = noRepeatSlots.length > 0 ? noRepeatSlots[0].maxLen : 0;
+  const longWords = [];
+  const cleanShortWords = [];
+  const doubleShortWords = [];
+
+  for (let i = 0; i < words.length; i++) {
+    const w = words[i];
+    if (w.slotIndex === skipSlotIndex) continue;
+    if (w.len > maxRestrictedCap) {
+      longWords.push(w);
+    } else if (w.hasDouble) {
+      doubleShortWords.push(w);
+    } else {
+      cleanShortWords.push(w);
     }
   }
-  if (needed > poolDesc.length - 1) return false;
 
-  let pIdx = 0;
-  for (let wIdx = 0; wIdx < wordsDesc.length; wIdx++) {
-    const w = wordsDesc[wIdx];
-    if (w.slotIndex === skipSlotIndex) continue;
-    if (pIdx === skipPoolIdx) pIdx++;
-    if (poolDesc[pIdx] < w.len) return false;
-    pIdx++;
+  longWords.sort((a, b) => b.len - a.len);
+  if (longWords.length > regularSlots.length) return false;
+  for (let i = 0; i < longWords.length; i++) {
+    if (regularSlots[i].maxLen < longWords[i].len) return false;
+  }
+
+  const remRegular = regularSlots.slice(longWords.length);
+  cleanShortWords.sort((a, b) => b.len - a.len);
+
+  let cIdx = 0;
+  for (let i = 0; i < noRepeatSlots.length; i++) {
+    const cap = noRepeatSlots[i].maxLen;
+    if (cIdx < cleanShortWords.length && cleanShortWords[cIdx].len <= cap) {
+      cIdx++;
+    }
+  }
+
+  const remainingWords = cleanShortWords.slice(cIdx).concat(doubleShortWords).sort((a, b) => b.len - a.len);
+  if (remainingWords.length > remRegular.length) return false;
+  for (let i = 0; i < remainingWords.length; i++) {
+    if (remRegular[i].maxLen < remainingWords[i].len) return false;
   }
   return true;
 }
 
+function findMaxFeasibleCap(words, skipSlotIndex, candHasDouble) {
+  for (let pIdx = 0; pIdx < PRE_SORTED_DYNAMIC_DESC.length; pIdx++) {
+    const cand = PRE_SORTED_DYNAMIC_DESC[pIdx];
+    if (cand.noRepeat && candHasDouble) continue;
+    if (isFeasibleAvoidingNoRepeat(words, PRE_SORTED_DYNAMIC_DESC, skipSlotIndex, pIdx)) {
+      return cand.maxLen;
+    }
+  }
+  for (let pIdx = 0; pIdx < PRE_SORTED_DYNAMIC_DESC.length; pIdx++) {
+    if (isFeasibleAvoidingNoRepeat(words, PRE_SORTED_DYNAMIC_DESC, skipSlotIndex, pIdx)) {
+      return PRE_SORTED_DYNAMIC_DESC[pIdx].maxLen;
+    }
+  }
+  return 15;
+}
+
 function computeAllMaxCapacitiesInPlace(huntClues) {
-  const dynamicWordsDesc = [];
+  const dynamicWords = [];
   for (let idx = 0; idx < huntClues.length; idx++) {
     const c = huntClues[idx];
     if (c.disabled) continue;
@@ -162,9 +237,14 @@ function computeAllMaxCapacitiesInPlace(huntClues) {
     if (!trimmed) continue;
     if (STATIC_PUZZLE_BY_KEY.has(trimmed.toUpperCase())) continue;
     const ll = getLetterCount(trimmed);
-    if (ll > 0) dynamicWordsDesc.push({ slotIndex: idx, len: ll });
+    if (ll > 0) {
+      dynamicWords.push({
+        slotIndex: idx,
+        len: ll,
+        hasDouble: hasConsecutiveDuplicateLetters(trimmed)
+      });
+    }
   }
-  dynamicWordsDesc.sort((a, b) => b.len - a.len);
 
   for (let idx = 0; idx < huntClues.length; idx++) {
     const c = huntClues[idx];
@@ -179,14 +259,8 @@ function computeAllMaxCapacitiesInPlace(huntClues) {
       continue;
     }
 
-    let maxCap = 15;
-    for (let pIdx = 0; pIdx < PRE_SORTED_POOL_DESC_LENS.length; pIdx++) {
-      if (isFeasibleDescendingZeroAlloc(dynamicWordsDesc, idx, PRE_SORTED_POOL_DESC_LENS, pIdx)) {
-        maxCap = PRE_SORTED_POOL_DESC_LENS[pIdx];
-        break;
-      }
-    }
-    c.maxCap = maxCap;
+    const candHasDouble = hasConsecutiveDuplicateLetters(c.location);
+    c.maxCap = findMaxFeasibleCap(dynamicWords, idx, candHasDouble);
     if (!c.isStatic && getLetterCount(c.location) > c.maxCap) {
       c.location = limitToMaxLetters(c.location, c.maxCap);
     }
@@ -202,23 +276,24 @@ export function getMaxAvailableCapacityForSpot(huntClues, slotIndex, testValue) 
   const staticMatch = STATIC_PUZZLE_BY_KEY.get(locToCheck.trim().toUpperCase());
   if (staticMatch) return staticMatch.maxLen;
 
-  const otherWordsDesc = [];
+  const candHasDouble = hasConsecutiveDuplicateLetters(locToCheck);
+  const otherWords = [];
   for (let i = 0; i < huntClues.length; i++) {
     const c = huntClues[i];
     if (c.disabled || i === slotIndex) continue;
     const loc = (c.location || '').trim();
     if (!loc || STATIC_PUZZLE_BY_KEY.has(loc.toUpperCase())) continue;
     const ll = getLetterCount(loc);
-    if (ll > 0) otherWordsDesc.push({ slotIndex: i, len: ll });
-  }
-  otherWordsDesc.sort((a, b) => b.len - a.len);
-
-  for (let i = 0; i < PRE_SORTED_POOL_DESC_LENS.length; i++) {
-    if (isFeasibleDescendingZeroAlloc(otherWordsDesc, -1, PRE_SORTED_POOL_DESC_LENS, i)) {
-      return PRE_SORTED_POOL_DESC_LENS[i];
+    if (ll > 0) {
+      otherWords.push({
+        slotIndex: i,
+        len: ll,
+        hasDouble: hasConsecutiveDuplicateLetters(loc)
+      });
     }
   }
-  return 15;
+
+  return findMaxFeasibleCap(otherWords, -1, candHasDouble);
 }
 
 export function recalculateDynamicClueMapping(rawClues, options = {}) {
@@ -245,31 +320,67 @@ export function recalculateDynamicClueMapping(rawClues, options = {}) {
     }
   });
 
-  // PREFERENCE 2: Dynamic Puzzle Freeflow Matching
+  // PREFERENCE 2: Dynamic Puzzle Freeflow Matching (avoiding Clue 21 for double letters)
   const wordsInfo = [];
   for (let idx = 0; idx < huntClues.length; idx++) {
     const c = huntClues[idx];
     if (c.disabled || assigned.has(c)) continue;
     const wlen = getLetterCount(c.location);
     if (wlen > 0) {
-      wordsInfo.push({ clue: c, len: wlen, origIndex: idx });
+      wordsInfo.push({
+        clue: c,
+        slotIndex: idx,
+        len: wlen,
+        hasDouble: hasConsecutiveDuplicateLetters(c.location),
+        origIndex: idx
+      });
     }
   }
 
-  wordsInfo.sort((a, b) => a.len - b.len || a.origIndex - b.origIndex);
+  wordsInfo.sort((a, b) => a.len - b.len || (b.hasDouble ? 1 : 0) - (a.hasDouble ? 1 : 0) || a.origIndex - b.origIndex);
 
-  wordsInfo.forEach(item => {
+  wordsInfo.forEach((item, wIdx) => {
     if (!availDynamic.length) return;
     const wlen = item.len;
+    const restWords = wordsInfo.slice(wIdx + 1);
     let chosenIdx = -1;
+
     for (let i = 0; i < availDynamic.length; i++) {
-      if (availDynamic[i].maxLen >= wlen) {
+      const p = availDynamic[i];
+      if (p.maxLen < wlen) continue;
+      if (item.hasDouble && p.noRepeat) continue;
+      if (isFeasibleAvoidingNoRepeat(restWords, availDynamic, -1, i)) {
         chosenIdx = i;
         break;
       }
     }
     if (chosenIdx === -1) {
-      chosenIdx = availDynamic.length - 1;
+      for (let i = 0; i < availDynamic.length; i++) {
+        const p = availDynamic[i];
+        if (p.maxLen >= wlen && !(item.hasDouble && p.noRepeat)) {
+          chosenIdx = i;
+          break;
+        }
+      }
+    }
+    if (chosenIdx === -1) {
+      for (let i = 0; i < availDynamic.length; i++) {
+        if (availDynamic[i].maxLen >= wlen) {
+          chosenIdx = i;
+          break;
+        }
+      }
+    }
+    if (chosenIdx === -1) {
+      if (item.hasDouble) {
+        for (let i = availDynamic.length - 1; i >= 0; i--) {
+          if (!availDynamic[i].noRepeat) {
+            chosenIdx = i;
+            break;
+          }
+        }
+      }
+      if (chosenIdx === -1) chosenIdx = availDynamic.length - 1;
     }
     if (chosenIdx !== -1) {
       assigned.set(item.clue, availDynamic[chosenIdx]);
@@ -343,6 +454,7 @@ export function toPublicClues(mappedClues) {
     maxLen: c.maxLen || 15,
     maxCap: c.maxCap || 15,
     isStatic: !!c.isStatic,
+    noConsecutiveRepeats: c.puzzleId === 21,
     disabled: !!c.disabled,
     staticChecked: c.staticChecked !== false,
     selectedForHunt: !!c.selectedForHunt
@@ -352,6 +464,7 @@ export function toPublicClues(mappedClues) {
 export function getPublicSlotLimits() {
   return {
     dynamicPool: MASTER_DYNAMIC_PUZZLES.map(p => p.maxLen),
+    noRepeatCaps: MASTER_DYNAMIC_PUZZLES.filter(p => p.puzzleId === 21).map(p => p.maxLen),
     staticRules: MASTER_STATIC_PUZZLES.map(sp => {
       const merged = [sp.location, ...(Array.isArray(sp.aliases) ? sp.aliases : [])]
         .map(s => String(s || '').trim().toUpperCase())
