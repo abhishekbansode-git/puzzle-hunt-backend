@@ -9,25 +9,6 @@ export function renderClue(spot, isAnswer, themeId, clueNum = 5) {
   const rawWord = (raw && !raw.startsWith('LOCATION') && !raw.startsWith('ANSWER')) ? raw.slice(0, 14) : 'FRIDGE';
   const words = rawWord.split(' ');
 
-  let slotsHtml = '';
-  words.forEach((w, wIdx) => {
-    if (wIdx > 0) {
-      slotsHtml += `<div style="width: 14px;"></div>`;
-    }
-    for (let i = 0; i < w.length; i++) {
-      const ch = w[i];
-      const isAlpha = /^[A-Z]$/.test(ch);
-      const num = isAlpha ? (ch.charCodeAt(0) - 64) : ch;
-      slotsHtml += `
-        <div class="clue7-ans-slot">
-          <span class="clue7-ans-letter ${isAnswer ? 'puzzle-ans-highlight' : ''}" style="${isAnswer ? 'display:block;' : 'display:none;'}">${isAnswer ? ch : ''}</span>
-          <div class="clue7-ans-dash"></div>
-          <span class="clue7-ans-num">${num}</span>
-        </div>
-      `;
-    }
-  });
-
   const totalLetters = words.reduce((acc, w) => acc + w.length, 0);
   const totalWordSpaces = Math.max(0, words.length - 1);
   const baseDashW = 45;
@@ -35,6 +16,35 @@ export function renderClue(spot, isAnswer, themeId, clueNum = 5) {
   const estWidth = (totalLetters * baseDashW) + (Math.max(0, totalLetters - words.length) * baseGap) + (totalWordSpaces * 14);
   const maxSlotsWidth = 390;
   const slotScale = estWidth > maxSlotsWidth ? (maxSlotsWidth / estWidth) : 1;
+
+  const slotMargin = Number((3.5 * slotScale).toFixed(2));
+  const dashW = Number((45 * slotScale).toFixed(2));
+  const dashH = Number((2 * slotScale).toFixed(2));
+  const dashMb = Number((5 * slotScale).toFixed(2));
+  const numSize = Number((24 * slotScale).toFixed(2));
+  const ansSize = Number((24 * slotScale).toFixed(2));
+  const ansBottomGap = Number((2 * slotScale).toFixed(2));
+  const wordSpaceW = Number((14 * slotScale).toFixed(2));
+  const topY = Number((219 + 15.5 * (1 - slotScale)).toFixed(2));
+
+  let slotsHtml = '';
+  words.forEach((w, wIdx) => {
+    if (wIdx > 0) {
+      slotsHtml += `<div style="width: ${wordSpaceW}px;"></div>`;
+    }
+    for (let i = 0; i < w.length; i++) {
+      const ch = w[i];
+      const isAlpha = /^[A-Z]$/.test(ch);
+      const num = isAlpha ? (ch.charCodeAt(0) - 64) : ch;
+      slotsHtml += `
+        <div class="clue7-ans-slot" style="margin: 0 ${slotMargin}px;">
+          <span class="clue7-ans-letter ${isAnswer ? 'puzzle-ans-highlight' : ''}" style="font-size: ${ansSize}px; bottom: calc(100% + ${ansBottomGap}px); ${isAnswer ? 'display:block;' : 'display:none;'}">${isAnswer ? ch : ''}</span>
+          <div class="clue7-ans-dash" style="width: ${dashW}px; height: ${dashH}px; margin-bottom: ${dashMb}px;"></div>
+          <span class="clue7-ans-num" style="font-size: ${numSize}px;">${num}</span>
+        </div>
+      `;
+    }
+  });
 
   const size = 330;
   const cx = size / 2;
@@ -125,8 +135,8 @@ export function renderClue(spot, isAnswer, themeId, clueNum = 5) {
     <div class="clue-card-content" style="position: relative; width: 100%; height: 100%;">
       ${renderClueHeader(clueNum || 5, `You are the best!<br> Follow the numbers and <br>you will know where to go next!`, theme)}
 
-      <!-- Answer Slots Section (Auto-scaled for up to 10 letters) -->
-      <div class="clue7-answers-wrap" style="transform: translate(-50%, 219px) scale(${slotScale}); transform-origin: center center;">
+      <!-- Answer Slots Section (Auto-scaled for up to 14 letters without pre-transform overflow) -->
+      <div class="clue7-answers-wrap" style="transform: translateY(${topY}px);">
         ${slotsHtml}
       </div>
 
