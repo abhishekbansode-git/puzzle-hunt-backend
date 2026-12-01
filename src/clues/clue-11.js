@@ -115,8 +115,7 @@ const EggShapeCipher = {
 
   generateData(targetWord, themeId) {
     const itemImgs = this.getItemImgs(themeId);
-    let clean = (targetWord || "GARAGE").toUpperCase().replace(/[^A-Z]/g, '').slice(0, 6);
-    while (clean.length < 6) clean += "A";
+    const clean = (targetWord || "GARAGE").toUpperCase().replace(/[^A-Z]/g, '').slice(0, 6) || "GARAGE";
 
     const refEggs = [
       { id: 1, eggImg: itemImgs[0], scrambled: "R D E G A N", word: "GARDEN", shapeIndex: 0, shape: "square", shapeChar: "G" },
@@ -159,7 +158,7 @@ const EggShapeCipher = {
     const decoder = [];
     const usedWords = new Set();
 
-    for (let i = 0; i < 6; i++) {
+    for (let i = 0; i < clean.length; i++) {
       const targetChar = clean[i];
       const shape = this.shapes[i];
       const eggImg = itemImgs[i];
@@ -273,10 +272,12 @@ export function renderClue(spot, isAnswer, themeId, clueNum = 11) {
     decoderShapeColor = 'rgb(162, 88, 72)';
   }
 
-  const rows = [
-    [eggs[0], eggs[1], eggs[2]],
-    [eggs[3], eggs[4], eggs[5]]
-  ];
+  const rows = eggs.length <= 3
+    ? [eggs]
+    : [eggs.slice(0, 3), eggs.slice(3)];
+  if (rows.length === 1) {
+    gridTop += (theme === 1) ? 72 : 80;
+  }
 
   let gridHtml = '';
   rows.forEach((rowEggs, rIdx) => {
@@ -323,7 +324,14 @@ export function renderClue(spot, isAnswer, themeId, clueNum = 11) {
         </div>
       `;
     });
-    gridHtml += `<div class="eggs-grid-row" style="gap:${colGap}px;">${rowHtml}</div>`;
+    let rowShiftX = 0;
+    if (theme === 1 && rowEggs.length < 3 && rowEggs.length > 0) {
+      const firstOffX = itemOffsets[rIdx * 3].x;
+      const lastOffX = itemOffsets[rIdx * 3 + rowEggs.length - 1].x;
+      rowShiftX = 23 - (firstOffX + lastOffX) / 2;
+    }
+    const rowTransform = rowShiftX ? ` transform:translateX(${rowShiftX}px);` : '';
+    gridHtml += `<div class="eggs-grid-row" style="gap:${colGap}px;${rowTransform}">${rowHtml}</div>`;
   });
 
   let decoderHtml = '';
