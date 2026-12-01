@@ -108,13 +108,14 @@ export default {
       }
 
       const inStep2Or3 = !!body.inStep2Or3;
+      const preserveLocked = !!body.lockStep2Mapping;
       const includePreview = body.includePreview !== false;
       const includeBatchPreview = body.includeBatchPreview === true;
       const themeId = parseInt(body.themeId, 10) || 1;
       const isAnswer = body.mode === 'answer';
       const assetBaseUrl = typeof body.assetBaseUrl === 'string' ? body.assetBaseUrl : '';
 
-      const mappedClues = recalculateDynamicClueMapping(body.clues);
+      const mappedClues = recalculateDynamicClueMapping(body.clues, { preserveLocked });
       const activeClues = getActiveHuntClues(mappedClues, inStep2Or3);
       const publicClues = toPublicClues(mappedClues);
 
@@ -158,6 +159,7 @@ export default {
       }
 
       const inStep2Or3 = body.inStep2Or3 !== false;
+      const preserveLocked = !!body.lockStep2Mapping;
       const themeId = parseInt(body.themeId, 10) || 1;
       const layout = body.layout === 'landscape' ? 'landscape' : 'portrait';
       const paperSize = body.paperSize === 'letter' ? 'letter' : 'a4';
@@ -170,7 +172,7 @@ export default {
         : null;
       const includeIntro = body.includeIntro !== false;
 
-      const mappedClues = recalculateDynamicClueMapping(body.clues, { skipMaxCap: true });
+      const mappedClues = recalculateDynamicClueMapping(body.clues, { skipMaxCap: true, preserveLocked });
       const activeClues = getActiveHuntClues(mappedClues, inStep2Or3);
 
       const printDoc = buildPrintDocumentHtml({
