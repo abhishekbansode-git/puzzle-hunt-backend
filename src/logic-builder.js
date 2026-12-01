@@ -105,6 +105,50 @@ MASTER_STATIC_PUZZLES.forEach(sp => {
   });
 });
 
+const PUZZLE_BY_ID = new Map(
+  [...MASTER_DYNAMIC_PUZZLES, ...MASTER_STATIC_PUZZLES].map(p => [p.puzzleId, p])
+);
+
+const SEAL_MAGIC = 0x5A3C9E21;
+
+function computeSealTag(idx, puzzleId, maxLen, isStatic) {
+  let h = (2166136261 ^ SEAL_MAGIC) >>> 0;
+  const vals = [idx + 1, puzzleId, maxLen, isStatic ? 1 : 0];
+  for (let i = 0; i < vals.length; i++) {
+    h ^= vals[i] & 0xffff;
+    h = Math.imul(h, 16777619) >>> 0;
+  }
+  return h;
+}
+
+function encodeLockedRef(idx, c) {
+  if (!c || typeof c.puzzleId !== 'number') return '';
+  const pid = c.puzzleId | 0;
+  const maxLen = (Number(c.maxLen) || 15) & 0x1f;
+  const isStatic = c.isStatic ? 1 : 0;
+  const packed = ((pid & 0x3f) << 6) | ((maxLen & 0x1f) << 1) | isStatic;
+  const tag = computeSealTag(idx, pid, maxLen, !!c.isStatic);
+  const masked = (packed ^ (tag & 0xfff)) >>> 0;
+  return `${masked.toString(36)}.${tag.toString(36)}`;
+}
+
+function decodeLockedRef(idx, token) {
+  if (typeof token !== 'string' || !token) return null;
+  const dot = token.indexOf('.');
+  if (dot <= 0) return null;
+  const masked = parseInt(token.slice(0, dot), 36);
+  const tag = parseInt(token.slice(dot + 1), 36);
+  if (!Number.isFinite(masked) || !Number.isFinite(tag)) return null;
+  const packed = (masked ^ (tag & 0xfff)) >>> 0;
+  const pid = (packed >> 6) & 0x3f;
+  const maxLen = (packed >> 1) & 0x1f;
+  const isStatic = (packed & 1) === 1;
+  if (computeSealTag(idx, pid, maxLen, isStatic) !== (tag >>> 0)) return null;
+  const puzzle = PUZZLE_BY_ID.get(pid);
+  if (!puzzle || maxLen !== puzzle.maxLen || isStatic !== !!puzzle.isStatic) return null;
+  return { puzzleId: puzzle.puzzleId, name: puzzle.name, maxLen: puzzle.maxLen, isStatic };
+}
+
 export function getLetterCount(str) {
   if (!str) return 0;
   let count = 0;
@@ -146,7 +190,8 @@ export function normalizeInputClues(rawClues) {
       staticChecked: item?.staticChecked !== false,
       selectedForHunt: !!item?.selectedForHunt,
       maxLen: Number(item?.maxLen) || 15,
-      isStatic: !!item?.isStatic
+      isStatic: !!item?.isStatic,
+      lockedRef: typeof item?.lockedRef === 'string' ? item.lockedRef : ''
     };
   });
 }
@@ -301,6 +346,40 @@ export function recalculateDynamicClueMapping(rawClues, options = {}) {
   const activeClues = huntClues.filter(c => !c.disabled);
   if (!activeClues.length) return huntClues;
 
+  if (options && options.preserveLocked) {
+    const seenPuzzleIds = new Set();
+    let allLockedValid = true;
+    const decodedList = new Array(huntClues.length);
+    for (let idx = 0; idx < huntClues.length; idx++) {
+      const c = huntClues[idx];
+      if (c.disabled) continue;
+      const decoded = decodeLockedRef(idx, c.lockedRef);
+      if (!decoded || seenPuzzleIds.has(decoded.puzzleId)) {
+        allLockedValid = false;
+        break;
+      }
+      seenPuzzleIds.add(decoded.puzzleId);
+      decodedList[idx] = decoded;
+    }
+    if (allLockedValid) {
+      for (let idx = 0; idx < huntClues.length; idx++) {
+        const c = huntClues[idx];
+        const decoded = decodedList[idx];
+        if (!c.disabled && decoded) {
+          c.puzzleId = decoded.puzzleId;
+          c.name = decoded.name;
+          c.maxLen = decoded.maxLen;
+          c.isStatic = !!decoded.isStatic;
+          c.maxCap = decoded.maxLen;
+          if (!c.isStatic && getLetterCount(c.location) > c.maxLen) {
+            c.location = limitToMaxLetters(c.location, c.maxLen);
+          }
+        }
+      }
+      return huntClues;
+    }
+  }
+
   const availDynamic = [...PRE_SORTED_DYNAMIC_ASC];
   const availStatic = [...MASTER_STATIC_PUZZLES];
   const assigned = new Map();
@@ -448,13 +527,14 @@ export function getActiveHuntClues(huntClues, inStep2Or3 = false) {
  * clue state back to the public frontend.
  */
 export function toPublicClues(mappedClues) {
-  return mappedClues.map(c => ({
+  return mappedClues.map((c, idx) => ({
     location: c.location || '',
     placeholder: c.placeholder || '',
     maxLen: c.maxLen || 15,
     maxCap: c.maxCap || 15,
     isStatic: !!c.isStatic,
     noConsecutiveRepeats: c.puzzleId === 21,
+    lockedRef: encodeLockedRef(idx, c),
     disabled: !!c.disabled,
     staticChecked: c.staticChecked !== false,
     selectedForHunt: !!c.selectedForHunt
