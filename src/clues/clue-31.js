@@ -109,9 +109,17 @@ export function renderClue(spot, isAnswer, themeId, clueNum = 31) {
     const cleaned = cleanLetters(spot);
     const solWord = (cleaned && cleaned.length >= 3 && !cleaned.startsWith('LOCATION') && !cleaned.startsWith('ANSWER') && cleaned !== 'UNDERTHECOUCH') ? cleaned : 'DOOR';
     const solLetters = solWord.split('');
-    const solDashW = 32;
-    const solGap = 12;
-    const solFontSize = 22;
+    let solDashW = 32;
+    let solGap = 12;
+    let solFontSize = 22;
+    const maxSolW = 340;
+    const naturalSolW = solLetters.length * solDashW + Math.max(0, solLetters.length - 1) * solGap;
+    if (naturalSolW > maxSolW && naturalSolW > 0) {
+      const solScale = maxSolW / naturalSolW;
+      solDashW = Math.floor(solDashW * solScale);
+      solGap = Math.max(3, Math.floor(solGap * solScale));
+      solFontSize = Math.max(12, Math.round(solFontSize * solScale));
+    }
 
     const solDashesHtml = solLetters.map(letter => `
       <div class="clue6-sol-slot" style="width:${solDashW}px;">
@@ -174,7 +182,7 @@ export function renderClue(spot, isAnswer, themeId, clueNum = 31) {
       </div>
 
       <!-- Answer Slots Section (4 in Row 1, 4 in Row 2, plus Solution Dashes in solved key) -->
-      <div class="clue6-answers-wrap" style="transform: translate(calc(-50% + 0px), ${ansY}px); gap:${ansRowGap}px;">
+      <div class="clue6-answers-wrap" style="transform: translateY(${ansY}px); gap:${ansRowGap}px;">
         <div class="clue6-ans-row" style="gap:${ansItemGap}px;">
           ${ansRow1Html}
         </div>
