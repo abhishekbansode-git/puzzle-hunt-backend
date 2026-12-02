@@ -112,7 +112,7 @@ export function renderClue(spot, isAnswer, themeId, clueNum = 31) {
     let solDashW = 32;
     let solGap = 12;
     let solFontSize = 22;
-    const maxSolW = 340;
+    const maxSolW = 306;
     const naturalSolW = solLetters.length * solDashW + Math.max(0, solLetters.length - 1) * solGap;
     if (naturalSolW > maxSolW && naturalSolW > 0) {
       const solScale = maxSolW / naturalSolW;
