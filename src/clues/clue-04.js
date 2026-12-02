@@ -67,13 +67,19 @@ export function renderClue(spot, isAnswer, themeId, clueNum = 4) {
     totalWordWidth += (letters.length - 1) * 15;
   }
   const autoScale = (totalWordWidth > maxSafeW && totalWordWidth > 0) ? (maxSafeW / totalWordWidth) : 1;
+  const effDot = autoScale < 1 ? Number((5 * autoScale).toFixed(2)) : 5;
+  const effDashW = autoScale < 1 ? Number((11 * autoScale).toFixed(2)) : 11;
+  const effDashH = autoScale < 1 ? Math.max(1.5, Number((2 * autoScale).toFixed(2))) : 2;
+  const effSymGap = autoScale < 1 ? Number((4 * autoScale).toFixed(2)) : 4;
+  const effGroupMargin = autoScale < 1 ? Number((7.5 * autoScale).toFixed(2)) : 7.5;
+  const effAnsStyle = autoScale < 1 ? ` style="font-size: ${Math.max(12, Number((20 * autoScale).toFixed(1)))}px; top: ${Math.round(-24 * Math.max(0.75, autoScale))}px;"` : '';
 
   const encodedHtml = letters.map(letter => {
     const syms = cipher[letter] || '•';
-    const symsHtml = renderMorseSymbols(syms, 5, 11, 2, 4, '#1e293b');
+    const symsHtml = renderMorseSymbols(syms, effDot, effDashW, effDashH, effSymGap, '#1e293b');
     return `
-      <div class="clue5-enc-letter-group" style="margin: 0 7.5px;">
-        ${isAnswer ? `<span class="clue5-enc-answer visible">${letter}</span>` : ''}
+      <div class="clue5-enc-letter-group" style="margin: 0 ${effGroupMargin}px;">
+        ${isAnswer ? `<span class="clue5-enc-answer visible"${effAnsStyle}>${letter}</span>` : ''}
         <div class="clue5-enc-symbols">
           ${symsHtml}
         </div>
@@ -138,7 +144,7 @@ export function renderClue(spot, isAnswer, themeId, clueNum = 4) {
       ${renderClueHeader(clueNum || 4, `Dot, Dot, Dash Dash<br> Can you solve this in a flash?`, theme)}
 
       <!-- 2. Top Encoded Dots & Dashes Word -->
-      <div class="clue5-encoded-wrap" style="transform: translate(calc(-50% + ${encX}px), ${encY}px) scale(${autoScale}); transform-origin: center center;">
+      <div class="clue5-encoded-wrap" style="transform: translate(${encX}px, ${encY}px);">
         ${encodedHtml}
       </div>
 
