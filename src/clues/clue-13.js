@@ -123,7 +123,7 @@ export function renderClue(spot, isAnswer, themeId, clueNum = 13) {
   const poemColor = "#334155";
 
   const cleaned = cleanLetters(spot);
-  const target = (cleaned && !cleaned.startsWith('LOCATION') && !cleaned.startsWith('ANSWER')) ? cleaned.slice(0, 8) : 'LIGHT';
+  const target = (cleaned) ? cleaned.slice(0, 8) : 'LIGHT';
   const wordRows = SecretEggCipher.getWordRows(target);
   const isRowsEqual = (wordRows.length === 2 && wordRows[0].length === wordRows[1].length);
 

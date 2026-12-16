@@ -5,7 +5,7 @@ import { cleanLetters, renderClueHeader } from '../helpers.js';
 
 export function renderClue(spot, isAnswer, themeId, clueNum = 6) {
   const cleaned = cleanLetters(spot);
-  const word = (cleaned && !cleaned.startsWith('LOCATION') && !cleaned.startsWith('ANSWER')) ? cleaned.slice(0, 15) : 'OVEN';
+  const word = (cleaned) ? cleaned.slice(0, 15) : 'OVEN';
   const missingSet = new Set(word.split(''));
 
   const availableLetters = [];

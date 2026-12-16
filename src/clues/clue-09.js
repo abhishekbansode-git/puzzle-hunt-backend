@@ -7,7 +7,7 @@ export function renderClue(spot, isAnswer, themeId, clueNum = 9) {
   const theme = parseInt(themeId) || 1 || 1;
   const font = (theme === 2 || theme === 4) ? "var(--font-baskerville)" : "'Franklin Gothic Medium', sans-serif";
   const cleaned = cleanLetters(spot);
-  const target = (cleaned && !cleaned.startsWith('LOCATION') && !cleaned.startsWith('ANSWER')) ? cleaned.slice(0, 8) : 'WARDROBE';
+  const target = (cleaned) ? cleaned.slice(0, 8) : 'WARDROBE';
   const chars = target.split('');
 
   const REFERENCE_GRID = [

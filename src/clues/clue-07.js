@@ -141,7 +141,7 @@ const EggPathMaze = {
 
 export function renderClue(spot, isAnswer, themeId, clueNum = 7) {
   const cleaned = cleanLetters(spot);
-  const word = (cleaned && !cleaned.startsWith('LOCATION') && !cleaned.startsWith('ANSWER')) ? cleaned.slice(0, 10) : 'LIBRARY';
+  const word = (cleaned) ? cleaned.slice(0, 10) : 'LIBRARY';
   const targetChars = word.toUpperCase().split('');
 
   const solutionSlots = [
@@ -212,15 +212,23 @@ export function renderClue(spot, isAnswer, themeId, clueNum = 7) {
 
   let solutionSvgHtml = '';
   if (isAnswer && activeSlotIndices.length > 0) {
-    let d = 'M 1475 950';
-    activeSlotIndices.forEach(idx => {
-      const slot = solutionSlots[idx];
-      if (slot) d += ` L ${slot.x} ${slot.y}`;
-    });
-    d += ' L 1015 3080';
+    // Trace actual open-corridor centerline of clue7.svg (entrance -> exit) so the path never crosses maze walls
+    const corridorPathD = [
+      'M 1446 1004', 'L 1440 1112', 'L 1424 1128', 'L 1266 1132', 'L 1250 1148',
+      'L 1250 1204', 'L 1232 1222', 'L 880 1226',  'L 862 1244',  'L 858 1304',
+      'L 874 1320',  'L 938 1328',  'L 956 1346',  'L 960 1502',  'L 996 1520',
+      'L 1134 1524', 'L 1152 1542', 'L 1152 1676', 'L 1174 1716', 'L 1330 1720',
+      'L 1348 1738', 'L 1352 1796', 'L 1370 1814', 'L 1602 1814', 'L 1622 1818',
+      'L 1640 1850', 'L 1640 1976', 'L 1620 2010', 'L 1484 2010', 'L 1444 2032',
+      'L 1450 2222', 'L 1444 2286', 'L 1426 2304', 'L 1168 2300', 'L 1152 2284',
+      'L 1150 2136', 'L 1130 2108', 'L 782 2108',  'L 764 2126',  'L 760 2282',
+      'L 778 2300',  'L 840 2308',  'L 858 2326',  'L 862 2480',  'L 878 2496',
+      'L 938 2504',  'L 956 2522',  'L 956 2674',  'L 974 2692',  'L 1036 2700',
+      'L 1054 2718', 'L 1054 2890'
+    ].join(' ');
     solutionSvgHtml = `
       <svg class="maze-solution-svg" viewBox="0 0 2480 3508" preserveAspectRatio="none">
-        <path d="${d}" fill="none" stroke="#16a34a" stroke-width="32" stroke-linecap="round" stroke-linejoin="round" opacity="0.8"/>
+        <path d="${corridorPathD}" fill="none" stroke="#16a34a" stroke-width="32" stroke-linecap="round" stroke-linejoin="round" opacity="0.8"/>
       </svg>
     `;
   }

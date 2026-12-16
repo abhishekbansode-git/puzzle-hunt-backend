@@ -6,7 +6,7 @@ import { escapeHtml, cleanLetters, renderClueHeader } from '../helpers.js';
 export function renderClue(spot, isAnswer, themeId, clueNum = 19) {
   const theme = parseInt(themeId) || 1 || 1;
   const cleaned = cleanLetters(spot);
-  const target = (cleaned && !cleaned.startsWith('LOCATION') && !cleaned.startsWith('ANSWER')) ? cleaned.slice(0, 10) : 'FRIDGE';
+  const target = (cleaned) ? cleaned.slice(0, 10) : 'FRIDGE';
   const N = target.length;
 
   const phoneMap = {

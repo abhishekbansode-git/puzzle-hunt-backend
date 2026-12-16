@@ -5,7 +5,7 @@ import { cleanLetters, renderClueHeader, getClue2TopGraphic } from '../helpers.j
 
 export function renderClue(spot, isAnswer, themeId, clueNum = 2) {
   const cleaned = cleanLetters(spot);
-  const word = (cleaned && !cleaned.startsWith('LOCATION') && !cleaned.startsWith('ANSWER')) ? cleaned.slice(0, 5) : 'COUCH';
+  const word = (cleaned) ? cleaned.slice(0, 5) : 'COUCH';
   const letters = word.split('');
   const count = letters.length;
 

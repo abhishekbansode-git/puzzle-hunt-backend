@@ -8,11 +8,72 @@ export function escapeHtml(str) {
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;');
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
 }
 
 export function cleanLetters(str) {
   return (str || '').toUpperCase().replace(/[^A-Z]/g, '');
+}
+
+export function sanitizeLocationInput(str) {
+  return (str || '').replace(/[^a-zA-Z ]/g, '');
+}
+
+export function normalizeLocationCanonical(str) {
+  return sanitizeLocationInput(str).trim().replace(/\s+/g, ' ');
+}
+
+export function getLetterCount(str) {
+  if (!str) return 0;
+  let count = 0;
+  const s = String(str);
+  for (let i = 0; i < s.length; i++) {
+    const code = s.charCodeAt(i);
+    if ((code >= 65 && code <= 90) || (code >= 97 && code <= 122)) count++;
+  }
+  return count;
+}
+
+export function limitToMaxLetters(str, maxLetters) {
+  if (!str) return '';
+  let count = 0;
+  let result = '';
+  for (let i = 0; i < str.length; i++) {
+    const ch = str[i];
+    const code = ch.charCodeAt(0);
+    if ((code >= 65 && code <= 90) || (code >= 97 && code <= 122)) {
+      if (count >= maxLetters) break;
+      count++;
+    }
+    result += ch;
+  }
+  return result;
+}
+
+export function getUniqueLetterCount(str) {
+  const cleaned = cleanLetters(str);
+  return new Set(cleaned.split('')).size;
+}
+
+export function hasAnyDuplicateLetter(str) {
+  const cleaned = cleanLetters(str);
+  return getUniqueLetterCount(cleaned) < cleaned.length;
+}
+
+export function hasConsecutiveDuplicateLetters(str) {
+  if (!str) return false;
+  const s = String(str);
+  let prevCode = -1;
+  for (let i = 0; i < s.length; i++) {
+    let code = s.charCodeAt(i);
+    if (code >= 97 && code <= 122) code -= 32;
+    if (code >= 65 && code <= 90) {
+      if (code === prevCode) return true;
+      prevCode = code;
+    }
+  }
+  return false;
 }
 
 export function renderClueHeader(clueNum, poemHtml, themeId) {
@@ -81,12 +142,23 @@ export function getClue3Graphics(themeId) {
   `;
 }
 
+export function isValidAssetBaseUrl(assetBaseUrl) {
+  if (assetBaseUrl === undefined || assetBaseUrl === '') return true;
+  if (typeof assetBaseUrl !== 'string' || assetBaseUrl.length > 256) return false;
+  if (/[\s"'<>`\\]/.test(assetBaseUrl)) return false;
+  // Reject dangerous schemes (allow only http://, https://, or relative/root paths)
+  if (/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(assetBaseUrl) && !/^https?:\/\//i.test(assetBaseUrl)) {
+    return false;
+  }
+  return true;
+}
+
 /**
  * Optionally prefixes relative "assets/..." URLs in generated HTML
  * when the frontend hosts assets on a different base path or CDN.
  */
 export function applyAssetBaseUrl(html, assetBaseUrl = '') {
-  if (!html || !assetBaseUrl) return html || '';
+  if (!html || !assetBaseUrl || !isValidAssetBaseUrl(assetBaseUrl)) return html || '';
   const normalizedBase = assetBaseUrl.endsWith('/') ? assetBaseUrl : `${assetBaseUrl}/`;
   return html.replace(/(["'])assets\//g, `$1${normalizedBase}assets/`);
 }

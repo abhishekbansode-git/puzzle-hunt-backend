@@ -196,7 +196,7 @@ export function renderClue(spot, isAnswer, themeId, clueNum = 11) {
   const theme = parseInt(themeId) || 1 || 1;
   const cleaned = cleanLetters(spot);
   const defaultTarget = (theme === 4) ? 'GARAGE' : 'SHOWER';
-  const target = (cleaned && !cleaned.startsWith('LOCATION') && !cleaned.startsWith('ANSWER')) ? cleaned.slice(0, 6) : defaultTarget;
+  const target = (cleaned) ? cleaned.slice(0, 6) : defaultTarget;
   const { eggs, decoder } = EggShapeCipher.generateData(target, theme);
 
   let gridTop = 170;

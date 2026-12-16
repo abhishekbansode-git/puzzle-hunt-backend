@@ -19,7 +19,7 @@ export function renderClue(spot, isAnswer, themeId, clueNum = 4) {
     'K': '—',
     'L': '——••',
     'M': '———•',
-    'N': '—••',
+    'N': '—•••',
     'O': '——•',
     'P': '••—',
     'Q': '•••—',
@@ -47,7 +47,7 @@ export function renderClue(spot, isAnswer, themeId, clueNum = 4) {
   };
 
   const cleaned = cleanLetters(spot);
-  const word = (cleaned && !cleaned.startsWith('LOCATION') && !cleaned.startsWith('ANSWER')) ? cleaned.slice(0, 12) : 'PILLOW';
+  const word = (cleaned) ? cleaned.slice(0, 12) : 'PILLOW';
   const letters = word.split('');
 
   const maxSafeW = 380;

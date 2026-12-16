@@ -6,7 +6,7 @@ import { cleanLetters, renderClueHeader } from '../helpers.js';
 export function renderClue(spot, isAnswer, themeId, clueNum = 3) {
   const theme = themeId || 1 || 1;
   const cleaned = cleanLetters(spot);
-  const word = (cleaned && !cleaned.startsWith('LOCATION') && !cleaned.startsWith('ANSWER')) ? cleaned.slice(0, 8) : 'KITCHEN';
+  const word = (cleaned) ? cleaned.slice(0, 8) : 'KITCHEN';
   const letters = word.split('');
 
   const tableCols = [

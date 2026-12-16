@@ -16,7 +16,11 @@ import {
 import { getThemeCardBorderHtml } from './borders.js';
 import { renderPuzzle } from './clues/index.js';
 import { buildPrintDocumentHtml } from './print-builder.js';
-import { applyAssetBaseUrl } from './helpers.js';
+import { applyAssetBaseUrl, getLetterCount, isValidAssetBaseUrl } from './helpers.js';
+
+const MAX_BODY_BYTES = 131072; // 128 KB
+const MAX_CLUES_COUNT = 32;
+const MAX_RAW_LOCATION_LEN = 200;
 
 function getCorsHeaders(request, env) {
   const origin = request.headers.get('Origin') || '';
@@ -49,10 +53,117 @@ function jsonResponse(data, status, request, env) {
 
 async function readJsonBody(request) {
   try {
-    return await request.json();
+    const contentLen = parseInt(request.headers.get('Content-Length') || '', 10);
+    if (Number.isFinite(contentLen) && contentLen > MAX_BODY_BYTES) {
+      return { error: 'Request payload too large', status: 413 };
+    }
+    const rawText = await request.text();
+    if (rawText.length > MAX_BODY_BYTES) {
+      return { error: 'Request payload too large', status: 413 };
+    }
+    const parsed = JSON.parse(rawText);
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+      return { error: 'Request body must be a JSON object', status: 400 };
+    }
+    return { data: parsed };
   } catch {
-    return null;
+    return { error: 'Invalid JSON request body', status: 400 };
   }
+}
+
+function parseOptionalIntInRange(value, fieldName, min, max, defaultValue) {
+  if (value === undefined || value === null) return { value: defaultValue };
+  if (typeof value === 'boolean' || (typeof value === 'string' && !value.trim())) {
+    return { error: `${fieldName} must be an integer between ${min} and ${max}` };
+  }
+  const num = Number(value);
+  if (!Number.isInteger(num) || num < min || num > max) {
+    return { error: `${fieldName} must be an integer between ${min} and ${max}` };
+  }
+  return { value: num };
+}
+
+function validateBasePayload(body, { isPrint = false } = {}) {
+  if (!Array.isArray(body.clues) || body.clues.length === 0) {
+    return { error: 'clues must be a non-empty array' };
+  }
+  if (body.clues.length > MAX_CLUES_COUNT) {
+    return { error: `clues exceeds maximum allowed count of ${MAX_CLUES_COUNT}` };
+  }
+  for (let i = 0; i < body.clues.length; i++) {
+    const item = body.clues[i];
+    if (!item || typeof item !== 'object' || Array.isArray(item)) {
+      return { error: `clues[${i}] must be an object` };
+    }
+    if (item.location !== undefined && typeof item.location !== 'string') {
+      return { error: `clues[${i}].location must be a string` };
+    }
+    if (typeof item.location === 'string' && item.location.length > MAX_RAW_LOCATION_LEN) {
+      return { error: `clues[${i}].location exceeds maximum length` };
+    }
+  }
+
+  if (body.catalogMode !== undefined && body.catalogMode !== 'dynamic' && body.catalogMode !== 'all32') {
+    return { error: 'catalogMode must be "dynamic" or "all32"' };
+  }
+
+  const themeRes = parseOptionalIntInRange(body.themeId, 'themeId', 1, 4, 1);
+  if (themeRes.error) return { error: themeRes.error };
+
+  if (body.mode !== undefined && body.mode !== 'game' && body.mode !== 'answer') {
+    return { error: 'mode must be "game" or "answer"' };
+  }
+
+  if (!isValidAssetBaseUrl(body.assetBaseUrl)) {
+    return { error: 'Invalid assetBaseUrl' };
+  }
+
+  if (isPrint) {
+    if (body.layout !== undefined && body.layout !== 'portrait' && body.layout !== 'landscape') {
+      return { error: 'layout must be "portrait" or "landscape"' };
+    }
+    const startRes = parseOptionalIntInRange(body.clueStart, 'clueStart', 0, MAX_CLUES_COUNT, 0);
+    if (startRes.error) return { error: startRes.error };
+    const countRes = parseOptionalIntInRange(body.clueCount, 'clueCount', 0, MAX_CLUES_COUNT, null);
+    if (countRes.error) return { error: countRes.error };
+    return {
+      value: {
+        fixedCatalog: body.catalogMode === 'all32',
+        themeId: themeRes.value,
+        isAnswerMode: body.mode === 'answer',
+        layout: body.layout === 'landscape' ? 'landscape' : 'portrait',
+        assetBaseUrl: body.assetBaseUrl || '',
+        clueStart: startRes.value,
+        clueCount: countRes.value,
+        inStep2Or3: body.inStep2Or3 !== false,
+        preserveLocked: !!body.lockStep2Mapping,
+        includeIntro: body.includeIntro !== false
+      }
+    };
+  }
+
+  const batchStartRes = parseOptionalIntInRange(body.batchStart, 'batchStart', 0, MAX_CLUES_COUNT - 1, 0);
+  if (batchStartRes.error) return { error: batchStartRes.error };
+  const batchLimitRes = parseOptionalIntInRange(body.batchLimit, 'batchLimit', 1, MAX_CLUES_COUNT, null);
+  if (batchLimitRes.error) return { error: batchLimitRes.error };
+  const previewNumRes = parseOptionalIntInRange(body.previewClueNum, 'previewClueNum', 1, MAX_CLUES_COUNT, 1);
+  if (previewNumRes.error) return { error: previewNumRes.error };
+
+  return {
+    value: {
+      fixedCatalog: body.catalogMode === 'all32',
+      themeId: themeRes.value,
+      isAnswer: body.mode === 'answer',
+      assetBaseUrl: body.assetBaseUrl || '',
+      inStep2Or3: !!body.inStep2Or3,
+      preserveLocked: !!body.lockStep2Mapping,
+      includePreview: body.includePreview !== false,
+      includeBatchPreview: body.includeBatchPreview === true,
+      batchStart: batchStartRes.value,
+      batchLimit: batchLimitRes.value,
+      previewClueNum: previewNumRes.value
+    }
+  };
 }
 
 function buildPreviewItem(activeClues, idx, themeId, isAnswer, assetBaseUrl) {
@@ -70,9 +181,20 @@ function buildPreviewItem(activeClues, idx, themeId, isAnswer, assetBaseUrl) {
     maxLen: item ? item.maxLen : 15,
     isStatic: !!(item && item.isStatic),
     noConsecutiveRepeats: puzzleId === 21,
+    maxUniqueLetters: puzzleId === 21 ? 9 : 0,
     borderHtml: applyAssetBaseUrl(rawBorderHtml, assetBaseUrl),
     cardHtml: applyAssetBaseUrl(rawCardHtml, assetBaseUrl)
   };
+}
+
+function isAll32CatalogQuery(url, rawUrl) {
+  if (url && url.searchParams && typeof url.searchParams.get === 'function') {
+    return url.searchParams.get('catalog') === 'all32';
+  }
+  const s = String(rawUrl || '');
+  const qIdx = s.indexOf('?');
+  if (qIdx < 0) return false;
+  return s.slice(qIdx + 1).split('&').some(pair => pair === 'catalog=all32');
 }
 
 export default {
@@ -92,40 +214,53 @@ export default {
     }
 
     if (request.method === 'GET' && path === '/api/init') {
-      const publicClues = getInitialDefaultPublicState();
-      const activeCount = publicClues.filter(c => !c.disabled && (c.isStatic ? c.staticChecked !== false : (c.location || '').trim().length > 0)).length;
+      const fixedCatalog = isAll32CatalogQuery(url, request.url);
+      const publicClues = getInitialDefaultPublicState({ fixedCatalog });
+      const activeCount = publicClues.filter(c => !c.disabled && (c.isStatic ? c.staticChecked !== false : getLetterCount(c.location) > 0)).length;
       return jsonResponse({
         clues: publicClues,
         activeCount,
+        fixedCatalog,
         slotLimits: getPublicSlotLimits()
       }, 200, request, env);
     }
 
     if (request.method === 'POST' && path === '/api/map-and-preview') {
-      const body = await readJsonBody(request);
-      if (!body) {
-        return jsonResponse({ error: 'Invalid JSON request body' }, 400, request, env);
+      const parsedBody = await readJsonBody(request);
+      if (parsedBody.error) {
+        return jsonResponse({ error: parsedBody.error }, parsedBody.status, request, env);
       }
 
-      const inStep2Or3 = !!body.inStep2Or3;
-      const preserveLocked = !!body.lockStep2Mapping;
-      const includePreview = body.includePreview !== false;
-      const includeBatchPreview = body.includeBatchPreview === true;
-      const themeId = parseInt(body.themeId, 10) || 1;
-      const isAnswer = body.mode === 'answer';
-      const assetBaseUrl = typeof body.assetBaseUrl === 'string' ? body.assetBaseUrl : '';
+      const validated = validateBasePayload(parsedBody.data, { isPrint: false });
+      if (validated.error) {
+        return jsonResponse({ error: validated.error }, 400, request, env);
+      }
+      const {
+        fixedCatalog,
+        themeId,
+        isAnswer,
+        assetBaseUrl,
+        inStep2Or3,
+        preserveLocked,
+        includePreview,
+        includeBatchPreview,
+        batchStart: rawBatchStart,
+        batchLimit: rawLimit,
+        previewClueNum
+      } = validated.value;
 
-      const mappedClues = recalculateDynamicClueMapping(body.clues, { preserveLocked });
-      const activeClues = getActiveHuntClues(mappedClues, inStep2Or3);
+      const mappedClues = recalculateDynamicClueMapping(parsedBody.data.clues, { preserveLocked, fixedCatalog });
+      const activeClues = getActiveHuntClues(mappedClues, inStep2Or3, { fixedCatalog });
       const publicClues = toPublicClues(mappedClues);
 
       let preview = null;
       let previews = null;
 
       if (includeBatchPreview && activeClues.length > 0) {
-        const batchStart = Math.min(Math.max(parseInt(body.batchStart, 10) || 0, 0), Math.max(activeClues.length - 1, 0));
-        const rawLimit = parseInt(body.batchLimit, 10);
-        const batchLimit = (rawLimit > 0) ? Math.min(rawLimit, activeClues.length - batchStart) : (activeClues.length - batchStart);
+        const batchStart = Math.min(rawBatchStart, Math.max(activeClues.length - 1, 0));
+        const batchLimit = (rawLimit !== null && rawLimit > 0)
+          ? Math.min(rawLimit, activeClues.length - batchStart)
+          : (activeClues.length - batchStart);
         const batchEnd = batchStart + batchLimit;
 
         previews = [];
@@ -133,14 +268,14 @@ export default {
           previews.push(buildPreviewItem(activeClues, idx, themeId, isAnswer, assetBaseUrl));
         }
 
-        const requestedNum = Math.min(Math.max(parseInt(body.previewClueNum, 10) || 1, 1), activeClues.length);
+        const requestedNum = Math.min(previewClueNum, activeClues.length);
         if (requestedNum >= batchStart + 1 && requestedNum <= batchEnd) {
           preview = previews[requestedNum - 1 - batchStart] || null;
         } else {
           preview = buildPreviewItem(activeClues, requestedNum - 1, themeId, isAnswer, assetBaseUrl);
         }
       } else if (includePreview && activeClues.length > 0) {
-        const clueNum = Math.min(Math.max(parseInt(body.previewClueNum, 10) || 1, 1), activeClues.length);
+        const clueNum = Math.min(previewClueNum, activeClues.length);
         preview = buildPreviewItem(activeClues, clueNum - 1, themeId, isAnswer, assetBaseUrl);
       }
 
@@ -153,27 +288,34 @@ export default {
     }
 
     if (request.method === 'POST' && path === '/api/render-print') {
-      const body = await readJsonBody(request);
-      if (!body) {
-        return jsonResponse({ error: 'Invalid JSON request body' }, 400, request, env);
+      const parsedBody = await readJsonBody(request);
+      if (parsedBody.error) {
+        return jsonResponse({ error: parsedBody.error }, parsedBody.status, request, env);
       }
 
-      const inStep2Or3 = body.inStep2Or3 !== false;
-      const preserveLocked = !!body.lockStep2Mapping;
-      const themeId = parseInt(body.themeId, 10) || 1;
-      const layout = body.layout === 'landscape' ? 'landscape' : 'portrait';
-      const paperSize = body.paperSize === 'letter' ? 'letter' : 'a4';
-      const isAnswerMode = body.mode === 'answer';
-      const assetBaseUrl = typeof body.assetBaseUrl === 'string' ? body.assetBaseUrl : '';
-      const clueStart = Math.max(0, parseInt(body.clueStart, 10) || 0);
-      const rawClueCount = body.clueCount;
-      const clueCount = (rawClueCount !== undefined && rawClueCount !== null)
-        ? Math.max(0, parseInt(rawClueCount, 10) || 0)
-        : null;
-      const includeIntro = body.includeIntro !== false;
+      const validated = validateBasePayload(parsedBody.data, { isPrint: true });
+      if (validated.error) {
+        return jsonResponse({ error: validated.error }, 400, request, env);
+      }
+      const {
+        fixedCatalog,
+        themeId,
+        isAnswerMode,
+        layout,
+        assetBaseUrl,
+        clueStart,
+        clueCount,
+        inStep2Or3,
+        preserveLocked,
+        includeIntro
+      } = validated.value;
+      const paperSize = 'a4';
 
-      const mappedClues = recalculateDynamicClueMapping(body.clues, { skipMaxCap: true, preserveLocked });
-      const activeClues = getActiveHuntClues(mappedClues, inStep2Or3);
+      const mappedClues = recalculateDynamicClueMapping(parsedBody.data.clues, { skipMaxCap: true, preserveLocked, fixedCatalog });
+      const activeClues = getActiveHuntClues(mappedClues, inStep2Or3, { fixedCatalog });
+      if (activeClues.length === 0) {
+        return jsonResponse({ error: 'At least one active clue is required to render print sheets' }, 400, request, env);
+      }
 
       const printDoc = buildPrintDocumentHtml({
         activeClues,

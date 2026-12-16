@@ -168,7 +168,7 @@ const ArrowGridPathCode = {
 export function renderClue(spot, isAnswer, themeId, clueNum = 21) {
   const theme = parseInt(themeId) || 1 || 1;
   const cleaned = cleanLetters(spot);
-  const target = (cleaned && !cleaned.startsWith('LOCATION') && !cleaned.startsWith('ANSWER')) ? cleaned.slice(0, 10) : 'LAUNDRY';
+  const target = (cleaned) ? cleaned.slice(0, 10) : 'LAUNDRY';
   const puzzle = ArrowGridPathCode.computePuzzleModel(target);
 
   const baseGap = 7.3;

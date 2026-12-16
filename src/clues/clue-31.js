@@ -107,7 +107,7 @@ export function renderClue(spot, isAnswer, themeId, clueNum = 31) {
   let solRowHtml = '';
   if (isAnswer) {
     const cleaned = cleanLetters(spot);
-    const solWord = (cleaned && cleaned.length >= 3 && !cleaned.startsWith('LOCATION') && !cleaned.startsWith('ANSWER') && cleaned !== 'UNDERTHECOUCH') ? cleaned : 'DOOR';
+    const solWord = (cleaned && cleaned.length >= 3 && cleaned !== 'UNDERTHECOUCH') ? cleaned : 'DOOR';
     const solLetters = solWord.split('');
     let solDashW = 32;
     let solGap = 12;

@@ -6,13 +6,13 @@ import { cleanLetters, renderClueHeader } from '../helpers.js';
 export function renderClue(spot, isAnswer, themeId, clueNum = 8) {
   const theme = parseInt(themeId) || 1 || 1;
   const cleaned = cleanLetters(spot);
-  const targetWord = (cleaned && !cleaned.startsWith('LOCATION') && !cleaned.startsWith('ANSWER')) ? cleaned.slice(0, 7) : 'SHOWER';
+  const targetWord = (cleaned) ? cleaned.slice(0, 7) : 'SHOWER';
   const chars = targetWord.split('');
 
   const WORD_BANK = {
     'A': { word: 'APRIL',    jumble: 'LIRPA' },
     'B': { word: 'BASKET',   jumble: 'TEKSAB' },
-    'C': { word: 'CHICKS',   jumble: 'SKIHC' },
+    'C': { word: 'CHICKS',   jumble: 'SKICHC' },
     'D': { word: 'DAISY',    jumble: 'YSIDA' },
     'E': { word: 'EASTER',   jumble: 'RASEET' },
     'F': { word: 'FLOWER',   jumble: 'REWLOF' },

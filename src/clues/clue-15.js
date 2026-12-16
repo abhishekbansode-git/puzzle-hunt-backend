@@ -6,7 +6,7 @@ import { escapeHtml, cleanLetters, renderClueHeader } from '../helpers.js';
 const ClockCipher = {
   tableData: {
     block1: {
-      numbers: ["8", "2", "9", "4", "5", "11"],
+      numbers: ["1", "2", "9", "4", "5", "11"],
       letters: ["T", "R", "C", "O", "L", "N"]
     },
     block2: {
@@ -17,7 +17,7 @@ const ClockCipher = {
 
   sinkTableData: {
     block1: {
-      numbers: ["8", "2", "9", "4", "5", "7"],
+      numbers: ["11", "2", "9", "4", "5", "7"],
       letters: ["T", "R", "S", "O", "L", "N"]
     },
     block2: {
@@ -193,7 +193,7 @@ export function renderClue(spot, isAnswer, themeId, clueNum = 15) {
   const theme = parseInt(themeId) || 1 || 1;
   const cleaned = cleanLetters(spot);
   const defaultWord = (theme === 1 || theme === 2) ? 'SINK' : 'CHAIR';
-  const target = (cleaned && !cleaned.startsWith('LOCATION') && !cleaned.startsWith('ANSWER')) ? cleaned.slice(0, 5) : defaultWord;
+  const target = (cleaned) ? cleaned.slice(0, 5) : defaultWord;
   const targetLetters = target.split('');
   const { tableData, letterToHour } = ClockCipher.getTableForWord(target);
 

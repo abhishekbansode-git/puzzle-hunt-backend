@@ -82,7 +82,7 @@ const BrailleCipher = {
 export function renderClue(spot, isAnswer, themeId, clueNum = 17) {
   const theme = parseInt(themeId) || 1 || 1;
   const cleaned = cleanLetters(spot);
-  const target = (cleaned && !cleaned.startsWith('LOCATION') && !cleaned.startsWith('ANSWER')) ? cleaned.slice(0, 10) : 'CUPBOARD';
+  const target = (cleaned) ? cleaned.slice(0, 10) : 'CUPBOARD';
   const numLetters = target.length;
 
   const maxAvailableW = 410;

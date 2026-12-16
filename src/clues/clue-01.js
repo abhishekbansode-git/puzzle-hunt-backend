@@ -144,7 +144,7 @@ return `
 export function renderClue(spot, isAnswer, themeId, clueNum = 1) {
   const theme = themeId || 1;
   const raw = (spot || '').trim().toUpperCase();
-  const word = (raw && !raw.startsWith('LOCATION') && !raw.startsWith('ANSWER')) ? raw : 'DOORMAT';
+  const word = (raw) ? raw : 'DOORMAT';
   const chars = word.split('');
   const symWidth = chars.length > 10 ? Math.max(22, Math.floor(340 / chars.length)) : 32;
   const symHeight = 38;

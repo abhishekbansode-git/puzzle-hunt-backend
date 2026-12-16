@@ -7,7 +7,7 @@ export function renderClue(spot, isAnswer, themeId, clueNum = 22) {
   const theme = parseInt(themeId) || 1 || 1;
   const isTheme1 = (theme === 1);
   const cleaned = cleanLetters(spot);
-  const target = (cleaned && !cleaned.startsWith('LOCATION') && !cleaned.startsWith('ANSWER')) ? cleaned.slice(0, 6) : 'PANTRY';
+  const target = (cleaned) ? cleaned.slice(0, 6) : 'PANTRY';
   const word = (target || 'PANTRY').toUpperCase();
 
   const lowercaseShapeIds = new Set([4, 5, 11, 13]);

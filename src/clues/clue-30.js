@@ -5,7 +5,7 @@ import { renderClueHeader, getClue3Graphics } from '../helpers.js';
 
 export function renderClue(spot, isAnswer, themeId, clueNum = 30) {
   const raw = (spot || '').trim().toUpperCase();
-  const answerWord = (raw && !raw.startsWith('LOCATION') && !raw.startsWith('ANSWER')) ? raw : 'DINING TABLE';
+  const answerWord = (raw) ? raw : 'DINING TABLE';
   const words = answerWord.split(/\s+/);
   const dW = 21;
   const dH = 2;

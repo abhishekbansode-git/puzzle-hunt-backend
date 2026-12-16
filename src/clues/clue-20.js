@@ -117,7 +117,7 @@ const EasterEggCountWheel = {
 export function renderClue(spot, isAnswer, themeId, clueNum = 20) {
   const theme = parseInt(themeId) || 1 || 1;
   const cleaned = cleanLetters(spot);
-  const target = (cleaned && !cleaned.startsWith('LOCATION') && !cleaned.startsWith('ANSWER')) ? cleaned.slice(0, 6) : 'SHOWER';
+  const target = (cleaned) ? cleaned.slice(0, 6) : 'SHOWER';
   const wheelMap = EasterEggCountWheel.getWheelMapping(target);
 
   const wheelCfg = {
@@ -148,11 +148,20 @@ export function renderClue(spot, isAnswer, themeId, clueNum = 20) {
   const eqOffsetY = 4;
   let slotsHtml = '';
 
+  const letterFirstIdx = {};
+  for (let i = 0; i < N; i++) {
+    const ch = target[i] || '';
+    if (ch && letterFirstIdx[ch] === undefined) {
+      letterFirstIdx[ch] = i;
+    }
+  }
+
   for (let i = 0; i < N; i++) {
     const letter = target[i] || '';
-    const count = EasterEggCountWheel.ITEM_COUNTS[i] !== undefined ? EasterEggCountWheel.ITEM_COUNTS[i] : (i + 1);
-    const iconNum = i + 1;
-    const effIconSize = itemSizes[i] || iconSize;
+    const firstIdx = (letter && letterFirstIdx[letter] !== undefined) ? letterFirstIdx[letter] : i;
+    const count = EasterEggCountWheel.ITEM_COUNTS[firstIdx] !== undefined ? EasterEggCountWheel.ITEM_COUNTS[firstIdx] : (firstIdx + 1);
+    const iconNum = firstIdx + 1;
+    const effIconSize = itemSizes[firstIdx] || iconSize;
     const eqText = isAnswer ? `${count}=${letter}` : `&nbsp;`;
 
     slotsHtml += `

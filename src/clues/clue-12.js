@@ -210,7 +210,7 @@ export function renderClue(spot, isAnswer, themeId, clueNum = 12) {
   const goLabelStyle = `style="color:${goTextColor};"`;
 
   const cleaned = cleanLetters(spot);
-  const target = (cleaned && !cleaned.startsWith('LOCATION') && !cleaned.startsWith('ANSWER')) ? cleaned.slice(0, 11) : 'DININGTABLE';
+  const target = (cleaned) ? cleaned.slice(0, 11) : 'DININGTABLE';
   const steps = GridArrowCipher.generateSteps(target);
 
   const solutionCells = new Set();

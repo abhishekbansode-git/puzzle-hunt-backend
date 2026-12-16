@@ -26,7 +26,7 @@ export function buildPrintDocumentHtml({
 }) {
   const theme = parseInt(themeId, 10) || 1;
   const safeLayout = (layout === 'landscape') ? 'landscape' : 'portrait';
-  const safePaper = (paperSize === 'letter') ? 'letter' : 'a4';
+  const safePaper = 'a4';
   const rootClassName = `print-root layout-${safeLayout} paper-${safePaper}`;
   const fontClass = (theme === 2 || theme === 4) ? "theme-font-baskerville" : "theme-font-franklin";
 

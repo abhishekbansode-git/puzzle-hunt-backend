@@ -1,12 +1,12 @@
 /**
  * Puzzle #5: Wheel Decoder
  */
-import { renderClueHeader } from '../helpers.js';
+import { renderClueHeader, getLetterCount, limitToMaxLetters } from '../helpers.js';
 
 export function renderClue(spot, isAnswer, themeId, clueNum = 5) {
   const theme = themeId || 1 || 1;
   const raw = (spot || '').trim().toUpperCase();
-  const rawWord = (raw && !raw.startsWith('LOCATION') && !raw.startsWith('ANSWER')) ? raw.slice(0, 14) : 'FRIDGE';
+  const rawWord = getLetterCount(raw) > 0 ? limitToMaxLetters(raw, 14).trim() : 'FRIDGE';
   const words = rawWord.split(' ');
 
   const totalLetters = words.reduce((acc, w) => acc + w.length, 0);

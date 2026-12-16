@@ -6,7 +6,7 @@ import { escapeHtml, cleanLetters, renderClueHeader } from '../helpers.js';
 export function renderClue(spot, isAnswer, themeId, clueNum = 16) {
   const theme = parseInt(themeId) || 1 || 1;
   const cleaned = cleanLetters(spot);
-  const target = (cleaned && !cleaned.startsWith('LOCATION') && !cleaned.startsWith('ANSWER'))
+  const target = (cleaned)
     ? cleaned.slice(0, 6)
     : 'PILLOW';
   const word = (target || 'PILLOW').toUpperCase().slice(0, 6);

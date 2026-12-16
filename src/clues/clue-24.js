@@ -69,7 +69,7 @@ const BunnyChickDicePuzzle = {
     const uniqueLetters = [...new Set(letters)];
     const decoder = [];
     const letterToNum = {};
-    let numCounter = 2;
+    let numCounter = 1;
 
     uniqueLetters.forEach(ltr => {
       const n = numCounter++;
@@ -88,17 +88,25 @@ const BunnyChickDicePuzzle = {
       const rowSlice = letters.slice(i, i + 3);
       const eqRow = rowSlice.map((ltr, idx) => {
         const targetSum = letterToNum[ltr] || 5;
+        const isALeft = (idx % 2 === 0);
+        if (targetSum === 1) {
+          return {
+            letter: ltr,
+            left: { type: isALeft ? 'A' : 'B', file: '2.png' },
+            op: '-',
+            right: { type: isALeft ? 'B' : 'A', file: '1.png' }
+          };
+        }
         let leftVal = Math.min(6, Math.max(1, Math.floor(targetSum / 2)));
         let rightVal = targetSum - leftVal;
         if (rightVal > 6) {
           rightVal = 6;
-          leftVal = targetSum - 6;
+          leftVal = Math.min(6, Math.max(1, targetSum - 6));
         }
         if (rightVal < 1) {
           rightVal = 1;
           leftVal = Math.max(1, targetSum - 1);
         }
-        const isALeft = (idx % 2 === 0);
         return {
           letter: ltr,
           left: { type: isALeft ? 'A' : 'B', file: `${leftVal}.png` },
@@ -119,7 +127,7 @@ export function renderClue(spot, isAnswer, themeId, clueNum = 24) {
   const diceWord = isTheme2_4 ? 'eggs' : 'dice';
   const poem = `Count the numbers on the ${diceWord}.<br>Add or subtract them as shown,<br>then match your answer to the numbered<br>letters above to reveal the hidden clue.`;
   const cleaned = cleanLetters(spot);
-  const target = (cleaned && !cleaned.startsWith('LOCATION') && !cleaned.startsWith('ANSWER')) ? cleaned.slice(0, 12) : 'DINING TABLE';
+  const target = (cleaned) ? cleaned.slice(0, 12) : 'DINING TABLE';
   const puzzleData = BunnyChickDicePuzzle.getPuzzleData(target);
   const cfg = {
     headerY: 62.4,

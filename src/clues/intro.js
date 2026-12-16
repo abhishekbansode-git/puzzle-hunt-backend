@@ -3,6 +3,7 @@
  * - Page 1: Hiding Order host checklist card
  * - Page 2: Happy Easter intro poem card
  */
+import { escapeHtml } from '../helpers.js';
 
 export function renderHidingOrderCardInnerHtml(activeClues, themeId = 1) {
   const list = Array.isArray(activeClues) && activeClues.length > 0 ? activeClues : [];
@@ -29,14 +30,14 @@ export function renderHidingOrderCardInnerHtml(activeClues, themeId = 1) {
       listHtml += `
         <div style="display:flex; align-items:baseline; white-space:nowrap; line-height:1.25;">
           <span style="font-weight:${clueWeight}; margin-right:4px;">CLUE ${i}-</span>
-          <span style="font-weight:${clueWeight};">${loc}</span>
+          <span style="font-weight:${clueWeight};">${escapeHtml(loc)}</span>
         </div>
       `;
     }
     listHtml += `
       <div style="display:flex; align-items:baseline; white-space:nowrap; line-height:1.25; margin-top:6px;">
         <span style="font-weight:${clueWeight}; margin-right:4px;">GIFT LOCATION-</span>
-        <span style="font-weight:${clueWeight};">${giftLead}</span>
+        <span style="font-weight:${clueWeight};">${escapeHtml(giftLead)}</span>
       </div>
     `;
     listHtml += `</div>`;
@@ -56,7 +57,7 @@ export function renderHidingOrderCardInnerHtml(activeClues, themeId = 1) {
       listHtml += `
         <div style="display:flex; align-items:baseline; white-space:nowrap; line-height:1.25;">
           <span style="font-weight:${clueWeight}; margin-right:4px;">CLUE ${i}-</span>
-          <span style="font-weight:${clueWeight};">${loc}</span>
+          <span style="font-weight:${clueWeight};">${escapeHtml(loc)}</span>
         </div>
       `;
     }
@@ -69,14 +70,14 @@ export function renderHidingOrderCardInnerHtml(activeClues, themeId = 1) {
       listHtml += `
         <div style="display:flex; align-items:baseline; white-space:nowrap; line-height:1.25;">
           <span style="font-weight:${clueWeight}; margin-right:4px;">CLUE ${i}-</span>
-          <span style="font-weight:${clueWeight};">${loc}</span>
+          <span style="font-weight:${clueWeight};">${escapeHtml(loc)}</span>
         </div>
       `;
     }
     listHtml += `
       <div style="display:flex; align-items:baseline; white-space:nowrap; line-height:1.25; margin-top:6px;">
         <span style="font-weight:${clueWeight}; margin-right:4px;">GIFT LOCATION-</span>
-        <span style="font-weight:${clueWeight};">${giftLead}</span>
+        <span style="font-weight:${clueWeight};">${escapeHtml(giftLead)}</span>
       </div>
     `;
     listHtml += `</div></div>`;
@@ -119,7 +120,7 @@ export function renderHidingOrderCardInnerHtml(activeClues, themeId = 1) {
 
       <!-- Instructions -->
       <div style="position:absolute; top:122px; left:40px; width:400px; font-family:var(--font-roboto); font-size:16px; font-weight:400; line-height:1.4; color:#2c1810; text-align:left;">
-        Give CLUE 1 with the letter. Hide the remaining clues in the locations listed below. (CLUE 1's answer will lead them to the ${firstLead.toLowerCase()}, etc.) Clue ${count} will lead them to the ${giftLead.toLowerCase()} and the gift.
+        Give CLUE 1 with the letter. Hide the remaining clues in the locations listed below. (CLUE 1's answer will lead them to the ${escapeHtml(firstLead.toLowerCase())}, etc.) Clue ${count} will lead them to the ${escapeHtml(giftLead.toLowerCase())} and the gift.
       </div>
 
       <!-- Clue List -->

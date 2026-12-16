@@ -208,7 +208,7 @@ const MirrorGridCipher = {
 export function renderClue(spot, isAnswer, themeId, clueNum = 14) {
   const theme = parseInt(themeId) || 1 || 1;
   const cleaned = cleanLetters(spot);
-  const target = (cleaned && !cleaned.startsWith('LOCATION') && !cleaned.startsWith('ANSWER')) ? cleaned.slice(0, 10) : 'FRIDGE';
+  const target = (cleaned) ? cleaned.slice(0, 10) : 'FRIDGE';
   const grid = MirrorGridCipher.generateMirrorGrid(target, 'auto', theme);
   const colorMap = MirrorGridCipher.getColorMap ? MirrorGridCipher.getColorMap(theme) : MirrorGridCipher.colorMap;
 
