@@ -27,18 +27,20 @@ function getCorsHeaders(request, env) {
   const allowedRaw = (env && env.ALLOWED_ORIGINS) ? env.ALLOWED_ORIGINS : '*';
   const allowedList = allowedRaw.split(',').map(s => s.trim()).filter(Boolean);
 
-  let allowOrigin = '*';
-  if (!allowedList.includes('*')) {
-    allowOrigin = allowedList.includes(origin) ? origin : allowedList[0] || '';
-  }
-
-  return {
-    'Access-Control-Allow-Origin': allowOrigin,
+  const headers = {
     'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
     'Access-Control-Allow-Headers': 'Content-Type',
     'Access-Control-Max-Age': '86400',
     'Vary': 'Origin'
   };
+
+  if (allowedList.includes('*')) {
+    headers['Access-Control-Allow-Origin'] = '*';
+  } else if (origin && allowedList.includes(origin)) {
+    headers['Access-Control-Allow-Origin'] = origin;
+  }
+
+  return headers;
 }
 
 function jsonResponse(data, status, request, env) {
