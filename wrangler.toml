@@ -4,6 +4,6 @@ compatibility_date = "2025-01-01"
 
 [vars]
 # Comma-separated allowed frontend origins, or "*" for open local/staging testing.
-# Before production launch, set this to your GitHub Pages origin, e.g. "https://yourusername.github.io"
-ALLOWED_ORIGINS = "https://abhishekbansode-git.github.io"
+# Production frontend origins (GitHub Pages + Cloudflare Pages).
+ALLOWED_ORIGINS = "https://abhishekbansode-git.github.io,https://easter-scavenger-hunt.pages.dev"
 
