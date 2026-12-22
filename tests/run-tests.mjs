@@ -155,22 +155,27 @@ async function runTests() {
     const cluesList = Array.from({ length: count }, (_, i) => ({ location: `Spot${i + 1}` }));
     for (const t of [1, 2, 3, 4]) {
       const hostHtml = renderHidingOrderCardInnerHtml(cluesList, t);
-      const topMatch = hostHtml.match(/position:absolute; top:(\d+)px; left:0; width:100%; display:flex; justify-content:center; font-family:var\(--font-franklin\); font-size:([\d.]+)px;/);
+      const topMatch = hostHtml.match(/position:absolute; top:(\d+)px; left:40px; width:400px; display:flex; justify-content:center; font-family:var\(--font-franklin\); font-size:([\d.]+)px;/);
       assert(topMatch, `R03: missing checklist container for ${count} clues t${t}`);
       const listTop = Number(topMatch[1]);
       const fontSize = Number(topMatch[2]);
       const lineHeight = count > 24 ? 1.2 : 1.25;
-      const gap = count > 24 ? 5 : 10;
-      const giftMargin = count > 24 ? 4 : 6;
-      const col2Rows = (count - Math.ceil(count / 2)) + 1;
-      const computedBottom = listTop + col2Rows * (fontSize * lineHeight) + (col2Rows - 1) * gap + giftMargin;
-      assert(computedBottom <= 610, `R03: ${count}-clue host list bottom ${computedBottom} exceeds safe bound`);
+      const gap = count > 24 ? 4.5 : 9;
+      const giftMargin = 0;
+      const col1Rows = Math.ceil((count + 1) / 2);
+      const col2Rows = (count - col1Rows) + 1;
+      const maxRows = Math.max(col1Rows, col2Rows);
+      const computedBottom = listTop + maxRows * (fontSize * lineHeight) + (maxRows - 1) * gap + giftMargin;
+      assert(computedBottom <= 575, `R03: ${count}-clue host list bottom ${computedBottom} exceeds safe bound`);
       assert(hostHtml.includes('GIFT LOCATION-'), `R03: missing gift row for ${count} clues t${t}`);
+      assert(hostHtml.includes('grid-template-columns:minmax(0, 1fr) minmax(0, 1fr);'), `R03: expected full-width 2-col grid for ${count} clues t${t}`);
       if (t === 1 || t === 3) {
         assert(hostHtml.includes('z-index:5; overflow:hidden;'), `R03: corner art should render behind text on t${t}`);
       }
       if (t === 3) {
         assert(!hostHtml.includes('right:98px;'), 'R03: Design 3 right graphic should not sit at right:98px');
+        assert(hostHtml.includes('left:11.34%; bottom:22.43%; width:67.01%;'), 'R03: Design 3 bunny should stay percentage-locked to eggs');
+        assert(hostHtml.includes('transform-origin:bottom center;'), 'R03: Design 3 right graphic should flip around bottom center');
       }
     }
   }
