@@ -36,7 +36,7 @@ export function renderClue(spot, isAnswer, themeId, clueNum = 18) {
     2: 'rgb(133, 173, 201)', // Row 2 (48.png)
     3: 'rgb(202, 194, 131)', // Row 3 (41.png)
     4: 'rgb(153, 151, 159)', // Row 4 (E11.png)
-    5: 'rgb(231, 182, 100)', // Row 5 (E7.png)
+    5: 'rgb(226, 132, 166)', // Row 5 (E7.png - pink)
     6: 'rgb(186, 174, 214)', // Row 6 (39.png)
     7: 'rgb(186, 224, 163)', // Row 7 (42.png)
     8: 'rgb(181, 138, 171)'  // Row 8 (49.png)

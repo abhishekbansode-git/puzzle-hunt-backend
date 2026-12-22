@@ -9,6 +9,13 @@ export function renderHidingOrderCardInnerHtml(activeClues, themeId = 1) {
   const list = Array.isArray(activeClues) && activeClues.length > 0 ? activeClues : [];
   const count = list.length > 0 ? list.length : 12;
   const isTwoCol = count > 12;
+  const isCompact = count > 24;
+  const listTop = isCompact ? 230 : 246;
+  const listFontSize = isCompact ? 12.5 : 14;
+  const listLineHeight = isCompact ? 1.2 : 1.25;
+  const rowGap = isCompact ? 5 : 10;
+  const colGap = isCompact ? 20 : 24;
+  const giftMarginTop = isCompact ? 4 : 6;
   const theme = parseInt(themeId, 10) || 1;
   const titleWeight = 400;
 
@@ -18,9 +25,9 @@ export function renderHidingOrderCardInnerHtml(activeClues, themeId = 1) {
 
   let listHtml = '';
   if (!isTwoCol) {
-    listHtml = `<div style="display:flex; flex-direction:column; gap:10px;">`;
+    listHtml = `<div style="display:flex; flex-direction:column; gap:${rowGap}px;">`;
     listHtml += `
-      <div style="display:flex; align-items:baseline; white-space:nowrap; line-height:1.25;">
+      <div style="display:flex; align-items:baseline; white-space:nowrap; line-height:${listLineHeight};">
         <span style="font-weight:${clueWeight}; margin-right:4px;">CLUE 1-</span>
         <span style="font-weight:${clueWeight};">Give with Letter</span>
       </div>
@@ -28,14 +35,14 @@ export function renderHidingOrderCardInnerHtml(activeClues, themeId = 1) {
     for (let i = 2; i <= count; i++) {
       const loc = (list[i - 2] && list[i - 2].location && list[i - 2].location.trim()) ? list[i - 2].location.trim() : `Location ${i}`;
       listHtml += `
-        <div style="display:flex; align-items:baseline; white-space:nowrap; line-height:1.25;">
+        <div style="display:flex; align-items:baseline; white-space:nowrap; line-height:${listLineHeight};">
           <span style="font-weight:${clueWeight}; margin-right:4px;">CLUE ${i}-</span>
           <span style="font-weight:${clueWeight};">${escapeHtml(loc)}</span>
         </div>
       `;
     }
     listHtml += `
-      <div style="display:flex; align-items:baseline; white-space:nowrap; line-height:1.25; margin-top:6px;">
+      <div style="display:flex; align-items:baseline; white-space:nowrap; line-height:${listLineHeight}; margin-top:${giftMarginTop}px;">
         <span style="font-weight:${clueWeight}; margin-right:4px;">GIFT LOCATION-</span>
         <span style="font-weight:${clueWeight};">${escapeHtml(giftLead)}</span>
       </div>
@@ -43,11 +50,11 @@ export function renderHidingOrderCardInnerHtml(activeClues, themeId = 1) {
     listHtml += `</div>`;
   } else {
     const half = Math.ceil(count / 2);
-    listHtml = `<div style="display:flex; flex-direction:row; gap:24px;">`;
+    listHtml = `<div style="display:flex; flex-direction:row; gap:${colGap}px;">`;
     // Col 1
-    listHtml += `<div style="display:flex; flex-direction:column; gap:10px;">`;
+    listHtml += `<div style="display:flex; flex-direction:column; gap:${rowGap}px;">`;
     listHtml += `
-      <div style="display:flex; align-items:baseline; white-space:nowrap; line-height:1.25;">
+      <div style="display:flex; align-items:baseline; white-space:nowrap; line-height:${listLineHeight};">
         <span style="font-weight:${clueWeight}; margin-right:4px;">CLUE 1-</span>
         <span style="font-weight:${clueWeight};">Give with Letter</span>
       </div>
@@ -55,7 +62,7 @@ export function renderHidingOrderCardInnerHtml(activeClues, themeId = 1) {
     for (let i = 2; i <= half; i++) {
       const loc = (list[i - 2] && list[i - 2].location && list[i - 2].location.trim()) ? list[i - 2].location.trim() : `Location ${i}`;
       listHtml += `
-        <div style="display:flex; align-items:baseline; white-space:nowrap; line-height:1.25;">
+        <div style="display:flex; align-items:baseline; white-space:nowrap; line-height:${listLineHeight};">
           <span style="font-weight:${clueWeight}; margin-right:4px;">CLUE ${i}-</span>
           <span style="font-weight:${clueWeight};">${escapeHtml(loc)}</span>
         </div>
@@ -64,18 +71,18 @@ export function renderHidingOrderCardInnerHtml(activeClues, themeId = 1) {
     listHtml += `</div>`;
 
     // Col 2
-    listHtml += `<div style="display:flex; flex-direction:column; gap:10px;">`;
+    listHtml += `<div style="display:flex; flex-direction:column; gap:${rowGap}px;">`;
     for (let i = half + 1; i <= count; i++) {
       const loc = (list[i - 2] && list[i - 2].location && list[i - 2].location.trim()) ? list[i - 2].location.trim() : `Location ${i}`;
       listHtml += `
-        <div style="display:flex; align-items:baseline; white-space:nowrap; line-height:1.25;">
+        <div style="display:flex; align-items:baseline; white-space:nowrap; line-height:${listLineHeight};">
           <span style="font-weight:${clueWeight}; margin-right:4px;">CLUE ${i}-</span>
           <span style="font-weight:${clueWeight};">${escapeHtml(loc)}</span>
         </div>
       `;
     }
     listHtml += `
-      <div style="display:flex; align-items:baseline; white-space:nowrap; line-height:1.25; margin-top:6px;">
+      <div style="display:flex; align-items:baseline; white-space:nowrap; line-height:${listLineHeight}; margin-top:${giftMarginTop}px;">
         <span style="font-weight:${clueWeight}; margin-right:4px;">GIFT LOCATION-</span>
         <span style="font-weight:${clueWeight};">${escapeHtml(giftLead)}</span>
       </div>
@@ -87,11 +94,11 @@ export function renderHidingOrderCardInnerHtml(activeClues, themeId = 1) {
   if (theme === 1) {
     cornerGfxHtml = `
       <!-- Bottom Corner Graphics (Design 1) -->
-      <div style="position:absolute; inset:0; pointer-events:none; z-index:15; overflow:hidden;">
-        <div style="position:absolute; left:-20px; bottom:35px; width:145px; transform:rotate(19deg); transform-origin:bottom left;">
+      <div style="position:absolute; inset:0; pointer-events:none; z-index:5; overflow:hidden;">
+        <div style="position:absolute; left:-14px; bottom:8px; width:108px; transform:rotate(19deg); transform-origin:bottom left;">
           <img src="assets/graphics/theme1/3.png" alt="Left Graphic" style="width:100%; height:auto; display:block;">
         </div>
-        <div style="position:absolute; right:-11px; bottom:22px; width:89px; transform:rotate(-16deg); transform-origin:bottom right;">
+        <div style="position:absolute; right:-6px; bottom:8px; width:64px; transform:rotate(-16deg); transform-origin:bottom right;">
           <img src="assets/graphics/theme1/5.png" alt="Right Graphic" style="width:100%; height:auto; display:block;">
         </div>
       </div>
@@ -99,12 +106,12 @@ export function renderHidingOrderCardInnerHtml(activeClues, themeId = 1) {
   } else if (theme === 3) {
     cornerGfxHtml = `
       <!-- Bottom Corner Graphics (Design 3) -->
-      <div style="position:absolute; inset:0; pointer-events:none; z-index:15; overflow:hidden;">
-        <div style="position:absolute; left:6px; bottom:7px; width:97px; transform:rotate(-1deg); transform-origin:bottom left;">
-          <img src="assets/graphics/theme3/1.png" alt="Left Behind Graphic" style="position:absolute; left:11px; bottom:15px; width:65px; z-index:1; display:block;">
+      <div style="position:absolute; inset:0; pointer-events:none; z-index:5; overflow:hidden;">
+        <div style="position:absolute; left:4px; bottom:4px; width:78px; transform:rotate(-1deg); transform-origin:bottom left;">
+          <img src="assets/graphics/theme3/1.png" alt="Left Behind Graphic" style="position:absolute; left:9px; bottom:11px; width:48px; z-index:1; display:block;">
           <img src="assets/graphics/theme3/13.png" alt="Left Graphic" style="position:relative; width:100%; height:auto; z-index:2; display:block;">
         </div>
-        <div style="position:absolute; right:98px; bottom:-5px; width:99px; transform:rotate(-6deg) scaleX(-1); transform-origin:bottom right;">
+        <div style="position:absolute; right:6px; bottom:2px; width:72px; transform:rotate(-6deg) scaleX(-1); transform-origin:bottom right;">
           <img src="assets/graphics/theme3/16.png" alt="Right Graphic" style="width:100%; height:auto; display:block;">
         </div>
       </div>
@@ -114,17 +121,17 @@ export function renderHidingOrderCardInnerHtml(activeClues, themeId = 1) {
   return `
     <div style="position:absolute; inset:0; width:100%; height:100%; pointer-events:none; font-family:var(--font-franklin);">
       <!-- Title -->
-      <div style="position:absolute; top:53px; left:0; width:100%; text-align:center; font-family:var(--font-baskerville); font-size:37px; font-weight:${titleWeight}; letter-spacing:1.5px; color:#2c1810; line-height:1.1; text-transform:uppercase;">
+      <div style="position:absolute; top:53px; left:0; width:100%; text-align:center; font-family:var(--font-baskerville); font-size:37px; font-weight:${titleWeight}; letter-spacing:1.5px; color:#2c1810; line-height:1.1; text-transform:uppercase; z-index:10;">
         HIDING ORDER!
       </div>
 
       <!-- Instructions -->
-      <div style="position:absolute; top:122px; left:40px; width:400px; font-family:var(--font-roboto); font-size:16px; font-weight:400; line-height:1.4; color:#2c1810; text-align:left;">
+      <div style="position:absolute; top:122px; left:40px; width:400px; font-family:var(--font-roboto); font-size:16px; font-weight:400; line-height:1.4; color:#2c1810; text-align:left; z-index:10;">
         Give CLUE 1 with the letter. Hide the remaining clues in the locations listed below. (CLUE 1's answer will lead them to the ${escapeHtml(firstLead.toLowerCase())}, etc.) Clue ${count} will lead them to the ${escapeHtml(giftLead.toLowerCase())} and the gift.
       </div>
 
       <!-- Clue List -->
-      <div style="position:absolute; top:246px; left:0; width:100%; display:flex; justify-content:center; font-family:var(--font-franklin); font-size:14px; color:#2c1810;">
+      <div style="position:absolute; top:${listTop}px; left:0; width:100%; display:flex; justify-content:center; font-family:var(--font-franklin); font-size:${listFontSize}px; color:#2c1810; z-index:10;">
         ${listHtml}
       </div>
 

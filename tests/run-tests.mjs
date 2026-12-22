@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 
 import worker from '../src/index.js';
 import { renderPuzzle } from '../src/clues/index.js';
+import { renderHidingOrderCardInnerHtml } from '../src/clues/intro.js';
 import { recalculateDynamicClueMapping, getActiveHuntClues } from '../src/logic-builder.js';
 import { buildPrintDocumentHtml } from '../src/print-builder.js';
 
@@ -114,6 +115,65 @@ async function runTests() {
   assert(p12Theme4.includes('border-color:#c67d53;'));
   const p15Chair = renderPuzzle(15, 'CHAIR', false, 4, 15);
   assert(!p15Chair.includes('undefined'));
+
+  // R01: Clue 22 keeps scrambled order (0,4,3,2,1,5) with no leftover template letters and exact blank count
+  const clue22Sides = { 1: 4, 2: 3, 3: 7, 4: 3, 5: 8, 6: 6, 7: 10, 8: 9, 9: 4, 10: 4, 11: 5, 12: 4, 13: 8, 14: 11 };
+  const sortStr = (s) => s.split('').sort().join('');
+  for (const w of ['A', 'BED', 'SOFA', 'CLOCK', 'SHOWER', 'CLOSET', 'MIRROR', 'STAIRS', 'PANTRY']) {
+    for (const t of [1, 2, 3, 4]) {
+      for (const ans of [false, true]) {
+        const html = renderPuzzle(22, w, ans, t, 22);
+        const items = [...html.matchAll(/clue22-shape-item (crossed-out)?[\s\S]*?clue22\/(\d+)\.png[\s\S]*?clue22-shape-letter"[^>]*>([A-Za-z])</g)];
+        assert.equal(items.length, 14, `R01: expected 14 shapes for ${w} t${t}`);
+        const oddLetters = items.filter(m => clue22Sides[Number(m[2])] % 2 === 1).map(m => m[3].toUpperCase()).join('');
+        assert.equal(sortStr(oddLetters), sortStr(w), `R01: odd shapes for ${w} t${t} ans=${ans} gave ${oddLetters}`);
+        if (w === 'SHOWER') assert.equal(oddLetters, 'SEWOHR');
+        if (w === 'PANTRY') assert.equal(oddLetters, 'PRTNAY');
+        if (w === 'BED') assert.equal(oddLetters, 'BDE');
+        if (ans) {
+          for (const m of items) {
+            const isEven = clue22Sides[Number(m[2])] % 2 === 0;
+            assert.equal(Boolean(m[1]), isEven, `R01: crossout mismatch for shape ${m[2]} on ${w}`);
+          }
+        }
+        const dashes = [...html.matchAll(/clue22-dash-letter"[^>]*>\s*([A-Za-z])\s*</g)].map(m => m[1].toUpperCase());
+        assert.equal(dashes.length, w.length, `R01: blank count mismatch for ${w}`);
+        assert.equal(dashes.join(''), w, `R01: blank letters mismatch for ${w}`);
+      }
+    }
+  }
+
+  // R09: Clue 18 Designs 2 & 4 use pink rgb(226, 132, 166) for Row 5 (E7.png), not gold
+  for (const t of [2, 4]) {
+    const p18Stairs = renderPuzzle(18, 'STAIRS', false, t, 20);
+    assert(p18Stairs.includes('color:rgb(226, 132, 166);'), `R09: expected pink digit color on theme ${t}`);
+    assert(!p18Stairs.includes('rgb(231, 182, 100)'), `R09: gold digit color must not appear on theme ${t}`);
+  }
+
+  // R03: Host checklist fits inside 678.97px card for 24 & 32 clues, corner art behind text & in corners
+  for (const count of [24, 32]) {
+    const cluesList = Array.from({ length: count }, (_, i) => ({ location: `Spot${i + 1}` }));
+    for (const t of [1, 2, 3, 4]) {
+      const hostHtml = renderHidingOrderCardInnerHtml(cluesList, t);
+      const topMatch = hostHtml.match(/position:absolute; top:(\d+)px; left:0; width:100%; display:flex; justify-content:center; font-family:var\(--font-franklin\); font-size:([\d.]+)px;/);
+      assert(topMatch, `R03: missing checklist container for ${count} clues t${t}`);
+      const listTop = Number(topMatch[1]);
+      const fontSize = Number(topMatch[2]);
+      const lineHeight = count > 24 ? 1.2 : 1.25;
+      const gap = count > 24 ? 5 : 10;
+      const giftMargin = count > 24 ? 4 : 6;
+      const col2Rows = (count - Math.ceil(count / 2)) + 1;
+      const computedBottom = listTop + col2Rows * (fontSize * lineHeight) + (col2Rows - 1) * gap + giftMargin;
+      assert(computedBottom <= 610, `R03: ${count}-clue host list bottom ${computedBottom} exceeds safe bound`);
+      assert(hostHtml.includes('GIFT LOCATION-'), `R03: missing gift row for ${count} clues t${t}`);
+      if (t === 1 || t === 3) {
+        assert(hostHtml.includes('z-index:5; overflow:hidden;'), `R03: corner art should render behind text on t${t}`);
+      }
+      if (t === 3) {
+        assert(!hostHtml.includes('right:98px;'), 'R03: Design 3 right graphic should not sit at right:98px');
+      }
+    }
+  }
 
   const mapped = recalculateDynamicClueMapping(init24.clues, { skipMaxCap: true, preserveLocked: true });
   const active = getActiveHuntClues(mapped, true);
