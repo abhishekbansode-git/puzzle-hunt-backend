@@ -7,3 +7,13 @@ compatibility_date = "2025-01-01"
 # Production frontend origins (GitHub Pages + Cloudflare Pages).
 ALLOWED_ORIGINS = "https://abhishekbansode-git.github.io,https://easter-scavenger-hunt.pages.dev"
 
+# Limits each internet connection to about 120 requests a minute.
+# Needs Wrangler 4.36.0 or later. namespace_id must be unique in the account.
+[[ratelimits]]
+name = "RATE_LIMITER"
+namespace_id = "1001"
+
+  [ratelimits.simple]
+  limit = 120
+  period = 60
+

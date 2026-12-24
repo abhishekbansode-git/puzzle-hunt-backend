@@ -31,17 +31,22 @@ export function renderClue(spot, isAnswer, themeId, clueNum = 6) {
     tableRowsHtml += '</tr>';
   }
 
-  const baseLineW = 63;
-  const baseGap = 30;
-  const totalSlotW = word.length * baseLineW + Math.max(0, word.length - 1) * baseGap;
-  const ansScale = totalSlotW > 380 ? (380 / totalSlotW) : 1;
+  const maxRowW = 380;
+  let lineW = 63;
+  let slotGap = 30;
+  let ansFontSize = 22;
+  if (word.length > 4) {
+    slotGap = word.length <= 7 ? 20 : (word.length <= 10 ? 12 : (word.length <= 12 ? 8 : 5));
+    lineW = Math.min(63, Math.floor(((maxRowW - Math.max(0, word.length - 1) * slotGap) / word.length) * 10) / 10);
+    ansFontSize = lineW >= 26 ? 22 : (lineW >= 22 ? 20 : 18);
+  }
 
   const slotsHtml = word.split('').map(char => `
-    <div class="clue8-ans-slot" style="width: ${baseLineW}px;">
-      <div class="clue8-ans-letter ${isAnswer ? 'visible puzzle-ans-highlight' : ''}" style="font-size: 22px;">
+    <div class="clue8-ans-slot" style="width: ${lineW}px;">
+      <div class="clue8-ans-letter ${isAnswer ? 'visible puzzle-ans-highlight' : ''}" style="font-size: ${ansFontSize}px;">
         ${isAnswer ? char : ''}
       </div>
-      <div class="clue8-ans-line" style="width: ${baseLineW}px; height: 2px; background-color: #1e293b;"></div>
+      <div class="clue8-ans-line" style="width: ${lineW}px; height: 2px; background-color: #1e293b;"></div>
     </div>
   `).join('');
 
@@ -87,7 +92,7 @@ export function renderClue(spot, isAnswer, themeId, clueNum = 6) {
       </div>
 
       <!-- Answer Underline Blanks -->
-      <div class="clue8-answers-wrap" style="transform: translate(-50%, 478px) scale(${ansScale}); transform-origin: center center; gap: ${baseGap}px;">
+      <div class="clue8-answers-wrap" style="transform: translate(-50%, 478px); gap: ${slotGap}px;">
         ${slotsHtml}
       </div>
 

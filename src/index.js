@@ -199,6 +199,30 @@ function isAll32CatalogQuery(url, rawUrl) {
   return s.slice(qIdx + 1).split('&').some(pair => pair === 'catalog=all32');
 }
 
+/**
+ * Refuses blocked addresses and connections that send too many requests.
+ * BLOCKED_IPS is an optional comma-separated secret. RATE_LIMITER is set in wrangler.toml.
+ * If the limiter is missing or fails, requests are allowed so buyers are not locked out.
+ */
+async function checkAccess(request, env) {
+  const ip = request.headers.get('CF-Connecting-IP') || '';
+  const blocked = String((env && env.BLOCKED_IPS) || '').split(',').map(s => s.trim()).filter(Boolean);
+  if (ip && blocked.includes(ip)) {
+    return jsonResponse({ error: 'Access blocked' }, 403, request, env);
+  }
+  if (ip && env && env.RATE_LIMITER) {
+    try {
+      const { success } = await env.RATE_LIMITER.limit({ key: ip });
+      if (!success) {
+        return jsonResponse({ error: 'Too many requests. Please wait a minute and try again.' }, 429, request, env);
+      }
+    } catch (err) {
+      console.error('Rate limiter unavailable', err);
+    }
+  }
+  return null;
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -210,6 +234,9 @@ export default {
         headers: getCorsHeaders(request, env)
       });
     }
+
+    const refused = await checkAccess(request, env);
+    if (refused) return refused;
 
     if (request.method === 'GET' && (path === '/api/health' || path === '/')) {
       return jsonResponse({ ok: true, service: 'easter-scavenger-hunt-api', version: '2.0.0' }, 200, request, env);

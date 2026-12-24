@@ -53,7 +53,8 @@ export function renderClue(spot, isAnswer, themeId, clueNum = 22) {
       if (effectiveOdd && typeof shape.wordIdx === 'number') {
         letter = word[shape.wordIdx];
       }
-      letter = lowercaseShapeIds.has(shape.id) ? letter.toLowerCase() : letter.toUpperCase();
+      // Keep L as a capital: a lowercase l looks the same as a capital I in this font.
+      letter = (lowercaseShapeIds.has(shape.id) && letter.toUpperCase() !== 'L') ? letter.toLowerCase() : letter.toUpperCase();
 
       const isCrossed = isAnswer && !effectiveOdd;
       const isAlt = !isUnusedOdd && [1, 6, 8, 12, 13].includes(shape.id);

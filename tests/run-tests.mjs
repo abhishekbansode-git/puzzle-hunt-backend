@@ -155,7 +155,7 @@ async function runTests() {
     const cluesList = Array.from({ length: count }, (_, i) => ({ location: `Spot${i + 1}` }));
     for (const t of [1, 2, 3, 4]) {
       const hostHtml = renderHidingOrderCardInnerHtml(cluesList, t);
-      const topMatch = hostHtml.match(/position:absolute; top:(\d+)px; left:40px; width:400px; display:flex; justify-content:center; font-family:var\(--font-franklin\); font-size:([\d.]+)px;/);
+      const topMatch = hostHtml.match(/position:absolute; top:(\d+)px; left:\d+px; width:\d+px; display:flex; justify-content:center; font-family:var\(--font-franklin\); font-size:([\d.]+)px;/);
       assert(topMatch, `R03: missing checklist container for ${count} clues t${t}`);
       const listTop = Number(topMatch[1]);
       const fontSize = Number(topMatch[2]);

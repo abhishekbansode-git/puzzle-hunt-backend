@@ -10,13 +10,18 @@ export function renderHidingOrderCardInnerHtml(activeClues, themeId = 1) {
   const count = list.length > 0 ? list.length : 12;
   const isTwoCol = count > 12;
   const isCompact = count > 24;
-  const listTop = isCompact ? 222 : (isTwoCol ? 228 : 236);
+  const theme = parseInt(themeId, 10) || 1;
+  // Design 2 has large eggs down both sides, so its text needs wider margins.
+  const hasEggSides = theme === 2;
+  const textLeft = hasEggSides ? 56 : 40;
+  const textWidth = 480 - textLeft * 2;
+  const introFontSize = hasEggSides ? 15 : 16;
+  const listTop = isCompact ? (hasEggSides ? 234 : 222) : (isTwoCol && !hasEggSides ? 228 : 236);
   const listFontSize = isCompact ? 13 : (isTwoCol ? 14 : 14.5);
   const listLineHeight = isCompact ? 1.2 : 1.25;
   const rowGap = isCompact ? 4.5 : (isTwoCol ? 9 : 9);
-  const colGap = isCompact ? 16 : 20;
+  const colGap = hasEggSides ? 10 : (isCompact ? 16 : 20);
   const giftMarginTop = 0;
-  const theme = parseInt(themeId, 10) || 1;
   const titleWeight = 400;
 
   const firstLead = (list[0] && list[0].location && list[0].location.trim()) ? list[0].location.trim() : 'television';
@@ -126,12 +131,12 @@ export function renderHidingOrderCardInnerHtml(activeClues, themeId = 1) {
       </div>
 
       <!-- Instructions -->
-      <div style="position:absolute; top:122px; left:40px; width:400px; font-family:var(--font-roboto); font-size:16px; font-weight:400; line-height:1.4; color:#2c1810; text-align:left; z-index:10;">
+      <div style="position:absolute; top:122px; left:${textLeft}px; width:${textWidth}px; font-family:var(--font-roboto); font-size:${introFontSize}px; font-weight:400; line-height:1.4; color:#2c1810; text-align:left; z-index:10;">
         Give CLUE 1 with the letter. Hide the remaining clues in the locations listed below. (CLUE 1's answer will lead them to the ${escapeHtml(firstLead.toLowerCase())}, etc.) Clue ${count} will lead them to the ${escapeHtml(giftLead.toLowerCase())} and the gift.
       </div>
 
       <!-- Clue List -->
-      <div style="position:absolute; top:${listTop}px; left:40px; width:400px; display:flex; justify-content:center; font-family:var(--font-franklin); font-size:${listFontSize}px; color:#2c1810; z-index:10;">
+      <div style="position:absolute; top:${listTop}px; left:${textLeft}px; width:${textWidth}px; display:flex; justify-content:center; font-family:var(--font-franklin); font-size:${listFontSize}px; color:#2c1810; z-index:10;">
         ${listHtml}
       </div>
 

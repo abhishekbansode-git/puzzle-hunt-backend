@@ -122,7 +122,7 @@ const PRE_SORTED_DYNAMIC_ASC = [...MASTER_DYNAMIC_PUZZLES]
     ...p,
     noRepeat: p.puzzleId === 21,
     maxUniqueLen: p.puzzleId === 21 ? 9 : 0,
-    noAnyDup: p.puzzleId === 20
+    noAnyDup: p.puzzleId === 20 || p.puzzleId === 6
   }))
   .sort((a, b) => a.maxLen - b.maxLen || ((b.noRepeat || b.noAnyDup || b.maxUniqueLen) ? 1 : 0) - ((a.noRepeat || a.noAnyDup || a.maxUniqueLen) ? 1 : 0) || a.puzzleId - b.puzzleId);
 const PRE_SORTED_DYNAMIC_DESC = [...MASTER_DYNAMIC_PUZZLES]
@@ -130,7 +130,7 @@ const PRE_SORTED_DYNAMIC_DESC = [...MASTER_DYNAMIC_PUZZLES]
     ...p,
     noRepeat: p.puzzleId === 21,
     maxUniqueLen: p.puzzleId === 21 ? 9 : 0,
-    noAnyDup: p.puzzleId === 20
+    noAnyDup: p.puzzleId === 20 || p.puzzleId === 6
   }))
   .sort((a, b) => b.maxLen - a.maxLen || ((a.noRepeat || a.noAnyDup || a.maxUniqueLen) ? 1 : 0) - ((b.noRepeat || b.noAnyDup || b.maxUniqueLen) ? 1 : 0) || a.puzzleId - b.puzzleId);
 const PRE_SORTED_POOL_DESC_LENS = PRE_SORTED_DYNAMIC_DESC.map(p => p.maxLen);
@@ -577,7 +577,7 @@ export function getPublicSlotLimits() {
     dynamicPool: MASTER_DYNAMIC_PUZZLES.map(p => p.maxLen),
     noRepeatCaps: MASTER_DYNAMIC_PUZZLES.filter(p => p.puzzleId === 21).map(p => p.maxLen),
     maxUniqueCaps: MASTER_DYNAMIC_PUZZLES.filter(p => p.puzzleId === 21).map(p => ({ maxLen: p.maxLen, maxUniqueLen: 9 })),
-    noAnyDupCaps: MASTER_DYNAMIC_PUZZLES.filter(p => p.puzzleId === 20).map(p => p.maxLen),
+    noAnyDupCaps: MASTER_DYNAMIC_PUZZLES.filter(p => p.puzzleId === 20 || p.puzzleId === 6).map(p => p.maxLen),
     staticRules: MASTER_STATIC_PUZZLES.map(sp => {
       const merged = [sp.location, ...(Array.isArray(sp.aliases) ? sp.aliases : [])]
         .map(s => String(s || '').trim().toUpperCase())
