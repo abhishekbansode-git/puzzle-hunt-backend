@@ -270,7 +270,7 @@ const Path2D = globalThis.RecordedPath2D;
     const word = cleaned ? cleaned.slice(0, 8) : 'KITCHEN';
     const letters = word.split('');
 
-    const tx = 56, ty = 193.52, tw = 368, th = 200; // Chrome 150 exact SVG box!
+    const tx = 56, ty = 183.52, tw = 368, th = 200; // Chrome 150 exact SVG box (lifted 10px for 8-row bottom clearance)
     ctx.save();
     ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 3; ctx.lineCap = 'round';
     ctx.setLineDash([0, 6.5]);
@@ -300,8 +300,8 @@ const Path2D = globalThis.RecordedPath2D;
       W:'20+3', R:'9+9', S:'10+9', A:'2-1', B:'1+1', D:'2x2', G:'4+3', J:'5x2', M:'10+3',
       P:'8x2', Q:'10+7', U:'10+11', V:'11x2', X:'12x2', Y:'20+5', Z:'13x2'
     };
-    const eqStartY = ty + th + 22;
-    const eqRowH = 16, eqGap = 14.5;
+    const eqStartY = ty + th + 18;
+    const eqRowH = 16, eqGap = 12.5;
     const bx = CARD_W / 2 - 2;
     letters.forEach((ltr, r) => {
       const y = eqStartY + r * (eqRowH + eqGap) + eqRowH;
