@@ -4,12 +4,10 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "wrangler dev",
-    "deploy": "wrangler deploy",
-    "test": "node tests/run-tests.mjs"
-  },
-  "devDependencies": {
-    "wrangler": "^4.36.0"
+    "test": "node tests/run-tests.mjs",
+    "dev": "npx wrangler dev",
+    "dev:node": "node dev-server.mjs",
+    "deploy": "npx wrangler deploy"
   }
 }
 
