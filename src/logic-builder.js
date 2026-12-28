@@ -1453,53 +1453,81 @@ const DEFAULT_CLUES_24 = [
           };
         }
 
+        // Seeded deterministic PRNG (stable across previews & PDF exports)
+        let seed = 2166136261;
+        for (let i = 0; i < cleanWord.length; i++) {
+          seed ^= cleanWord.charCodeAt(i);
+          seed = Math.imul(seed, 16777619);
+        }
+        const rand = () => {
+          seed = (seed + 0x6D2B79F5) | 0;
+          let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+          t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+        const shuffle = (arr) => {
+          for (let i = arr.length - 1; i > 0; i--) {
+            const j = Math.floor(rand() * (i + 1));
+            const tmp = arr[i]; arr[i] = arr[j]; arr[j] = tmp;
+          }
+          return arr;
+        };
+
         const letters = cleanWord.split('');
         const uniqueLetters = [...new Set(letters)];
-        const decoder = [];
+        const pool = [...uniqueLetters];
+        const decoys = ['C', 'K', 'M', 'X', 'P', 'R', 'S', 'T', 'B', 'L', 'D', 'G'];
+        const targetDecLen = Math.min(12, Math.max(10, uniqueLetters.length));
+        for (const dl of decoys) {
+          if (pool.length >= targetDecLen) break;
+          if (!pool.includes(dl)) pool.push(dl);
+        }
+
+        const nums = shuffle(Array.from({ length: pool.length }, (_, i) => i + 1));
         const letterToNum = {};
-        let numCounter = 1;
-
-        uniqueLetters.forEach(ltr => {
-          const n = numCounter++;
-          letterToNum[ltr] = n;
-          decoder.push({ letter: ltr, num: n });
+        const decoder = pool.map((ltr, i) => {
+          letterToNum[ltr] = nums[i];
+          return { letter: ltr, num: nums[i] };
         });
 
-        ['C', 'K', 'M', 'X', 'P', 'R', 'S'].forEach(dl => {
-          if (!letterToNum[dl] && decoder.length < 12) {
-            decoder.push({ letter: dl, num: numCounter++ });
-          }
-        });
+        shuffle(decoder);
+        // Ensure top row never accidentally spells the start of the word or counts 1..N
+        for (let attempt = 0; attempt < 4; attempt++) {
+          const joined = decoder.map(x => x.letter).join('');
+          const firstNums = decoder.slice(0, 3).map(x => x.num).join(',');
+          if ((cleanWord.length >= 3 && joined.includes(cleanWord.slice(0, 3))) || firstNums === '1,2,3') {
+            shuffle(decoder);
+          } else break;
+        }
 
+        let prevKey = '';
         const rows = [];
         for (let i = 0; i < letters.length; i += 3) {
           const rowSlice = letters.slice(i, i + 3);
           const eqRow = rowSlice.map((ltr, idx) => {
             const targetSum = letterToNum[ltr] || 5;
-            const isALeft = (idx % 2 === 0);
-            if (targetSum === 1) {
-              return {
-                letter: ltr,
-                left: { type: isALeft ? 'A' : 'B', file: '2.png' },
-                op: '-',
-                right: { type: isALeft ? 'B' : 'A', file: '1.png' }
-              };
+            const isALeft = ((i + idx) % 2 === 0);
+            const plusPairs = [];
+            const minusPairs = [];
+            for (let a = 1; a <= 6; a++) {
+              for (let b = 1; b <= 6; b++) {
+                if (a + b === targetSum) plusPairs.push({ a, op: '+', b });
+                if (a - b === targetSum) minusPairs.push({ a, op: '-', b });
+              }
             }
-            let leftVal = Math.min(6, Math.max(1, Math.floor(targetSum / 2)));
-            let rightVal = targetSum - leftVal;
-            if (rightVal > 6) {
-              rightVal = 6;
-              leftVal = Math.min(6, Math.max(1, targetSum - 6));
+            const useMinus = minusPairs.length > 0 && (plusPairs.length === 0 || rand() < 0.4);
+            const choices = useMinus ? minusPairs : plusPairs;
+            let pick = choices[Math.floor(rand() * choices.length)] || { a: 3, op: '+', b: 2 };
+            const key = `${pick.a}${pick.op}${pick.b}`;
+            if (choices.length > 1 && key === prevKey) {
+              pick = choices[(choices.indexOf(pick) + 1) % choices.length];
             }
-            if (rightVal < 1) {
-              rightVal = 1;
-              leftVal = Math.max(1, targetSum - 1);
-            }
+            prevKey = `${pick.a}${pick.op}${pick.b}`;
             return {
               letter: ltr,
-              left: { type: isALeft ? 'A' : 'B', file: `${leftVal}.png` },
-              op: '+',
-              right: { type: isALeft ? 'B' : 'A', file: `${rightVal}.png` }
+              left: { type: isALeft ? 'A' : 'B', file: `${pick.a}.png` },
+              op: pick.op,
+              right: { type: isALeft ? 'B' : 'A', file: `${pick.b}.png` }
             };
           });
           rows.push(eqRow);
