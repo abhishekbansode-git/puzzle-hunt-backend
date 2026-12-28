@@ -64,8 +64,8 @@ globalThis.RecordedPath2D = RecordedPath2D;
   function getAssetEggSrc(eggNum) {
     const emb = global.EmbeddedAssets && global.EmbeddedAssets.theme2Eggs;
     if (emb && emb[eggNum]) return emb[eggNum];
-    if (typeof eggNum === 'number' && eggNum >= 38 && eggNum <= 49) return `assets/theme 2/eggs/${eggNum}.png`;
-    return `assets/theme 2/eggs/E${eggNum}.png`;
+    if (typeof eggNum === 'number' && eggNum >= 38 && eggNum <= 49) return `assets/theme 2/eggs/${eggNum}.webp`;
+    return `assets/theme 2/eggs/E${eggNum}.webp`;
   }
 
   function loadImage(src) {
@@ -186,27 +186,27 @@ globalThis.RecordedPath2D = RecordedPath2D;
   async function drawBorderForPage(ctx, pageType, themeId, cardIndex, puzzleId) {
     const emb = global.EmbeddedAssets || {};
     if (pageType === 'intro1') {
-      if (themeId === 1) await drawFullBleedBorder(ctx, (emb.theme1Borders && emb.theme1Borders[1]) || 'assets/theme 1/border/Border 1.png');
+      if (themeId === 1) await drawFullBleedBorder(ctx, (emb.theme1Borders && emb.theme1Borders[1]) || 'assets/theme 1/border/Border 1.webp');
       else if (themeId === 2) await drawEggBorder(ctx, 10);
-      else if (themeId === 3) await drawFullBleedBorder(ctx, emb.theme3Border || 'assets/theme 3/border.png');
-      else if (themeId === 4) await drawFullBleedBorder(ctx, (emb.theme4Borders && emb.theme4Borders[1]) || 'assets/theme 4/border 1.png');
+      else if (themeId === 3) await drawFullBleedBorder(ctx, emb.theme3Border || 'assets/theme 3/border.webp');
+      else if (themeId === 4) await drawFullBleedBorder(ctx, (emb.theme4Borders && emb.theme4Borders[1]) || 'assets/theme 4/border 1.webp');
       return;
     }
     if (pageType === 'intro2') {
-      if (themeId === 1) await drawFullBleedBorder(ctx, (emb.theme1Borders && emb.theme1Borders[3]) || 'assets/theme 1/border/Border 3.png');
+      if (themeId === 1) await drawFullBleedBorder(ctx, (emb.theme1Borders && emb.theme1Borders[3]) || 'assets/theme 1/border/Border 3.webp');
       else if (themeId === 2) await drawEggBorder(ctx, 15);
-      else if (themeId === 3) await drawFullBleedBorder(ctx, emb.theme3Border || 'assets/theme 3/border.png');
-      else if (themeId === 4) await drawFullBleedBorder(ctx, (emb.theme4Borders && emb.theme4Borders[2]) || 'assets/theme 4/border 2.png');
+      else if (themeId === 3) await drawFullBleedBorder(ctx, emb.theme3Border || 'assets/theme 3/border.webp');
+      else if (themeId === 4) await drawFullBleedBorder(ctx, (emb.theme4Borders && emb.theme4Borders[2]) || 'assets/theme 4/border 2.webp');
       return;
     }
     if (themeId === 1) {
       const idx = (cardIndex % 3) + 1;
-      await drawFullBleedBorder(ctx, (emb.theme1Borders && emb.theme1Borders[idx]) || `assets/theme 1/border/Border ${idx}.png`);
+      await drawFullBleedBorder(ctx, (emb.theme1Borders && emb.theme1Borders[idx]) || `assets/theme 1/border/Border ${idx}.webp`);
     } else if (themeId === 3) {
-      await drawFullBleedBorder(ctx, emb.theme3Border || 'assets/theme 3/border.png');
+      await drawFullBleedBorder(ctx, emb.theme3Border || 'assets/theme 3/border.webp');
     } else if (themeId === 4) {
       const idx = (cardIndex % 12) + 1;
-      await drawFullBleedBorder(ctx, (emb.theme4Borders && emb.theme4Borders[idx]) || `assets/theme 4/border ${idx}.png`);
+      await drawFullBleedBorder(ctx, (emb.theme4Borders && emb.theme4Borders[idx]) || `assets/theme 4/border ${idx}.webp`);
     } else if (themeId === 2) {
       const eggIdx = (puzzleId in THEME2_CLUE_EGGS) ? THEME2_CLUE_EGGS[puzzleId] : 0;
       if (eggIdx) await drawEggBorder(ctx, eggIdx);
@@ -271,16 +271,16 @@ globalThis.RecordedPath2D = RecordedPath2D;
     // Corner graphics behind text (z-index:5 vs text z-index:10)
     if (themeId === 1) {
       const [lImg, rImg] = await Promise.all([
-        loadImage('assets/graphics/theme1/3.png'),
-        loadImage('assets/graphics/theme1/5.png')
+        loadImage('assets/graphics/theme1/3.webp'),
+        loadImage('assets/graphics/theme1/5.webp')
       ]);
       drawImgByBox(ctx, lImg, { left: 5, bottom: 14, width: 96, rot: 6, origin: 'bottom-center' });
       drawImgByBox(ctx, rImg, { right: 5, bottom: 14, width: 62, rot: -6, origin: 'bottom-center' });
     } else if (themeId === 3) {
       const [bunnyImg, basketImg, rImg] = await Promise.all([
-        loadImage('assets/graphics/theme3/1.png'),
-        loadImage('assets/graphics/theme3/13.png'),
-        loadImage('assets/graphics/theme3/16.png')
+        loadImage('assets/graphics/theme3/1.webp'),
+        loadImage('assets/graphics/theme3/13.webp'),
+        loadImage('assets/graphics/theme3/16.webp')
       ]);
       const bx = 6, bw = 80;
       const bh = (bw * (basketImg.naturalHeight || 1)) / (basketImg.naturalWidth || 1);
@@ -381,10 +381,10 @@ globalThis.RecordedPath2D = RecordedPath2D;
 
     if (themeId === 1) {
       const [lImg, rImg, b1, b2] = await Promise.all([
-        loadImage('assets/graphics/theme1/9.png'),
-        loadImage('assets/graphics/theme1/21.png'),
-        loadImage('assets/graphics/happyeaster/design1/butterfly1.png'),
-        loadImage('assets/graphics/happyeaster/design1/butterfly2.png')
+        loadImage('assets/graphics/theme1/9.webp'),
+        loadImage('assets/graphics/theme1/21.webp'),
+        loadImage('assets/graphics/happyeaster/design1/butterfly1.webp'),
+        loadImage('assets/graphics/happyeaster/design1/butterfly2.webp')
       ]);
       drawImgByBox(ctx, lImg, { left: -6, bottom: 1, width: 86, rot: 13, origin: 'bottom-left' });
       drawImgByBox(ctx, rImg, { right: -10, bottom: 3, width: 96, origin: 'bottom-right' });
@@ -392,10 +392,10 @@ globalThis.RecordedPath2D = RecordedPath2D;
       drawImgByBox(ctx, b2, { left: 387, top: 340, width: 26 });
     } else if (themeId === 3) {
       const [lImg, rImg, b1, b2] = await Promise.all([
-        loadImage('assets/graphics/theme3/11.png'),
-        loadImage('assets/graphics/theme3/2.png'),
-        loadImage('assets/graphics/happyeaster/design3/butterfly1.png'),
-        loadImage('assets/graphics/happyeaster/design3/butterfly2.png')
+        loadImage('assets/graphics/theme3/11.webp'),
+        loadImage('assets/graphics/theme3/2.webp'),
+        loadImage('assets/graphics/happyeaster/design3/butterfly1.webp'),
+        loadImage('assets/graphics/happyeaster/design3/butterfly2.webp')
       ]);
       drawImgByBox(ctx, lImg, { left: 6, bottom: 5, width: 85, origin: 'bottom-left' });
       drawImgByBox(ctx, rImg, { right: 10, bottom: 6, width: 71, origin: 'bottom-right' });

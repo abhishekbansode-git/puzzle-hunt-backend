@@ -135,7 +135,7 @@ const Path2D = globalThis.RecordedPath2D;
 
     // Left egg strip
     if (themeId === 2 || themeId === 4) {
-      const eggFiles = ['38.png', '48.png', '41.png', 'E11.png', 'E7.png', '39.png', '42.png', '49.png'];
+      const eggFiles = ['38.webp', '48.webp', '41.webp', 'E11.webp', 'E7.webp', '39.webp', '42.webp', '49.webp'];
       const imgs = await Promise.all(eggFiles.map(f => loadImage(`assets/theme 2/eggs/${f}`)));
       const colRight = gLeft - 3.6, colW = 29.5, colTop = gTop - 12.6, colH = 296;
       ctx.save();
@@ -145,7 +145,7 @@ const Path2D = globalThis.RecordedPath2D;
       imgs.forEach((img, r) => drawImgContain(ctx, img, -colW / 2, -colH / 2 + r * rh + rh / 2, colW * 0.92, rh * 0.92));
       ctx.restore();
     } else {
-      const stripImg = await loadImage('assets/graphics/clue18.png');
+      const stripImg = await loadImage('assets/graphics/clue18.webp');
       const sw = 72 * 0.84, sh = 296 * 0.96;
       const sRight = gLeft + 13.7;
       const sCy = gTop - 14.8 + 296 / 2;
@@ -220,11 +220,11 @@ const Path2D = globalThis.RecordedPath2D;
     ctx.restore();
 
     if (themeId === 1) {
-      const [lImg, rImg] = await Promise.all([loadImage('assets/graphics/theme1/3.png'), loadImage('assets/graphics/theme1/10.png')]);
+      const [lImg, rImg] = await Promise.all([loadImage('assets/graphics/theme1/3.webp'), loadImage('assets/graphics/theme1/10.webp')]);
       drawImgByBox(ctx, lImg, { left: -16, bottom: 8, width: 144 });
       drawImgByBox(ctx, rImg, { right: 3, bottom: 12, width: 84 });
     } else if (themeId === 3) {
-      const [lImg, rImg] = await Promise.all([loadImage('assets/graphics/theme3/15.png'), loadImage('assets/graphics/theme3/9.png')]);
+      const [lImg, rImg] = await Promise.all([loadImage('assets/graphics/theme3/15.webp'), loadImage('assets/graphics/theme3/9.webp')]);
       drawImgByBox(ctx, lImg, { left: 1, bottom: 2, width: 137 });
       drawImgByBox(ctx, rImg, { right: 9, bottom: 4, width: 60 });
     }
@@ -280,9 +280,9 @@ const Path2D = globalThis.RecordedPath2D;
     }
     ctx.restore();
 
-    let src = 'assets/graphics/clue19/clue19_design1.png', gx = 8, gy = 289, gw = 339;
-    if (themeId === 3) { src = 'assets/graphics/clue19/clue19_design3.png'; gx = 3; gy = 272; gw = 342; }
-    else if (themeId === 2 || themeId === 4) { src = 'assets/graphics/clue19/clue19_design2.png'; gx = 7; gy = 283; gw = 353; }
+    let src = 'assets/graphics/clue19/clue19_design1.webp', gx = 8, gy = 289, gw = 339;
+    if (themeId === 3) { src = 'assets/graphics/clue19/clue19_design3.webp'; gx = 3; gy = 272; gw = 342; }
+    else if (themeId === 2 || themeId === 4) { src = 'assets/graphics/clue19/clue19_design2.webp'; gx = 7; gy = 283; gw = 353; }
     const img = await loadImage(src);
     const gh = (gw * (img.naturalHeight || 1)) / (img.naturalWidth || 1);
     ctx.drawImage(img, CARD_W / 2 + gx - gw / 2, gy, gw, gh);
@@ -344,8 +344,8 @@ const Path2D = globalThis.RecordedPath2D;
     for (let i = 0; i < N; i++) if (firstIdx[target[i]] === undefined) firstIdx[target[i]] = i;
 
     const [centerEgg, ...icons] = await Promise.all([
-      loadImage(`assets/graphics/clue20/${folder}/egg.png`),
-      ...Array.from({ length: N }, (_, i) => loadImage(`assets/graphics/clue20/${folder}/${firstIdx[target[i]] + 1}.png`))
+      loadImage(`assets/graphics/clue20/${folder}/egg.webp`),
+      ...Array.from({ length: N }, (_, i) => loadImage(`assets/graphics/clue20/${folder}/${firstIdx[target[i]] + 1}.webp`))
     ]);
     const eggW = isT24 ? 193 : 196;
     const eggH = (eggW * (centerEgg.naturalHeight || 1)) / (centerEgg.naturalWidth || 1);
@@ -452,9 +452,9 @@ const Path2D = globalThis.RecordedPath2D;
     };
     const itemImgs = await Promise.all(Array.from({ length: 9 }, (_, i) => {
       const n = i + 1;
-      let s = `assets/graphics/clue21/design1/${n}.png`;
-      if (themeId === 2) s = `assets/graphics/clue21/design2/${n}.png`;
-      else if (themeId === 4) s = n === 1 ? 'assets/graphics/clue21/design2/1a.png' : `assets/graphics/clue21/design2/${n}.png`;
+      let s = `assets/graphics/clue21/design1/${n}.webp`;
+      if (themeId === 2) s = `assets/graphics/clue21/design2/${n}.webp`;
+      else if (themeId === 4) s = n === 1 ? 'assets/graphics/clue21/design2/1a.webp' : `assets/graphics/clue21/design2/${n}.webp`;
       return loadImage(s);
     }));
     itemImgs.forEach((img, i) => {
@@ -530,11 +530,11 @@ const Path2D = globalThis.RecordedPath2D;
 
     // Draw corner graphics BEFORE shapes (z-index 8 vs 10!)
     if (themeId === 1) {
-      const [lImg, rImg] = await Promise.all([loadImage('assets/graphics/theme1/4.png'), loadImage('assets/graphics/theme1/9.png')]);
+      const [lImg, rImg] = await Promise.all([loadImage('assets/graphics/theme1/4.webp'), loadImage('assets/graphics/theme1/9.webp')]);
       drawImgByBox(ctx, lImg, { left: -5, bottom: 7, width: 119 });
       drawImgByBox(ctx, rImg, { right: -9, bottom: -6, width: 101, scaleX: -1 });
     } else if (themeId === 3) {
-      const [lImg, rImg] = await Promise.all([loadImage('assets/graphics/theme3/13.png'), loadImage('assets/graphics/theme3/11.png')]);
+      const [lImg, rImg] = await Promise.all([loadImage('assets/graphics/theme3/13.webp'), loadImage('assets/graphics/theme3/11.webp')]);
       drawImgByBox(ctx, lImg, { left: -3, bottom: 9, width: 123, rot: 9 });
       drawImgByBox(ctx, rImg, { right: 10, bottom: 5, width: 76 });
     }
@@ -577,7 +577,7 @@ const Path2D = globalThis.RecordedPath2D;
     const effAll = shapeDefs.map(resolveEffective);
     const loadedMap = {};
     await Promise.all([...new Set(effAll.map(e => e.effId))].map(async id => {
-      loadedMap[id] = await loadImage(`assets/graphics/clue22/${id}.png`);
+      loadedMap[id] = await loadImage(`assets/graphics/clue22/${id}.webp`);
     }));
 
     const gridCenterX = CARD_W / 2 - 29;
@@ -654,8 +654,8 @@ const Path2D = globalThis.RecordedPath2D;
     const activeKeys = global.LockAndKeyCipher.KEY_DATA.filter(k => activeKeyIds.includes(k.id));
 
     const [lockImgs, keyImgs] = await Promise.all([
-      Promise.all(Array.from({ length: count }, (_, i) => loadImage(`assets/graphics/clue23/${folder}/Lock ${i + 1}.png`))),
-      Promise.all(activeKeys.map(k => loadImage(`assets/graphics/clue23/${folder}/Key ${k.id}.png`)))
+      Promise.all(Array.from({ length: count }, (_, i) => loadImage(`assets/graphics/clue23/${folder}/Lock ${i + 1}.webp`))),
+      Promise.all(activeKeys.map(k => loadImage(`assets/graphics/clue23/${folder}/Key ${k.id}.webp`)))
     ]);
 
     const totalW = count * lockW + Math.max(0, count - 1) * lockGap;
@@ -750,7 +750,7 @@ const Path2D = globalThis.RecordedPath2D;
     const data = global.BunnyChickDicePuzzle.getPuzzleData(target);
     const folder = themeId === 3 ? 'design3' : (isT24 ? 'design2' : 'design1');
     const resolveImg = async (type, file) => {
-      const fname = `${parseInt(file, 10)}.png`;
+      const fname = `${parseInt(file, 10)}.webp`;
       try { return await loadImage(`assets/graphics/clue24/${folder}/${type}/${fname}`); }
       catch (_) { return await loadImage(`assets/graphics/clue24/design1/${type}/${fname}`); }
     };

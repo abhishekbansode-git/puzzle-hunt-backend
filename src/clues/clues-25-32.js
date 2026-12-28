@@ -41,7 +41,7 @@ const Path2D = globalThis.RecordedPath2D;
           font: `700 117px ${fontFam}`
         })), CARD_W, 10, topY + rowH / 2 + 16]);
       } else {
-        const imgs = await Promise.all(chars.map(ch => loadImage(`assets/graphics/clue25/design2/${ch}.png`)));
+        const imgs = await Promise.all(chars.map(ch => loadImage(`assets/graphics/clue25/design2/${ch}.webp`)));
         const ws = imgs.map(im => (rowH * (im.naturalWidth || 1)) / (im.naturalHeight || 1));
         const totalW = ws.reduce((a, b) => a + b, 0) + chars.length * 10;
         let x = (CARD_W - totalW) / 2;
@@ -90,32 +90,32 @@ const Path2D = globalThis.RecordedPath2D;
     const folder = (themeId === 2 || themeId === 4) ? 'design2' : 'design1';
 
     const D1 = [
-      { file: 'basket.png', x: 41, y: 203, w: 78 }, { file: '6.png', x: 127, y: 204, w: 52, rot: 9 },
-      { file: 'Hairband.png', x: 193, y: 210, w: 86 }, { file: '10.png', x: 292, y: 207, w: 65 }, { file: 'Cake.png', x: 373, y: 203, w: 70 },
-      { file: 'Tree.png', x: 33, y: 300, w: 82 }, { file: 'Sofa.png', x: 119, y: 308, w: 158 }, { file: '24.png', x: 276, y: 305, w: 70 }, { file: 'basket.png', x: 370, y: 303, w: 78 },
-      { file: 'Television.png', x: 103, y: 400, w: 117 }, { file: '6.png', x: 236, y: 381, w: 52, rot: 8 }, { file: 'Tree.png', x: 298, y: 348, w: 82 }, { file: '10.png', x: 382, y: 402, w: 65 },
-      { file: 'Cake.png', x: 36, y: 466, w: 68 }, { file: '24.png', x: 111, y: 510, w: 70 }, { file: 'Sofa.png', x: 192, y: 495, w: 158 }, { file: 'Hairband.png', x: 358, y: 500, w: 86 }
+      { file: 'basket.webp', x: 41, y: 203, w: 78 }, { file: '6.webp', x: 127, y: 204, w: 52, rot: 9 },
+      { file: 'Hairband.webp', x: 193, y: 210, w: 86 }, { file: '10.webp', x: 292, y: 207, w: 65 }, { file: 'Cake.webp', x: 373, y: 203, w: 70 },
+      { file: 'Tree.webp', x: 33, y: 300, w: 82 }, { file: 'Sofa.webp', x: 119, y: 308, w: 158 }, { file: '24.webp', x: 276, y: 305, w: 70 }, { file: 'basket.webp', x: 370, y: 303, w: 78 },
+      { file: 'Television.webp', x: 103, y: 400, w: 117 }, { file: '6.webp', x: 236, y: 381, w: 52, rot: 8 }, { file: 'Tree.webp', x: 298, y: 348, w: 82 }, { file: '10.webp', x: 382, y: 402, w: 65 },
+      { file: 'Cake.webp', x: 36, y: 466, w: 68 }, { file: '24.webp', x: 111, y: 510, w: 70 }, { file: 'Sofa.webp', x: 192, y: 495, w: 158 }, { file: 'Hairband.webp', x: 358, y: 500, w: 86 }
     ];
     const D2 = [
-      { file: 'basket.png', x: 41, y: 203, w: 78 }, { file: '6.png', x: 127, y: 204, w: 60 },
-      { file: 'Hairband.png', x: 193, y: 210, w: 86 }, { file: '10.png', x: 301, y: 198, w: 60, rot: 19 }, { file: 'Cake.png', x: 375, y: 202, w: 70 },
-      { file: 'Tree.png', x: 27, y: 327, w: 82 }, { file: 'Sofa.png', x: 113, y: 308, w: 158 }, { file: '24.png', x: 281, y: 307, w: 76, rot: 14 }, { file: 'basket.png', x: 375, y: 303, w: 78 },
-      { file: 'Television.png', x: 103, y: 400, w: 117 }, { file: '6.png', x: 235, y: 396, w: 60 }, { file: 'Tree.png', x: 302, y: 371, w: 82 }, { file: '10.png', x: 386, y: 402, w: 60, rot: 19 },
-      { file: 'Cake.png', x: 31, y: 466, w: 68 }, { file: '24.png', x: 106, y: 509, w: 76, rot: 14 }, { file: 'Sofa.png', x: 192, y: 495, w: 158 }, { file: 'Hairband.png', x: 358, y: 500, w: 86 }
+      { file: 'basket.webp', x: 41, y: 203, w: 78 }, { file: '6.webp', x: 127, y: 204, w: 60 },
+      { file: 'Hairband.webp', x: 193, y: 210, w: 86 }, { file: '10.webp', x: 301, y: 198, w: 60, rot: 19 }, { file: 'Cake.webp', x: 375, y: 202, w: 70 },
+      { file: 'Tree.webp', x: 27, y: 327, w: 82 }, { file: 'Sofa.webp', x: 113, y: 308, w: 158 }, { file: '24.webp', x: 281, y: 307, w: 76, rot: 14 }, { file: 'basket.webp', x: 375, y: 303, w: 78 },
+      { file: 'Television.webp', x: 103, y: 400, w: 117 }, { file: '6.webp', x: 235, y: 396, w: 60 }, { file: 'Tree.webp', x: 302, y: 371, w: 82 }, { file: '10.webp', x: 386, y: 402, w: 60, rot: 19 },
+      { file: 'Cake.webp', x: 31, y: 466, w: 68 }, { file: '24.webp', x: 106, y: 509, w: 76, rot: 14 }, { file: 'Sofa.webp', x: 192, y: 495, w: 158 }, { file: 'Hairband.webp', x: 358, y: 500, w: 86 }
     ];
     const D4 = [
-      { file: 'basket.png', x: 41, y: 203, w: 78 }, { file: '6a.png', x: 127, y: 204, w: 52, rot: 9 },
-      { file: 'Hairband.png', x: 193, y: 210, w: 86 }, { file: '10a.png', x: 296, y: 219, w: 60, rot: 19 }, { file: 'Cake.png', x: 375, y: 202, w: 70 },
-      { file: 'Tree.png', x: 27, y: 327, w: 82 }, { file: 'Sofa.png', x: 113, y: 308, w: 158 }, { file: '24.png', x: 281, y: 307, w: 76, rot: 14 }, { file: 'basket.png', x: 375, y: 303, w: 78 },
-      { file: 'Television.png', x: 103, y: 400, w: 117 }, { file: '6a.png', x: 236, y: 382, w: 52, rot: 8 }, { file: 'Tree.png', x: 302, y: 371, w: 82 }, { file: '10a.png', x: 386, y: 411, w: 60, rot: 19 },
-      { file: 'Cake.png', x: 31, y: 466, w: 68 }, { file: '24.png', x: 106, y: 509, w: 76, rot: 14 }, { file: 'Sofa.png', x: 192, y: 495, w: 158 }, { file: 'Hairband.png', x: 358, y: 500, w: 86 }
+      { file: 'basket.webp', x: 41, y: 203, w: 78 }, { file: '6a.webp', x: 127, y: 204, w: 52, rot: 9 },
+      { file: 'Hairband.webp', x: 193, y: 210, w: 86 }, { file: '10a.webp', x: 296, y: 219, w: 60, rot: 19 }, { file: 'Cake.webp', x: 375, y: 202, w: 70 },
+      { file: 'Tree.webp', x: 27, y: 327, w: 82 }, { file: 'Sofa.webp', x: 113, y: 308, w: 158 }, { file: '24.webp', x: 281, y: 307, w: 76, rot: 14 }, { file: 'basket.webp', x: 375, y: 303, w: 78 },
+      { file: 'Television.webp', x: 103, y: 400, w: 117 }, { file: '6a.webp', x: 236, y: 382, w: 52, rot: 8 }, { file: 'Tree.webp', x: 302, y: 371, w: 82 }, { file: '10a.webp', x: 386, y: 411, w: 60, rot: 19 },
+      { file: 'Cake.webp', x: 31, y: 466, w: 68 }, { file: '24.webp', x: 106, y: 509, w: 76, rot: 14 }, { file: 'Sofa.webp', x: 192, y: 495, w: 158 }, { file: 'Hairband.webp', x: 358, y: 500, w: 86 }
     ];
     const D3 = [
-      { file: 'basket.png', x: 41, y: 203, w: 78 }, { file: '6a.png', x: 127, y: 204, w: 52, rot: 9 },
-      { file: 'Hairband.png', x: 193, y: 210, w: 86 }, { file: '10a.png', x: 292, y: 207, w: 65 }, { file: 'Cake.png', x: 373, y: 203, w: 70 },
-      { file: 'Tree.png', x: 33, y: 300, w: 82 }, { file: 'Sofa.png', x: 119, y: 308, w: 158 }, { file: '24a.png', x: 280, y: 301, w: 70 }, { file: 'basket.png', x: 370, y: 303, w: 78 },
-      { file: 'Television.png', x: 103, y: 400, w: 117 }, { file: '6a.png', x: 236, y: 381, w: 52, rot: 8 }, { file: 'Tree.png', x: 298, y: 348, w: 82 }, { file: '10a.png', x: 380, y: 402, w: 65 },
-      { file: 'Cake.png', x: 36, y: 466, w: 68 }, { file: '24a.png', x: 113, y: 510, w: 70 }, { file: 'Sofa.png', x: 192, y: 495, w: 158 }, { file: 'Hairband.png', x: 358, y: 500, w: 86 }
+      { file: 'basket.webp', x: 41, y: 203, w: 78 }, { file: '6a.webp', x: 127, y: 204, w: 52, rot: 9 },
+      { file: 'Hairband.webp', x: 193, y: 210, w: 86 }, { file: '10a.webp', x: 292, y: 207, w: 65 }, { file: 'Cake.webp', x: 373, y: 203, w: 70 },
+      { file: 'Tree.webp', x: 33, y: 300, w: 82 }, { file: 'Sofa.webp', x: 119, y: 308, w: 158 }, { file: '24a.webp', x: 280, y: 301, w: 70 }, { file: 'basket.webp', x: 370, y: 303, w: 78 },
+      { file: 'Television.webp', x: 103, y: 400, w: 117 }, { file: '6a.webp', x: 236, y: 381, w: 52, rot: 8 }, { file: 'Tree.webp', x: 298, y: 348, w: 82 }, { file: '10a.webp', x: 380, y: 402, w: 65 },
+      { file: 'Cake.webp', x: 36, y: 466, w: 68 }, { file: '24a.webp', x: 113, y: 510, w: 70 }, { file: 'Sofa.webp', x: 192, y: 495, w: 158 }, { file: 'Hairband.webp', x: 358, y: 500, w: 86 }
     ];
     const items = themeId === 2 ? D2 : (themeId === 4 ? D4 : (themeId === 3 ? D3 : D1));
     const imgs = {};
@@ -160,8 +160,8 @@ const Path2D = globalThis.RecordedPath2D;
     else if (isD2) { bunnyW = 407; bunnyX = 36.5; bunnyY = 180.9; textX = 77.6; textY = 319.3; textFs = 19; color = '#000000'; slotsY = 600; }
 
     let img;
-    try { img = await loadImage(`assets/graphics/clue27/${design}.png`); }
-    catch (_) { img = await loadImage('assets/graphics/clue27.png'); }
+    try { img = await loadImage(`assets/graphics/clue27/${design}.webp`); }
+    catch (_) { img = await loadImage('assets/graphics/clue27.webp'); }
     drawImgContain(ctx, img, bunnyX + bunnyW / 2, bunnyY + bunnyW / 2, bunnyW, bunnyW);
 
     const lines = isAnswer
@@ -207,8 +207,8 @@ const Path2D = globalThis.RecordedPath2D;
     drawClueHeader(ctx, clueNum || 28, ["You're moving too fast", 'solve this picture puzzle', 'and have a blast!'], themeId);
 
     const [bagImg, canImg] = await Promise.all([
-      loadImage('assets/graphics/theme3/19.png'),
-      loadImage('assets/graphics/theme3/18.png')
+      loadImage('assets/graphics/theme3/19.webp'),
+      loadImage('assets/graphics/theme3/18.webp')
     ]);
     drawImgByBox(ctx, bagImg, { left: 50, top: 226, width: 180 });
     drawImgByBox(ctx, canImg, { left: 326, top: 255, width: 63 });
@@ -324,9 +324,9 @@ const Path2D = globalThis.RecordedPath2D;
     // Center graphic box matches Chrome 150 (P32: y=207.44, 130x222.16 for theme1)
     const gTop = 145, gH = 348;
     let src = '', gw = 130;
-    if (themeId === 1) { src = 'assets/graphics/theme1/1.png'; gw = 130; }
-    else if (themeId === 2 || themeId === 4) { src = 'assets/theme 2/eggs/egg2.png'; gw = 300; }
-    else if (themeId === 3) { src = 'assets/graphics/clue26/design1/10a.png'; gw = 200; }
+    if (themeId === 1) { src = 'assets/graphics/theme1/1.webp'; gw = 130; }
+    else if (themeId === 2 || themeId === 4) { src = 'assets/theme 2/eggs/egg2.webp'; gw = 300; }
+    else if (themeId === 3) { src = 'assets/graphics/clue26/design1/10a.webp'; gw = 200; }
     if (src) {
       const img = await loadImage(src);
       drawImgContain(ctx, img, CARD_W / 2, gTop + gH / 2, gw, 380);
@@ -383,8 +383,8 @@ const Path2D = globalThis.RecordedPath2D;
     ];
     const isEgg = themeId === 2 || themeId === 4;
     const rowIconsSrc = isEgg
-      ? ['assets/theme 2/eggs/E1.png', 'assets/theme 2/eggs/E16.png', 'assets/theme 2/eggs/E2.png', 'assets/theme 2/eggs/E7.png', 'assets/theme 2/eggs/E19.png']
-      : ['assets/graphics/theme1/13.png', 'assets/graphics/theme1/14.png', 'assets/graphics/theme1/15.png', 'assets/graphics/theme1/16.png', 'assets/graphics/theme1/17.png'];
+      ? ['assets/theme 2/eggs/E1.webp', 'assets/theme 2/eggs/E16.webp', 'assets/theme 2/eggs/E2.webp', 'assets/theme 2/eggs/E7.webp', 'assets/theme 2/eggs/E19.webp']
+      : ['assets/graphics/theme1/13.webp', 'assets/graphics/theme1/14.webp', 'assets/graphics/theme1/15.webp', 'assets/graphics/theme1/16.webp', 'assets/graphics/theme1/17.webp'];
     const rowIcons = await Promise.all(rowIconsSrc.map(s => loadImage(s)));
 
     const cellS = 50, colGap = 8, rowGap = 10;
@@ -485,11 +485,11 @@ const Path2D = globalThis.RecordedPath2D;
     ctx.restore();
 
     if (themeId === 1) {
-      const [lImg, rImg] = await Promise.all([loadImage('assets/graphics/theme1/11.png'), loadImage('assets/graphics/theme1/21.png')]);
+      const [lImg, rImg] = await Promise.all([loadImage('assets/graphics/theme1/11.webp'), loadImage('assets/graphics/theme1/21.webp')]);
       drawImgByBox(ctx, lImg, { left: 12, bottom: 14, width: 64, rot: -15, origin: 'center' });
       drawImgByBox(ctx, rImg, { right: -2, bottom: 8, width: 86 });
     } else if (themeId === 3) {
-      const [lImg, rImg] = await Promise.all([loadImage('assets/graphics/theme3/6.png'), loadImage('assets/graphics/theme3/12.png')]);
+      const [lImg, rImg] = await Promise.all([loadImage('assets/graphics/theme3/6.webp'), loadImage('assets/graphics/theme3/12.webp')]);
       drawImgByBox(ctx, lImg, { left: 18, bottom: 8, width: 52 });
       drawImgByBox(ctx, rImg, { right: 9, bottom: 12, width: 63 });
     }
@@ -504,7 +504,7 @@ const Path2D = globalThis.RecordedPath2D;
     const textColor = (themeId === 2 || themeId === 4) ? '#1e293b' : '#3d2314';
     const targetChars = (cleanLetters(spot || 'SINK') || 'SINK').split('');
 
-    const pic1Img = await loadImage(`assets/graphics/clue32/${design}.png`);
+    const pic1Img = await loadImage(`assets/graphics/clue32/${design}.webp`);
     if (themeId === 1) drawImgByBox(ctx, pic1Img, { left: 80, top: 183, width: 139 });
     else drawImgByBox(ctx, pic1Img, { left: 62, top: 183, width: 167 });
 

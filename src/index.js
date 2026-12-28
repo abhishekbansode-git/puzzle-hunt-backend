@@ -10,6 +10,38 @@ import './clues/index.js';
 const MAX_THEME_ID = 4;
 const MAX_CLUES = 32;
 const MAX_BODY_BYTES = 100_000;
+const MAX_MAP_CACHE = 32;
+const mapCache = new Map();
+
+function getMappedCluesCached(clues, edition) {
+  const validClues = validateCluesInput(clues);
+  const key = validClues === undefined
+    ? `${edition}\0__DEFAULT__`
+    : `${edition}\0${JSON.stringify(validClues.map(c => {
+      const o = (c && typeof c === 'object') ? c : {};
+      return [
+        Number(o.puzzleId) || 0,
+        String(o.location || ''),
+        o.disabled ? 1 : 0,
+        o.isStatic ? 1 : 0,
+        o.staticChecked === false ? 0 : 1,
+        typeof o.selectedForHunt === 'boolean' ? (o.selectedForHunt ? 1 : 0) : -1,
+        String(o.placeholder || '')
+      ];
+    }))}`;
+  if (mapCache.has(key)) {
+    const hit = mapCache.get(key);
+    mapCache.delete(key);
+    mapCache.set(key, hit);
+    return hit;
+  }
+  const result = mapHuntClues(validClues, edition);
+  mapCache.set(key, result);
+  while (mapCache.size > MAX_MAP_CACHE) {
+    mapCache.delete(mapCache.keys().next().value);
+  }
+  return result;
+}
 
 function getAllowedOrigin(request, env) {
   const origin = request.headers.get('Origin') || '';
@@ -123,7 +155,7 @@ export async function handleRequest(request, env = {}) {
     if (request.method === 'POST' && path === '/api/map') {
       const body = await readJsonBody(request);
       const edition = parseEdition(body.edition);
-      const mapped = mapHuntClues(validateCluesInput(body.clues), edition);
+      const mapped = getMappedCluesCached(body.clues, edition);
       return jsonResponse({ ok: true, ...mapped }, 200, request, env);
     }
 
@@ -132,7 +164,7 @@ export async function handleRequest(request, env = {}) {
       const edition = parseEdition(body.edition);
       const themeId = parseIntInRange(body.themeId, 1, MAX_THEME_ID, 1);
       const isAnswer = !!body.isAnswer;
-      const mapped = mapHuntClues(validateCluesInput(body.clues), edition);
+      const mapped = getMappedCluesCached(body.clues, edition);
       const active = mapped.activeClues;
       if (!active.length) return jsonResponse({ ok: false, error: 'No active clues provided.' }, 400, request, env);
       const cardIndex = parseIntInRange(body.cardIndex, 0, active.length - 1, 0);
@@ -151,7 +183,7 @@ export async function handleRequest(request, env = {}) {
       const edition = parseEdition(body.edition);
       const themeId = parseIntInRange(body.themeId, 1, MAX_THEME_ID, 1);
       const isAnswer = !!body.isAnswer;
-      const mapped = mapHuntClues(validateCluesInput(body.clues), edition);
+      const mapped = getMappedCluesCached(body.clues, edition);
       const active = mapped.activeClues;
       if (!active.length) return jsonResponse({ ok: false, error: 'No active clues provided.' }, 400, request, env);
 

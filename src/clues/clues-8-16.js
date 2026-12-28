@@ -48,15 +48,15 @@ const Path2D = globalThis.RecordedPath2D;
 
     if (themeId === 1) {
       const [lImg, rImg] = await Promise.all([
-        loadImage('assets/graphics/theme1/2.png'),
-        loadImage('assets/graphics/theme1/3.png')
+        loadImage('assets/graphics/theme1/2.webp'),
+        loadImage('assets/graphics/theme1/3.webp')
       ]);
       drawImgByBox(ctx, lImg, { left: -3, bottom: 5, width: 104 });
       drawImgByBox(ctx, rImg, { right: -24, bottom: 16, width: 146, rot: -21, scaleX: -1, origin: 'bottom-center' });
     } else if (themeId === 3) {
       const [lImg, rImg] = await Promise.all([
-        loadImage('assets/graphics/theme3/17.png'),
-        loadImage('assets/graphics/theme3/20.png')
+        loadImage('assets/graphics/theme3/17.webp'),
+        loadImage('assets/graphics/theme3/20.webp')
       ]);
       drawImgByBox(ctx, lImg, { left: 1, bottom: 2, width: 99 });
       drawImgByBox(ctx, rImg, { right: 9, bottom: 11, width: 98 });
@@ -139,16 +139,16 @@ const Path2D = globalThis.RecordedPath2D;
 
     if (themeId === 1) {
       const [lImg, rImg] = await Promise.all([
-        loadImage('assets/graphics/theme1/26.png'),
-        loadImage('assets/graphics/theme1/25.png')
+        loadImage('assets/graphics/theme1/26.webp'),
+        loadImage('assets/graphics/theme1/25.webp')
       ]);
       drawImgByBox(ctx, lImg, { left: 3, bottom: 1, width: 140 });
       drawImgByBox(ctx, rImg, { right: 5, bottom: -6, width: 102 });
     } else if (themeId === 3) {
       const [lImg, rImg, r2Img] = await Promise.all([
-        loadImage('assets/graphics/theme3/12.png'),
-        loadImage('assets/graphics/theme3/8.png'),
-        loadImage('assets/graphics/theme3/8(1).png')
+        loadImage('assets/graphics/theme3/12.webp'),
+        loadImage('assets/graphics/theme3/8.webp'),
+        loadImage('assets/graphics/theme3/8(1).webp')
       ]);
       drawImgByBox(ctx, lImg, { left: 4, bottom: 7, width: 70 });
       drawImgByBox(ctx, rImg, { right: 3, bottom: 11, width: 114 });
@@ -730,11 +730,11 @@ const Path2D = globalThis.RecordedPath2D;
     ctx.restore();
 
     if (themeId === 1) {
-      const [lImg, rImg] = await Promise.all([loadImage('assets/graphics/theme1/3.png'), loadImage('assets/graphics/theme1/10.png')]);
+      const [lImg, rImg] = await Promise.all([loadImage('assets/graphics/theme1/3.webp'), loadImage('assets/graphics/theme1/10.webp')]);
       drawImgByBox(ctx, lImg, { left: -16, bottom: 8, width: 144 });
       drawImgByBox(ctx, rImg, { right: 3, bottom: 12, width: 84 });
     } else if (themeId === 3) {
-      const [lImg, rImg] = await Promise.all([loadImage('assets/graphics/theme3/15.png'), loadImage('assets/graphics/theme3/9.png')]);
+      const [lImg, rImg] = await Promise.all([loadImage('assets/graphics/theme3/15.webp'), loadImage('assets/graphics/theme3/9.webp')]);
       drawImgByBox(ctx, lImg, { left: 1, bottom: 2, width: 137 });
       drawImgByBox(ctx, rImg, { right: 9, bottom: 4, width: 60 });
     }
@@ -767,7 +767,7 @@ const Path2D = globalThis.RecordedPath2D;
     const clockImgs = await Promise.all(letters.map((ltr, i) => {
       const hr = letterToHour[ltr] || global.ClockCipher.getHourForLetter(ltr, target);
       const imgNum = hourToImg[hr] || ((i % 5) + 1);
-      return loadImage(`${folder}/${imgNum}.png`);
+      return loadImage(`${folder}/${imgNum}.webp`);
     }));
 
     ctx.save();
@@ -820,11 +820,11 @@ const Path2D = globalThis.RecordedPath2D;
     ctx.restore();
 
     if (themeId === 1) {
-      const [lImg, rImg] = await Promise.all([loadImage('assets/graphics/theme1/4.png'), loadImage('assets/graphics/theme1/9.png')]);
+      const [lImg, rImg] = await Promise.all([loadImage('assets/graphics/theme1/4.webp'), loadImage('assets/graphics/theme1/9.webp')]);
       drawImgByBox(ctx, lImg, { left: -5, bottom: 7, width: 119 });
       drawImgByBox(ctx, rImg, { right: -9, bottom: -6, width: 101, scaleX: -1 });
     } else if (themeId === 3) {
-      const [lImg, rImg] = await Promise.all([loadImage('assets/graphics/theme3/13.png'), loadImage('assets/graphics/theme3/11.png')]);
+      const [lImg, rImg] = await Promise.all([loadImage('assets/graphics/theme3/13.webp'), loadImage('assets/graphics/theme3/11.webp')]);
       drawImgByBox(ctx, lImg, { left: -3, bottom: 9, width: 123, rot: 9 });
       drawImgByBox(ctx, rImg, { right: 10, bottom: 5, width: 76 });
     }
@@ -838,9 +838,9 @@ const Path2D = globalThis.RecordedPath2D;
     const cleaned = cleanLetters(spot);
     const word = (cleaned ? cleaned.slice(0, 6) : 'PILLOW').toUpperCase();
     const puzzleSize = 321, count = 10, dashWidth = 1.4, dashLen = 5.5, dashGap = 3.5, dashColor = '#1a2e2b', stripScale = 0.76;
-    let fontColor = 'rgb(206, 138, 109)', imagePath = 'assets/graphics/clue16/clue16_design1.png';
-    if (themeId === 2) { fontColor = 'rgb(88, 88, 88)'; imagePath = 'assets/graphics/clue16/clue16_design2.png'; }
-    else if (themeId === 4) { fontColor = '#66b8ae'; imagePath = 'assets/graphics/clue16/clue16_design4.png'; }
+    let fontColor = 'rgb(206, 138, 109)', imagePath = 'assets/graphics/clue16/clue16_design1.webp';
+    if (themeId === 2) { fontColor = 'rgb(88, 88, 88)'; imagePath = 'assets/graphics/clue16/clue16_design2.webp'; }
+    else if (themeId === 4) { fontColor = '#66b8ae'; imagePath = 'assets/graphics/clue16/clue16_design4.webp'; }
 
     const bgImg = await loadImage(imagePath);
     const art = ctx.__createSubCanvas(1000, 1000);

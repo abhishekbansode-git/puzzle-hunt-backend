@@ -3,55 +3,55 @@
  */
     const EmbeddedAssets = {
       theme1Borders: {
-        1: "assets/theme 1/border/Border 1.png",
-        2: "assets/theme 1/border/Border 2.png",
-        3: "assets/theme 1/border/Border 3.png"
+        1: "assets/theme 1/border/Border 1.webp",
+        2: "assets/theme 1/border/Border 2.webp",
+        3: "assets/theme 1/border/Border 3.webp"
       },
       theme2Eggs: {
-        1: "assets/theme 2/eggs/E1.png",
-        2: "assets/theme 2/eggs/E2.png",
-        3: "assets/theme 2/eggs/E3.png",
-        5: "assets/theme 2/eggs/E5.png",
-        6: "assets/theme 2/eggs/E6.png",
-        7: "assets/theme 2/eggs/E7.png",
-        8: "assets/theme 2/eggs/E8.png",
-        10: "assets/theme 2/eggs/E10.png",
-        11: "assets/theme 2/eggs/E11.png",
-        12: "assets/theme 2/eggs/E12.png",
-        13: "assets/theme 2/eggs/E13.png",
-        14: "assets/theme 2/eggs/E14.png",
-        15: "assets/theme 2/eggs/E15.png",
-        16: "assets/theme 2/eggs/E16.png",
-        17: "assets/theme 2/eggs/E17.png",
-        18: "assets/theme 2/eggs/E18.png",
-        19: "assets/theme 2/eggs/E19.png",
-        38: "assets/theme 2/eggs/38.png",
-        39: "assets/theme 2/eggs/39.png",
-        40: "assets/theme 2/eggs/40.png",
-        41: "assets/theme 2/eggs/41.png",
-        42: "assets/theme 2/eggs/42.png",
-        43: "assets/theme 2/eggs/43.png",
-        44: "assets/theme 2/eggs/44.png",
-        45: "assets/theme 2/eggs/45.png",
-        46: "assets/theme 2/eggs/46.png",
-        47: "assets/theme 2/eggs/47.png",
-        48: "assets/theme 2/eggs/48.png",
-        49: "assets/theme 2/eggs/49.png"
+        1: "assets/theme 2/eggs/E1.webp",
+        2: "assets/theme 2/eggs/E2.webp",
+        3: "assets/theme 2/eggs/E3.webp",
+        5: "assets/theme 2/eggs/E5.webp",
+        6: "assets/theme 2/eggs/E6.webp",
+        7: "assets/theme 2/eggs/E7.webp",
+        8: "assets/theme 2/eggs/E8.webp",
+        10: "assets/theme 2/eggs/E10.webp",
+        11: "assets/theme 2/eggs/E11.webp",
+        12: "assets/theme 2/eggs/E12.webp",
+        13: "assets/theme 2/eggs/E13.webp",
+        14: "assets/theme 2/eggs/E14.webp",
+        15: "assets/theme 2/eggs/E15.webp",
+        16: "assets/theme 2/eggs/E16.webp",
+        17: "assets/theme 2/eggs/E17.webp",
+        18: "assets/theme 2/eggs/E18.webp",
+        19: "assets/theme 2/eggs/E19.webp",
+        38: "assets/theme 2/eggs/38.webp",
+        39: "assets/theme 2/eggs/39.webp",
+        40: "assets/theme 2/eggs/40.webp",
+        41: "assets/theme 2/eggs/41.webp",
+        42: "assets/theme 2/eggs/42.webp",
+        43: "assets/theme 2/eggs/43.webp",
+        44: "assets/theme 2/eggs/44.webp",
+        45: "assets/theme 2/eggs/45.webp",
+        46: "assets/theme 2/eggs/46.webp",
+        47: "assets/theme 2/eggs/47.webp",
+        48: "assets/theme 2/eggs/48.webp",
+        49: "assets/theme 2/eggs/49.webp"
       },
-      theme3Border: "assets/theme 3/border.png",
+      theme3Border: "assets/theme 3/border.webp",
       theme4Borders: {
-        1: "assets/theme 4/border 1.png",
-        2: "assets/theme 4/border 2.png",
-        3: "assets/theme 4/border 3.png",
-        4: "assets/theme 4/border 4.png",
-        5: "assets/theme 4/border 5.png",
-        6: "assets/theme 4/border 6.png",
-        7: "assets/theme 4/border 7.png",
-        8: "assets/theme 4/border 8.png",
-        9: "assets/theme 4/border 9.png",
-        10: "assets/theme 4/border 10.png",
-        11: "assets/theme 4/border 11.png",
-        12: "assets/theme 4/border 12.png"
+        1: "assets/theme 4/border 1.webp",
+        2: "assets/theme 4/border 2.webp",
+        3: "assets/theme 4/border 3.webp",
+        4: "assets/theme 4/border 4.webp",
+        5: "assets/theme 4/border 5.webp",
+        6: "assets/theme 4/border 6.webp",
+        7: "assets/theme 4/border 7.webp",
+        8: "assets/theme 4/border 8.webp",
+        9: "assets/theme 4/border 9.webp",
+        10: "assets/theme 4/border 10.webp",
+        11: "assets/theme 4/border 11.webp",
+        12: "assets/theme 4/border 12.webp"
       }
     };
 
@@ -250,25 +250,25 @@ const DEFAULT_CLUES_24 = [
 
     const EggMathCipher = {
       eggMapTheme2: {
-        1: "assets/theme 2/eggs/42.png",
-        2: "assets/theme 2/eggs/39.png",
-        3: "assets/theme 2/eggs/41.png",
-        4: "assets/theme 2/eggs/38.png",
-        5: "assets/theme 2/eggs/40.png"
+        1: "assets/theme 2/eggs/42.webp",
+        2: "assets/theme 2/eggs/39.webp",
+        3: "assets/theme 2/eggs/41.webp",
+        4: "assets/theme 2/eggs/38.webp",
+        5: "assets/theme 2/eggs/40.webp"
       },
       eggMapTheme1: {
-        1: "assets/graphics/theme1/3.png",
-        2: "assets/graphics/theme1/5.png",
-        3: "assets/graphics/theme1/6.png",
-        4: "assets/graphics/theme1/4.png",
-        5: "assets/graphics/theme1/2.png"
+        1: "assets/graphics/theme1/3.webp",
+        2: "assets/graphics/theme1/5.webp",
+        3: "assets/graphics/theme1/6.webp",
+        4: "assets/graphics/theme1/4.webp",
+        5: "assets/graphics/theme1/2.webp"
       },
       eggMapTheme3: {
-        1: "assets/graphics/clue10/design3/1.png",
-        2: "assets/graphics/clue10/design3/2.png",
-        3: "assets/graphics/clue10/design3/3.png",
-        4: "assets/graphics/clue10/design3/4.png",
-        5: "assets/graphics/clue10/design3/5.png"
+        1: "assets/graphics/clue10/design3/1.webp",
+        2: "assets/graphics/clue10/design3/2.webp",
+        3: "assets/graphics/clue10/design3/3.webp",
+        4: "assets/graphics/clue10/design3/4.webp",
+        5: "assets/graphics/clue10/design3/5.webp"
       },
       getEggMap(themeId = 1) {
         if (themeId === 3) return this.eggMapTheme3;
@@ -276,11 +276,11 @@ const DEFAULT_CLUES_24 = [
         return this.eggMapTheme2;
       },
       eggMap: {
-        1: "assets/theme 2/eggs/42.png",
-        2: "assets/theme 2/eggs/39.png",
-        3: "assets/theme 2/eggs/41.png",
-        4: "assets/theme 2/eggs/38.png",
-        5: "assets/theme 2/eggs/40.png"
+        1: "assets/theme 2/eggs/42.webp",
+        2: "assets/theme 2/eggs/39.webp",
+        3: "assets/theme 2/eggs/41.webp",
+        4: "assets/theme 2/eggs/38.webp",
+        5: "assets/theme 2/eggs/40.webp"
       },
 
       library: {
@@ -408,28 +408,28 @@ const DEFAULT_CLUES_24 = [
 
     const EggShapeCipher = {
       eggImgsTheme2: [
-        "assets/theme 2/eggs/E2.png",
-        "assets/theme 2/eggs/E12.png",
-        "assets/theme 2/eggs/E18.png",
-        "assets/theme 2/eggs/E19.png",
-        "assets/theme 2/eggs/E2.png",
-        "assets/theme 2/eggs/E2.png"
+        "assets/theme 2/eggs/E2.webp",
+        "assets/theme 2/eggs/E12.webp",
+        "assets/theme 2/eggs/E18.webp",
+        "assets/theme 2/eggs/E19.webp",
+        "assets/theme 2/eggs/E2.webp",
+        "assets/theme 2/eggs/E2.webp"
       ],
       cakeImgs: [
-        "assets/graphics/clue11/design1/1.png",
-        "assets/graphics/clue11/design1/2.png",
-        "assets/graphics/clue11/design1/3.png",
-        "assets/graphics/clue11/design1/4.png",
-        "assets/graphics/clue11/design1/5.png",
-        "assets/graphics/clue11/design1/6.png"
+        "assets/graphics/clue11/design1/1.webp",
+        "assets/graphics/clue11/design1/2.webp",
+        "assets/graphics/clue11/design1/3.webp",
+        "assets/graphics/clue11/design1/4.webp",
+        "assets/graphics/clue11/design1/5.webp",
+        "assets/graphics/clue11/design1/6.webp"
       ],
       eggImgsTheme3: [
-        "assets/graphics/clue11/design3/1.png",
-        "assets/graphics/clue11/design3/2.png",
-        "assets/graphics/clue11/design3/3.png",
-        "assets/graphics/clue11/design3/4.png",
-        "assets/graphics/clue11/design3/5.png",
-        "assets/graphics/clue11/design3/6.png"
+        "assets/graphics/clue11/design3/1.webp",
+        "assets/graphics/clue11/design3/2.webp",
+        "assets/graphics/clue11/design3/3.webp",
+        "assets/graphics/clue11/design3/4.webp",
+        "assets/graphics/clue11/design3/5.webp",
+        "assets/graphics/clue11/design3/6.webp"
       ],
 
       shapes: ["square", "triangle", "circle", "pentagon", "heart", "star"],
@@ -707,61 +707,61 @@ const DEFAULT_CLUES_24 = [
       },
 
       theme1Graphics: {
-        "A": "assets/graphics/clue13/design1/H.png",
-        "B": "assets/graphics/clue13/design1/B.png",
-        "C": "assets/graphics/theme1/10.png",
-        "D": "assets/graphics/theme3/8(1).png",
-        "E": "assets/graphics/theme1/2.png",
-        "F": "assets/graphics/clue13/design1/F.png",
-        "G": "assets/graphics/theme1/22.png",
-        "H": "assets/graphics/theme1/3.png",
-        "I": "assets/graphics/theme1/6.png",
-        "J": "assets/graphics/clue13/design1/J.png",
-        "K": "assets/graphics/clue11/design1/5.png",
-        "L": "assets/graphics/clue13/design1/L.png",
-        "M": "assets/graphics/clue13/design1/M.png",
-        "N": "assets/graphics/theme3/11.png",
-        "O": "assets/graphics/clue13/design1/O.png",
-        "P": "assets/graphics/clue13/design1/P.png",
-        "Q": "assets/graphics/clue13/design1/Q.png",
-        "R": "assets/graphics/theme1/5.png",
-        "S": "assets/graphics/clue13/design1/S.png",
-        "T": "assets/graphics/theme1/4.png",
-        "U": "assets/graphics/theme3/8.png",
-        "V": "assets/graphics/clue13/design1/V.png",
-        "W": "assets/graphics/clue13/design1/W.png",
-        "X": "assets/graphics/clue13/design1/X.png",
-        "Y": "assets/graphics/theme3/12.png",
-        "Z": "assets/graphics/clue13/design1/Z.png"
+        "A": "assets/graphics/clue13/design1/H.webp",
+        "B": "assets/graphics/clue13/design1/B.webp",
+        "C": "assets/graphics/theme1/10.webp",
+        "D": "assets/graphics/theme3/8(1).webp",
+        "E": "assets/graphics/theme1/2.webp",
+        "F": "assets/graphics/clue13/design1/F.webp",
+        "G": "assets/graphics/theme1/22.webp",
+        "H": "assets/graphics/theme1/3.webp",
+        "I": "assets/graphics/theme1/6.webp",
+        "J": "assets/graphics/clue13/design1/J.webp",
+        "K": "assets/graphics/clue11/design1/5.webp",
+        "L": "assets/graphics/clue13/design1/L.webp",
+        "M": "assets/graphics/clue13/design1/M.webp",
+        "N": "assets/graphics/theme3/11.webp",
+        "O": "assets/graphics/clue13/design1/O.webp",
+        "P": "assets/graphics/clue13/design1/P.webp",
+        "Q": "assets/graphics/clue13/design1/Q.webp",
+        "R": "assets/graphics/theme1/5.webp",
+        "S": "assets/graphics/clue13/design1/S.webp",
+        "T": "assets/graphics/theme1/4.webp",
+        "U": "assets/graphics/theme3/8.webp",
+        "V": "assets/graphics/clue13/design1/V.webp",
+        "W": "assets/graphics/clue13/design1/W.webp",
+        "X": "assets/graphics/clue13/design1/X.webp",
+        "Y": "assets/graphics/theme3/12.webp",
+        "Z": "assets/graphics/clue13/design1/Z.webp"
       },
 
       theme3Graphics: {
-        "A": "assets/graphics/clue13/design1/L.png",
-        "B": "assets/graphics/clue13/design1/B.png",
-        "C": "assets/graphics/theme1/10.png",
-        "D": "assets/graphics/theme3/8(1).png",
-        "E": "assets/graphics/theme1/2.png",
-        "F": "assets/graphics/theme1/6.png",
-        "G": "assets/graphics/theme3/11.png",
-        "H": "assets/graphics/theme3/8.png",
-        "I": "assets/graphics/clue13/design1/F.png",
-        "J": "assets/graphics/clue13/design1/J.png",
-        "K": "assets/graphics/clue11/design1/5.png",
-        "L": "assets/graphics/clue13/design1/H.png",
-        "M": "assets/graphics/clue13/design1/M.png",
-        "N": "assets/graphics/theme1/22.png",
-        "O": "assets/graphics/clue13/design1/O.png",
-        "P": "assets/graphics/clue13/design1/P.png",
-        "Q": "assets/graphics/clue13/design1/Q.png",
-        "R": "assets/graphics/theme1/5.png",
-        "S": "assets/graphics/clue13/design1/S.png",
-        "T": "assets/graphics/theme3/12.png",
-        "U": "assets/graphics/theme1/3.png",
-        "V": "assets/graphics/clue13/design1/V.png",
-        "W": "assets/graphics/clue13/design1/W.png",
-        "X": "assets/graphics/clue13/design1/X.png",
-        "Y": "assets/graphics/theme1/4.png",
-        "Z": "assets/graphics/clue13/design1/Z.png"
+        "A": "assets/graphics/clue13/design1/L.webp",
+        "B": "assets/graphics/clue13/design1/B.webp",
+        "C": "assets/graphics/theme1/10.webp",
+        "D": "assets/graphics/theme3/8(1).webp",
+        "E": "assets/graphics/theme1/2.webp",
+        "F": "assets/graphics/theme1/6.webp",
+        "G": "assets/graphics/theme3/11.webp",
+        "H": "assets/graphics/theme3/8.webp",
+        "I": "assets/graphics/clue13/design1/F.webp",
+        "J": "assets/graphics/clue13/design1/J.webp",
+        "K": "assets/graphics/clue11/design1/5.webp",
+        "L": "assets/graphics/clue13/design1/H.webp",
+        "M": "assets/graphics/clue13/design1/M.webp",
+        "N": "assets/graphics/theme1/22.webp",
+        "O": "assets/graphics/clue13/design1/O.webp",
+        "P": "assets/graphics/clue13/design1/P.webp",
+        "Q": "assets/graphics/clue13/design1/Q.webp",
+        "R": "assets/graphics/theme1/5.webp",
+        "S": "assets/graphics/clue13/design1/S.webp",
+        "T": "assets/graphics/theme3/12.webp",
+        "U": "assets/graphics/theme1/3.webp",
+        "V": "assets/graphics/clue13/design1/V.webp",
+        "W": "assets/graphics/clue13/design1/W.webp",
+        "X": "assets/graphics/clue13/design1/X.webp",
+        "Y": "assets/graphics/theme1/4.webp",
+        "Z": "assets/graphics/clue13/design1/Z.webp"
       },
 
       decoderRows: [
@@ -778,10 +778,10 @@ const DEFAULT_CLUES_24 = [
           return this.theme1Graphics[u] || '';
         } else if (themeId === 2) {
           const eggId = this.theme2EggConfig[u];
-          return eggId ? `assets/theme 2/eggs/${eggId}.png` : '';
+          return eggId ? `assets/theme 2/eggs/${eggId}.webp` : '';
         } else {
           const eggId = this.alphabetEggConfig[u];
-          return eggId ? `assets/theme 2/eggs/${eggId}.png` : '';
+          return eggId ? `assets/theme 2/eggs/${eggId}.webp` : '';
         }
       },
 
@@ -1317,11 +1317,11 @@ const DEFAULT_CLUES_24 = [
 
     const LockAndKeyCipher = {
       KEY_DATA: [
-        { id: 1, img: "assets/graphics/clue23/design1/Key 1.png", number: 2, stemX: 72, stemY: 19, offsetX: 0, offsetY: 0 },
-        { id: 2, img: "assets/graphics/clue23/design1/Key 2.png", number: 12, stemX: 49, stemY: 32, offsetX: 2, offsetY: 0 },
-        { id: 3, img: "assets/graphics/clue23/design1/Key 3.png", number: 8, stemX: 24.9, stemY: 22.5, offsetX: 12.5, offsetY: 0 },
-        { id: 4, img: "assets/graphics/clue23/design1/Key 4.png", number: 9, stemX: 47, stemY: 23.5, offsetX: -21, offsetY: 0 },
-        { id: 5, img: "assets/graphics/clue23/design1/Key 5.png", number: 7, stemX: 52, stemY: 31, offsetX: -20, offsetY: 0 }
+        { id: 1, img: "assets/graphics/clue23/design1/Key 1.webp", number: 2, stemX: 72, stemY: 19, offsetX: 0, offsetY: 0 },
+        { id: 2, img: "assets/graphics/clue23/design1/Key 2.webp", number: 12, stemX: 49, stemY: 32, offsetX: 2, offsetY: 0 },
+        { id: 3, img: "assets/graphics/clue23/design1/Key 3.webp", number: 8, stemX: 24.9, stemY: 22.5, offsetX: 12.5, offsetY: 0 },
+        { id: 4, img: "assets/graphics/clue23/design1/Key 4.webp", number: 9, stemX: 47, stemY: 23.5, offsetX: -21, offsetY: 0 },
+        { id: 5, img: "assets/graphics/clue23/design1/Key 5.webp", number: 7, stemX: 52, stemY: 31, offsetX: -20, offsetY: 0 }
       ],
 
       DEFAULT_DECODER_DATA: [
@@ -1379,23 +1379,23 @@ const DEFAULT_CLUES_24 = [
         ],
         rows: [
           [
-            { letter: 'D', left: { type: 'A', file: '4.png' }, op: '+', right: { type: 'B', file: '2.png' } },
-            { letter: 'I', left: { type: 'B', file: '3.png' }, op: '+', right: { type: 'A', file: '1.png' } },
-            { letter: 'N', left: { type: 'B', file: '2.png' }, op: '+', right: { type: 'A', file: '1.png' } }
+            { letter: 'D', left: { type: 'A', file: '4.webp' }, op: '+', right: { type: 'B', file: '2.webp' } },
+            { letter: 'I', left: { type: 'B', file: '3.webp' }, op: '+', right: { type: 'A', file: '1.webp' } },
+            { letter: 'N', left: { type: 'B', file: '2.webp' }, op: '+', right: { type: 'A', file: '1.webp' } }
           ],
           [
-            { letter: 'I', left: { type: 'B', file: '5.png' }, op: '+', right: { type: 'A', file: '6.png' } },
-            { letter: 'N', left: { type: 'B', file: '5.png' }, op: '-', right: { type: 'A', file: '3.png' } },
-            { letter: 'G', left: { type: 'B', file: '1.png' }, op: '+', right: { type: 'A', file: '4.png' } }
+            { letter: 'I', left: { type: 'B', file: '5.webp' }, op: '+', right: { type: 'A', file: '6.webp' } },
+            { letter: 'N', left: { type: 'B', file: '5.webp' }, op: '-', right: { type: 'A', file: '3.webp' } },
+            { letter: 'G', left: { type: 'B', file: '1.webp' }, op: '+', right: { type: 'A', file: '4.webp' } }
           ],
           [
-            { letter: 'T', left: { type: 'A', file: '6.png' }, op: '+', right: { type: 'B', file: '4.png' } },
-            { letter: 'A', left: { type: 'B', file: '2.png' }, op: '-', right: { type: 'A', file: '1.png' } },
-            { letter: 'B', left: { type: 'A', file: '5.png' }, op: '+', right: { type: 'B', file: '3.png' } }
+            { letter: 'T', left: { type: 'A', file: '6.webp' }, op: '+', right: { type: 'B', file: '4.webp' } },
+            { letter: 'A', left: { type: 'B', file: '2.webp' }, op: '-', right: { type: 'A', file: '1.webp' } },
+            { letter: 'B', left: { type: 'A', file: '5.webp' }, op: '+', right: { type: 'B', file: '3.webp' } }
           ],
           [
-            { letter: 'L', left: { type: 'B', file: '5.png' }, op: '+', right: { type: 'A', file: '4.png' } },
-            { letter: 'E', left: { type: 'B', file: '2.png' }, op: '+', right: { type: 'A', file: '5.png' } }
+            { letter: 'L', left: { type: 'B', file: '5.webp' }, op: '+', right: { type: 'A', file: '4.webp' } },
+            { letter: 'E', left: { type: 'B', file: '2.webp' }, op: '+', right: { type: 'A', file: '5.webp' } }
           ]
         ]
       },
@@ -1417,7 +1417,7 @@ const DEFAULT_CLUES_24 = [
               this.CURATED_DINING_TABLE.rows[2],
               [
                 ...this.CURATED_DINING_TABLE.rows[3],
-                { letter: 'S', left: { type: 'A', file: '6.png' }, op: '+', right: { type: 'B', file: '6.png' } }
+                { letter: 'S', left: { type: 'A', file: '6.webp' }, op: '+', right: { type: 'B', file: '6.webp' } }
               ]
             ]
           };
@@ -1495,9 +1495,9 @@ const DEFAULT_CLUES_24 = [
             prevKey = `${pick.a}${pick.op}${pick.b}`;
             return {
               letter: ltr,
-              left: { type: isALeft ? 'A' : 'B', file: `${pick.a}.png` },
+              left: { type: isALeft ? 'A' : 'B', file: `${pick.a}.webp` },
               op: pick.op,
-              right: { type: isALeft ? 'B' : 'A', file: `${pick.b}.png` }
+              right: { type: isALeft ? 'B' : 'A', file: `${pick.b}.webp` }
             };
           });
           rows.push(eqRow);

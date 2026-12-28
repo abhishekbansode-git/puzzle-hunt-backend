@@ -26,24 +26,26 @@ export function createAssetRef(src) {
 
 export function createRecordingContext(subCanvases, nextSubIdRef) {
   const ops = [];
-  const state = {
-    fillStyle: '#000000',
-    strokeStyle: '#000000',
-    font: '10px sans-serif',
-    lineWidth: 1,
-    lineCap: 'butt',
-    lineJoin: 'miter',
-    textAlign: 'start',
-    textBaseline: 'alphabetic',
-    globalAlpha: 1,
-    globalCompositeOperation: 'source-over',
-    imageSmoothingEnabled: true,
-    imageSmoothingQuality: 'high'
+  let state = {
+    fillStyle: undefined,
+    strokeStyle: undefined,
+    font: undefined,
+    lineWidth: undefined,
+    lineCap: undefined,
+    lineJoin: undefined,
+    textAlign: undefined,
+    textBaseline: undefined,
+    globalAlpha: undefined,
+    globalCompositeOperation: undefined,
+    imageSmoothingEnabled: undefined,
+    imageSmoothingQuality: undefined
   };
+  const stateStack = [];
 
   const makeProp = (name) => ({
     get() { return state[name]; },
     set(val) {
+      if (state[name] !== undefined && Object.is(state[name], val)) return;
       state[name] = val;
       ops.push(['prop', name, val]);
     },
@@ -54,7 +56,15 @@ export function createRecordingContext(subCanvases, nextSubIdRef) {
   const ctx = {
     __ops: ops,
     __isRecorder: true,
-    __emit(op) { ops.push(op); },
+    __emit(op) {
+      ops.push(op);
+      if (op && op[0] === 'ht') {
+        state.font = undefined;
+      } else if (op && op[0] === 'het') {
+        state.textAlign = undefined;
+        state.fillStyle = undefined;
+      }
+    },
     __createSubCanvas(w, h) {
       const id = nextSubIdRef.id++;
       const subCtx = createRecordingContext(subCanvases, nextSubIdRef);
@@ -63,8 +73,14 @@ export function createRecordingContext(subCanvases, nextSubIdRef) {
       return canvas;
     },
 
-    save() { ops.push(['save']); },
-    restore() { ops.push(['restore']); },
+    save() {
+      stateStack.push({ ...state });
+      ops.push(['save']);
+    },
+    restore() {
+      if (stateStack.length > 0) state = stateStack.pop();
+      ops.push(['restore']);
+    },
     setTransform(a, b, c, d, e, f) { ops.push(['stf', roundNum(a), roundNum(b), roundNum(c), roundNum(d), roundNum(e), roundNum(f)]); },
     translate(x, y) { ops.push(['tr', roundNum(x), roundNum(y)]); },
     scale(x, y) { ops.push(['sc', roundNum(x), roundNum(y)]); },
