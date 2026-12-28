@@ -643,7 +643,7 @@ const DEFAULT_CLUES_24 = [
         if (dr > 0) for (let i = 0; i < dr; i++) v.push("down");
         if (dr < 0) for (let i = 0; i < -dr; i++) v.push("up");
 
-        return (Math.abs(dc) >= Math.abs(dr)) ? [...h, ...v] : [...v, ...h];
+        return (c1 < 0 || Math.abs(dc) >= Math.abs(dr)) ? [...h, ...v] : [...v, ...h];
       },
 
       generateSteps(targetWord) {
