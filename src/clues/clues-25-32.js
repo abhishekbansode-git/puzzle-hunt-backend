@@ -78,9 +78,9 @@
     const { CARD_W, FONT_FRANKLIN, FONT_BASKERVILLE, drawClueHeader, cleanLetters, loadImage, drawImgByBox } = H();
     drawClueHeader(ctx, clueNum || 26, [
       'Look closely at each pair,',
-      "one thing isn't quite fair.",
-      "Spot what's not the same,",
-      'to find your next hiding place.'
+      "one thing isn't quite right.",
+      "Spot what's different here,",
+      'to bring your next clue to light!'
     ], themeId, { headerTop: 54, poemSize: 13 });
 
     const cleaned = cleanLetters(spot);
@@ -145,8 +145,8 @@
   async function drawClue27(ctx, spot, isAnswer, themeId, clueNum) {
     const { CARD_W, FONT_FRANKLIN, FONT_BASKERVILLE, drawClueHeader, cleanLetters, loadImage, drawImgContain, fillRoundRect } = H();
     drawClueHeader(ctx, clueNum || 27, [
-      'The first letter for each word has gone last.',
-      'Rearrange what is not in place at your pace!'
+      'Read the riddle on the board below,',
+      'and find where your next clue will go!'
     ], themeId, { headerTop: 54 });
 
     const cleaned = cleanLetters(spot);
@@ -258,7 +258,7 @@
       rowObj.word.split('').forEach((_, cIdx) => {
         const colNum = rowObj.colOffset + cIdx;
         const x = startX + (colNum + 4) * step;
-        ctx.fillStyle = colNum === 0 ? '#eef7ee' : '#ffffff';
+        ctx.fillStyle = colNum === 0 ? (isAnswer ? '#ccebd1' : '#e0f0e3') : '#ffffff';
         ctx.fillRect(x, y, cs, cs);
       });
     });
@@ -371,7 +371,7 @@
   // CLUE 31 (puzzleId 31 -> renderClue6): 5x5 Coordinate Word Grid
   async function drawClue31(ctx, spot, isAnswer, themeId, clueNum) {
     const { CARD_W, FONT_FRANKLIN, FONT_ROBOTO, FONT_BASKERVILLE, drawClueHeader, cleanLetters, loadImage, drawImgByBox, drawImgContain, strokeRectInset } = H();
-    drawClueHeader(ctx, clueNum || 31, ['Use the grid and answer you will see,', 'will show where your next clue will be'], themeId);
+    drawClueHeader(ctx, clueNum || 31, ['Use the grid, and what you see', 'will show where your next clue will be!'], themeId);
 
     const gridWords = [
       ["don't", 'when', 'for', 'people', 'this'],

@@ -9,9 +9,7 @@ const Path2D = globalThis.RecordedPath2D;
   // CLUE 8 (puzzleId 8 -> renderClue11): Word Scramble Puzzle
   async function drawClue8(ctx, spot, isAnswer, themeId, clueNum) {
     const { CARD_W, FONT_FRANKLIN, drawClueHeader, cleanLetters, loadImage, drawImgByBox, drawTrackedText, strokeRoundRectInset } = H();
-    const poem = ctx.__edition === 'easter'
-      ? ['Unscramble the words and', 'you will get the answer my friend!']
-      : ['This game has nearly come to an end.', 'Unscramble the words and', 'you will get the answer my friend!'];
+    const poem = ['Unscramble the words and', 'you will get the answer my friend!'];
     drawClueHeader(ctx, clueNum || 8, poem, themeId);
 
     const cleaned = cleanLetters(spot);

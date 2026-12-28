@@ -1351,11 +1351,20 @@ const DEFAULT_CLUES_24 = [
           mapping[keyNumbers[i]] = wordLetters[i];
         }
 
+        const usedLetters = new Set(Object.values(mapping));
+        const fallbackPool = 'BDFGJKLMPQRSVWXYZ'.split('').filter(ch => !usedLetters.has(ch));
+        let fbIdx = 0;
+
         return this.DEFAULT_DECODER_DATA.map(col => {
           if (mapping.hasOwnProperty(col.num)) {
             return { num: col.num, letter: mapping[col.num] };
           }
-          return { ...col };
+          let letter = col.letter;
+          if (usedLetters.has(letter)) {
+            letter = fallbackPool[fbIdx++] || letter;
+          }
+          usedLetters.add(letter);
+          return { num: col.num, letter };
         });
       }
     };

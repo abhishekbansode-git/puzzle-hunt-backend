@@ -9,7 +9,7 @@ const Path2D = globalThis.RecordedPath2D;
   // CLUE 17 (puzzleId 17 -> renderClue20): Braille Code
   async function drawClue17(ctx, spot, isAnswer, themeId, clueNum) {
     const { CARD_W, FONT_FRANKLIN, drawClueHeader, cleanLetters } = H();
-    drawClueHeader(ctx, clueNum || 17, ['Match these dots to find the last clue.', 'It is inside somewhere waiting for you!'], themeId);
+    drawClueHeader(ctx, clueNum || 17, ['Match these dots to decode the clue,', 'and find where the next one waits for you!'], themeId);
 
     const cleaned = cleanLetters(spot);
     const target = cleaned ? cleaned.slice(0, 10) : 'CUPBOARD';
@@ -386,7 +386,7 @@ const Path2D = globalThis.RecordedPath2D;
       'Start at one and follow each arrow,',
       'move through the numbers, straight or narrow.',
       'Match them to letters, nice and neat,',
-      'find the word for the final treat!'
+      'decode the clue to keep your hunt complete!'
     ], themeId);
 
     const cleaned = cleanLetters(spot);

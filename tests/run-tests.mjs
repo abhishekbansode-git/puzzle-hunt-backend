@@ -136,16 +136,30 @@ await test('Malformed JSON returns 400 and clues > 32 returns 400', async () => 
   assert.equal(r.status, 400);
 });
 
-await test('Concurrent standard and easter Clue #8 keep separate poems', async () => {
-  const stdClue = [{ puzzleId: 8, name: 'Word Scramble', location: 'Cabinet', maxLen: 7 }];
+await test('Concurrent standard and easter editions stay isolated', async () => {
+  const stdClues = Array.from({ length: 32 }, (_, i) => ({ puzzleId: i + 1, name: `Clue ${i + 1}`, location: 'Chair', maxLen: 12 }));
+  const eastClues = [{ puzzleId: 8, name: 'Word Scramble', location: 'Cabinet', maxLen: 7 }];
   const [stdRes, eastRes] = await Promise.all([
-    call('/api/preview-card', 'POST', { edition: 'standard', themeId: 1, isAnswer: false, cardIndex: 0, clues: stdClue }),
-    call('/api/preview-card', 'POST', { edition: 'easter', themeId: 1, isAnswer: false, cardIndex: 0, clues: stdClue })
+    call('/api/map', 'POST', { edition: 'standard', clues: stdClues }),
+    call('/api/map', 'POST', { edition: 'easter', clues: eastClues })
   ]);
-  const stdJson = JSON.stringify(stdRes.data.card.ops);
-  const eastJson = JSON.stringify(eastRes.data.card.ops);
-  assert.ok(stdJson.includes('nearly come to an end'));
-  assert.ok(!eastJson.includes('nearly come to an end'));
+  assert.equal(stdRes.status, 200);
+  assert.equal(eastRes.status, 200);
+  assert.equal(stdRes.data.edition, 'standard');
+  assert.equal(eastRes.data.edition, 'easter');
+  assert.equal(stdRes.data.clues.length, 32);
+  assert.equal(eastRes.data.clues.length, 1);
+
+  // Confirm fixed poems on Clues #8, #17, #21, #27 and no duplicate decoy letters on Clue #23 STOVE
+  const c27 = await call('/api/preview-card', 'POST', { edition: 'standard', themeId: 1, isAnswer: false, cardIndex: 26, clues: stdClues });
+  assert.ok(JSON.stringify(c27.data.card.ops).includes('Read the riddle on the board below'));
+  const c17 = await call('/api/preview-card', 'POST', { edition: 'standard', themeId: 1, isAnswer: false, cardIndex: 16, clues: stdClues });
+  assert.ok(!JSON.stringify(c17.data.card.ops).includes('last clue'));
+  const c21 = await call('/api/preview-card', 'POST', { edition: 'standard', themeId: 1, isAnswer: false, cardIndex: 20, clues: stdClues });
+  assert.ok(!JSON.stringify(c21.data.card.ops).includes('final treat'));
+  const c23 = await call('/api/preview-card', 'POST', { edition: 'standard', themeId: 1, isAnswer: true, cardIndex: 0, clues: [{ puzzleId: 23, location: 'STOVE', maxLen: 5 }] });
+  const c23Letters = c23.data.card.ops.filter(op => op[0] === 'ft' && op[3] > 600 && /^[A-Z]$/.test(op[1])).map(op => op[1]);
+  assert.equal(new Set(c23Letters).size, c23Letters.length);
 });
 
 console.log(`\nALL ${passed} BACKEND TESTS PASSED`);

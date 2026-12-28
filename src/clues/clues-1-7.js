@@ -151,7 +151,7 @@ const Path2D = globalThis.RecordedPath2D;
   async function drawClue2(ctx, spot, isAnswer, themeId, clueNum) {
     const { CARD_W, CARD_H, FONT_FRANKLIN, FONT_NUNITO, drawClueHeader, cleanLetters, loadImage } = H();
     const noun = (themeId === 2 || themeId === 4) ? 'egg' : (themeId === 3 ? 'item' : 'bunny');
-    drawClueHeader(ctx, clueNum, [`Follow the path for each ${noun} below.`, "Hurry Up! Don't take a break!"], themeId);
+    drawClueHeader(ctx, clueNum, [`Follow the path for each ${noun} below.`, "Hurry up! Don't take a break!"], themeId);
 
     const cleaned = cleanLetters(spot);
     const word = cleaned ? cleaned.slice(0, 5) : 'COUCH';
