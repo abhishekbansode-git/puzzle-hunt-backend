@@ -5,9 +5,10 @@
  */
 import { ASSET_DIMS } from './asset-dims.js';
 
-function roundNum(v) {
+function roundNum(v, decimals = 2) {
   if (typeof v !== 'number' || !Number.isFinite(v)) return v;
-  const r = Math.round(v * 1e6) / 1e6;
+  const f = decimals === 4 ? 1e4 : (decimals === 2 ? 1e2 : Math.pow(10, decimals));
+  const r = Math.round(v * f) / f;
   return Object.is(r, -0) ? 0 : r;
 }
 
@@ -81,17 +82,17 @@ export function createRecordingContext(subCanvases, nextSubIdRef) {
       if (stateStack.length > 0) state = stateStack.pop();
       ops.push(['restore']);
     },
-    setTransform(a, b, c, d, e, f) { ops.push(['stf', roundNum(a), roundNum(b), roundNum(c), roundNum(d), roundNum(e), roundNum(f)]); },
+    setTransform(a, b, c, d, e, f) { ops.push(['stf', roundNum(a, 4), roundNum(b, 4), roundNum(c, 4), roundNum(d, 4), roundNum(e), roundNum(f)]); },
     translate(x, y) { ops.push(['tr', roundNum(x), roundNum(y)]); },
-    scale(x, y) { ops.push(['sc', roundNum(x), roundNum(y)]); },
-    rotate(rad) { ops.push(['rot', roundNum(rad)]); },
+    scale(x, y) { ops.push(['sc', roundNum(x, 4), roundNum(y, 4)]); },
+    rotate(rad) { ops.push(['rot', roundNum(rad, 4)]); },
 
     beginPath() { ops.push(['bp']); },
     closePath() { ops.push(['cp']); },
     moveTo(x, y) { ops.push(['mt', roundNum(x), roundNum(y)]); },
     lineTo(x, y) { ops.push(['lt', roundNum(x), roundNum(y)]); },
     quadraticCurveTo(cpx, cpy, x, y) { ops.push(['qct', roundNum(cpx), roundNum(cpy), roundNum(x), roundNum(y)]); },
-    arc(x, y, r, s, e, ccw = false) { ops.push(['arc', roundNum(x), roundNum(y), roundNum(r), roundNum(s), roundNum(e), ccw ? 1 : 0]); },
+    arc(x, y, r, s, e, ccw = false) { ops.push(['arc', roundNum(x), roundNum(y), roundNum(r), roundNum(s, 4), roundNum(e, 4), ccw ? 1 : 0]); },
     rect(x, y, w, h) { ops.push(['rect', roundNum(x), roundNum(y), roundNum(w), roundNum(h)]); },
 
     fill(p) {

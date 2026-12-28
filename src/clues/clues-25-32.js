@@ -1,4 +1,3 @@
-const Path2D = globalThis.RecordedPath2D;
 /**
  * Pure Canvas 2D Clue Drawers 25–32 (built cleanly from old/v1/index.html + real Chrome 150 print metrics).
  */
