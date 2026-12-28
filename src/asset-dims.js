@@ -1,168 +1,168 @@
-// Exact pixel dimensions of v1/assets/* (generated for headless Worker aspect-ratio math)
+// Exact pixel dimensions of v2/frontend/assets/* (generated for headless Worker aspect-ratio math)
 export const ASSET_DIMS = {
   "assets/graphics/clue10/design3/1.png": [
-    1002,
-    2011
+    190,
+    381
   ],
   "assets/graphics/clue10/design3/2.png": [
-    1195,
-    1601
+    255,
+    341
   ],
   "assets/graphics/clue10/design3/3.png": [
-    1164,
-    1865
+    238,
+    381
   ],
   "assets/graphics/clue10/design3/4.png": [
-    1033,
-    1384
+    255,
+    341
   ],
   "assets/graphics/clue10/design3/5.png": [
-    956,
-    1901
+    192,
+    381
   ],
   "assets/graphics/clue11/design1/1.png": [
-    940,
-    1125
+    716,
+    857
   ],
   "assets/graphics/clue11/design1/2.png": [
-    906,
-    1187
+    693,
+    909
   ],
   "assets/graphics/clue11/design1/3.png": [
-    896,
-    1207
+    693,
+    934
   ],
   "assets/graphics/clue11/design1/4.png": [
-    976,
-    1312
+    739,
+    993
   ],
   "assets/graphics/clue11/design1/5.png": [
-    1033,
-    1147
+    811,
+    901
   ],
   "assets/graphics/clue11/design1/6.png": [
-    919,
-    1268
+    693,
+    957
   ],
   "assets/graphics/clue11/design3/1.png": [
-    1022,
-    1647
+    659,
+    1063
   ],
   "assets/graphics/clue11/design3/2.png": [
-    1488,
-    2355
+    659,
+    1044
   ],
   "assets/graphics/clue11/design3/3.png": [
-    1013,
-    1656
+    659,
+    1078
   ],
   "assets/graphics/clue11/design3/4.png": [
-    1150,
-    1859
+    659,
+    1066
   ],
   "assets/graphics/clue11/design3/5.png": [
-    1151,
-    1851
+    659,
+    1060
   ],
   "assets/graphics/clue11/design3/6.png": [
-    1155,
-    1888
+    659,
+    1078
   ],
   "assets/graphics/clue13/design1/B.png": [
-    1654,
-    1460
+    380,
+    335
   ],
   "assets/graphics/clue13/design1/F.png": [
-    1666,
-    1389
+    402,
+    335
   ],
   "assets/graphics/clue13/design1/H.png": [
-    1794,
-    1626
+    370,
+    335
   ],
   "assets/graphics/clue13/design1/J.png": [
-    1595,
-    1868
+    286,
+    335
   ],
   "assets/graphics/clue13/design1/L.png": [
-    1225,
-    1693
+    243,
+    335
   ],
   "assets/graphics/clue13/design1/M.png": [
-    1156,
-    1941
+    200,
+    335
   ],
   "assets/graphics/clue13/design1/O.png": [
-    1741,
-    1455
+    401,
+    335
   ],
   "assets/graphics/clue13/design1/P.png": [
-    1885,
-    1649
+    383,
+    335
   ],
   "assets/graphics/clue13/design1/Q.png": [
-    1445,
-    1731
+    280,
+    335
   ],
   "assets/graphics/clue13/design1/S.png": [
-    1449,
-    1727
+    281,
+    335
   ],
   "assets/graphics/clue13/design1/V.png": [
-    1734,
-    1574
+    369,
+    335
   ],
   "assets/graphics/clue13/design1/W.png": [
-    1302,
-    1731
+    252,
+    335
   ],
   "assets/graphics/clue13/design1/X.png": [
-    1061,
-    1783
+    200,
+    335
   ],
   "assets/graphics/clue13/design1/Z.png": [
-    1512,
-    1750
+    290,
+    335
   ],
   "assets/graphics/clue15/design1/1.png": [
-    1328,
-    1811
+    465,
+    634
   ],
   "assets/graphics/clue15/design1/2.png": [
-    1376,
-    1874
+    465,
+    633
   ],
   "assets/graphics/clue15/design1/3.png": [
-    1373,
-    1868
+    465,
+    633
   ],
   "assets/graphics/clue15/design1/4.png": [
-    1349,
-    1838
+    465,
+    634
   ],
   "assets/graphics/clue15/design1/5.png": [
-    1374,
-    1869
+    388,
+    528
   ],
   "assets/graphics/clue15/design2/1.png": [
-    757,
-    958
+    501,
+    634
   ],
   "assets/graphics/clue15/design2/2.png": [
-    807,
-    1020
+    501,
+    633
   ],
   "assets/graphics/clue15/design2/3.png": [
-    835,
-    1056
+    501,
+    633
   ],
   "assets/graphics/clue15/design2/4.png": [
-    881,
-    1116
+    500,
+    634
   ],
   "assets/graphics/clue15/design2/5.png": [
-    894,
-    1131
+    418,
+    528
   ],
   "assets/graphics/clue15/design3/1.png": [
     556,
@@ -181,24 +181,24 @@ export const ASSET_DIMS = {
     691
   ],
   "assets/graphics/clue15/design3/5.png": [
-    556,
-    691
+    425,
+    529
   ],
   "assets/graphics/clue16/clue16_design1.png": [
-    2048,
-    2048
+    1825,
+    1825
   ],
   "assets/graphics/clue16/clue16_design2.png": [
-    2048,
-    2048
+    1825,
+    1825
   ],
   "assets/graphics/clue16/clue16_design4.png": [
-    2048,
-    2048
+    1825,
+    1825
   ],
   "assets/graphics/clue18.png": [
-    864,
-    4032
+    344,
+    1604
   ],
   "assets/graphics/clue19/clue19_design1.png": [
     1943,
@@ -213,168 +213,168 @@ export const ASSET_DIMS = {
     2088
   ],
   "assets/graphics/clue20/design1/1.png": [
-    542,
-    472
+    274,
+    239
   ],
   "assets/graphics/clue20/design1/2.png": [
-    402,
-    622
+    154,
+    239
   ],
   "assets/graphics/clue20/design1/3.png": [
-    648,
-    634
+    244,
+    239
   ],
   "assets/graphics/clue20/design1/4.png": [
-    560,
-    516
+    259,
+    239
   ],
   "assets/graphics/clue20/design1/5.png": [
-    357,
-    368
+    232,
+    239
   ],
   "assets/graphics/clue20/design1/6.png": [
-    329,
-    526
+    149,
+    239
   ],
   "assets/graphics/clue20/design1/egg.png": [
-    1687,
-    2267
+    1114,
+    1497
   ],
   "assets/graphics/clue20/design2/1.png": [
-    474,
-    650
+    174,
+    239
   ],
   "assets/graphics/clue20/design2/2.png": [
-    474,
-    650
+    174,
+    239
   ],
   "assets/graphics/clue20/design2/3.png": [
-    422,
-    650
+    170,
+    261
   ],
   "assets/graphics/clue20/design2/4.png": [
-    393,
-    650
+    165,
+    273
   ],
   "assets/graphics/clue20/design2/5.png": [
-    401,
-    650
+    161,
+    261
   ],
   "assets/graphics/clue20/design2/6.png": [
-    474,
-    650
+    174,
+    239
   ],
   "assets/graphics/clue20/design2/egg.png": [
-    1561,
-    2136
+    1097,
+    1501
   ],
   "assets/graphics/clue20/design3/1.png": [
-    1033,
-    1384
+    178,
+    239
   ],
   "assets/graphics/clue20/design3/2.png": [
-    1760,
-    1214
+    346,
+    239
   ],
   "assets/graphics/clue20/design3/3.png": [
-    1116,
-    1823
+    146,
+    239
   ],
   "assets/graphics/clue20/design3/4.png": [
-    1272,
-    1168
+    260,
+    239
   ],
   "assets/graphics/clue20/design3/5.png": [
-    1787,
-    1364
+    313,
+    239
   ],
   "assets/graphics/clue20/design3/6.png": [
-    1164,
-    1865
+    149,
+    239
   ],
   "assets/graphics/clue20/design3/egg.png": [
-    4006,
-    5481
+    1114,
+    1524
   ],
   "assets/graphics/clue21/design1/1.png": [
-    541,
-    846
+    284,
+    444
   ],
   "assets/graphics/clue21/design1/2.png": [
-    661,
-    809
+    284,
+    348
   ],
   "assets/graphics/clue21/design1/3.png": [
-    752,
-    782
+    352,
+    366
   ],
   "assets/graphics/clue21/design1/4.png": [
-    680,
-    841
+    284,
+    351
   ],
   "assets/graphics/clue21/design1/5.png": [
-    612,
-    611
+    330,
+    329
   ],
   "assets/graphics/clue21/design1/6.png": [
-    539,
-    661
+    284,
+    349
   ],
   "assets/graphics/clue21/design1/7.png": [
-    567,
-    724
+    318,
+    406
   ],
   "assets/graphics/clue21/design1/8.png": [
-    528,
-    643
+    284,
+    346
   ],
   "assets/graphics/clue21/design1/9.png": [
-    779,
-    879
+    341,
+    385
   ],
   "assets/graphics/clue21/design2/1.png": [
-    1063,
-    1342
+    284,
+    359
   ],
   "assets/graphics/clue21/design2/1a.png": [
-    521,
-    824
+    284,
+    449
   ],
   "assets/graphics/clue21/design2/2.png": [
     306,
     418
   ],
   "assets/graphics/clue21/design2/3.png": [
-    654,
-    685
+    352,
+    369
   ],
   "assets/graphics/clue21/design2/4.png": [
     306,
     418
   ],
   "assets/graphics/clue21/design2/5.png": [
-    1146,
-    1425
+    330,
+    410
   ],
   "assets/graphics/clue21/design2/6.png": [
     306,
     418
   ],
   "assets/graphics/clue21/design2/7.png": [
-    586,
-    753
+    318,
+    409
   ],
   "assets/graphics/clue21/design2/8.png": [
     306,
     418
   ],
   "assets/graphics/clue21/design2/9.png": [
-    672,
-    766
+    341,
+    389
   ],
   "assets/graphics/clue22/1.png": [
-    399,
-    563
+    286,
+    404
   ],
   "assets/graphics/clue22/10.png": [
     609,
@@ -425,616 +425,616 @@ export const ASSET_DIMS = {
     547
   ],
   "assets/graphics/clue22/9.png": [
-    509,
-    348
+    398,
+    272
   ],
   "assets/graphics/clue23/design1/Key 1.png": [
-    931,
-    2462
+    379,
+    1001
   ],
   "assets/graphics/clue23/design1/Key 2.png": [
-    491,
-    1593
-  ],
-  "assets/graphics/clue23/design1/Key 3.png": [
-    662,
-    2282
-  ],
-  "assets/graphics/clue23/design1/Key 4.png": [
-    526,
-    1645
-  ],
-  "assets/graphics/clue23/design1/Key 5.png": [
-    546,
-    1578
-  ],
-  "assets/graphics/clue23/design1/Lock 1.png": [
-    996,
-    1333
-  ],
-  "assets/graphics/clue23/design1/Lock 2.png": [
-    990,
-    1322
-  ],
-  "assets/graphics/clue23/design1/Lock 3.png": [
-    883,
-    1179
-  ],
-  "assets/graphics/clue23/design1/Lock 4.png": [
-    1032,
-    1379
-  ],
-  "assets/graphics/clue23/design1/Lock 5.png": [
-    1005,
-    1343
-  ],
-  "assets/graphics/clue23/design2/Key 1.png": [
-    916,
-    2438
-  ],
-  "assets/graphics/clue23/design2/Key 2.png": [
-    491,
-    1593
-  ],
-  "assets/graphics/clue23/design2/Key 3.png": [
-    658,
-    2280
-  ],
-  "assets/graphics/clue23/design2/Key 4.png": [
-    526,
-    1645
-  ],
-  "assets/graphics/clue23/design2/Key 5.png": [
-    546,
-    1578
-  ],
-  "assets/graphics/clue23/design2/Lock 1.png": [
-    996,
-    1333
-  ],
-  "assets/graphics/clue23/design2/Lock 2.png": [
-    990,
-    1322
-  ],
-  "assets/graphics/clue23/design2/Lock 3.png": [
-    883,
-    1179
-  ],
-  "assets/graphics/clue23/design2/Lock 4.png": [
-    1032,
-    1379
-  ],
-  "assets/graphics/clue23/design2/Lock 5.png": [
-    1005,
-    1343
-  ],
-  "assets/graphics/clue24/design1/A/1.png": [
-    1670,
-    2506
-  ],
-  "assets/graphics/clue24/design1/A/2.png": [
-    1652,
-    2490
-  ],
-  "assets/graphics/clue24/design1/A/3.png": [
-    1544,
-    2480
-  ],
-  "assets/graphics/clue24/design1/A/4.png": [
-    1753,
-    2623
-  ],
-  "assets/graphics/clue24/design1/A/5.png": [
-    1634,
-    2555
-  ],
-  "assets/graphics/clue24/design1/A/6.png": [
-    1616,
-    2527
-  ],
-  "assets/graphics/clue24/design1/B/1.png": [
-    1610,
-    2497
-  ],
-  "assets/graphics/clue24/design1/B/2.png": [
-    1658,
-    2483
-  ],
-  "assets/graphics/clue24/design1/B/3.png": [
-    1563,
-    2462
-  ],
-  "assets/graphics/clue24/design1/B/4.png": [
-    1748,
-    2497
-  ],
-  "assets/graphics/clue24/design1/B/5.png": [
-    1682,
-    2580
-  ],
-  "assets/graphics/clue24/design1/B/6.png": [
-    1730,
-    2593
-  ],
-  "assets/graphics/clue24/design2/A/1.png": [
-    583,
-    800
-  ],
-  "assets/graphics/clue24/design2/A/2.png": [
-    583,
-    800
-  ],
-  "assets/graphics/clue24/design2/A/3.png": [
-    583,
-    800
-  ],
-  "assets/graphics/clue24/design2/A/4.png": [
-    583,
-    800
-  ],
-  "assets/graphics/clue24/design2/A/5.png": [
-    583,
-    800
-  ],
-  "assets/graphics/clue24/design2/A/6.png": [
-    583,
-    800
-  ],
-  "assets/graphics/clue24/design2/B/1.png": [
-    583,
-    800
-  ],
-  "assets/graphics/clue24/design2/B/2.png": [
-    583,
-    800
-  ],
-  "assets/graphics/clue24/design2/B/3.png": [
-    583,
-    800
-  ],
-  "assets/graphics/clue24/design2/B/4.png": [
-    583,
-    800
-  ],
-  "assets/graphics/clue24/design2/B/5.png": [
-    583,
-    800
-  ],
-  "assets/graphics/clue24/design2/B/6.png": [
-    583,
-    800
-  ],
-  "assets/graphics/clue24/design3/A/1.png": [
-    1198,
-    2479
-  ],
-  "assets/graphics/clue24/design3/A/2.png": [
-    1198,
-    2483
-  ],
-  "assets/graphics/clue24/design3/A/3.png": [
-    1195,
-    2485
-  ],
-  "assets/graphics/clue24/design3/A/4.png": [
-    1221,
-    2458
-  ],
-  "assets/graphics/clue24/design3/A/5.png": [
-    1215,
-    2461
-  ],
-  "assets/graphics/clue24/design3/A/6.png": [
-    1216,
-    2563
-  ],
-  "assets/graphics/clue24/design3/B/1.png": [
-    1133,
-    1927
-  ],
-  "assets/graphics/clue24/design3/B/2.png": [
-    1137,
-    1927
-  ],
-  "assets/graphics/clue24/design3/B/3.png": [
-    1141,
-    1928
-  ],
-  "assets/graphics/clue24/design3/B/4.png": [
-    1159,
-    1947
-  ],
-  "assets/graphics/clue24/design3/B/5.png": [
-    1152,
-    1946
-  ],
-  "assets/graphics/clue24/design3/B/6.png": [
-    1148,
-    1945
-  ],
-  "assets/graphics/clue25/design2/A.png": [
-    931,
-    963
-  ],
-  "assets/graphics/clue25/design2/B.png": [
-    936,
-    1122
-  ],
-  "assets/graphics/clue25/design2/C.png": [
-    1023,
-    1171
-  ],
-  "assets/graphics/clue25/design2/D.png": [
-    835,
-    955
-  ],
-  "assets/graphics/clue25/design2/E.png": [
-    838,
-    1058
-  ],
-  "assets/graphics/clue25/design2/F.png": [
-    678,
-    895
-  ],
-  "assets/graphics/clue25/design2/G.png": [
-    924,
-    1011
-  ],
-  "assets/graphics/clue25/design2/H.png": [
-    911,
-    1037
-  ],
-  "assets/graphics/clue25/design2/I.png": [
-    413,
-    943
-  ],
-  "assets/graphics/clue25/design2/J.png": [
-    663,
-    810
-  ],
-  "assets/graphics/clue25/design2/K.png": [
-    1044,
-    1143
-  ],
-  "assets/graphics/clue25/design2/L.png": [
-    690,
-    865
-  ],
-  "assets/graphics/clue25/design2/M.png": [
-    1114,
-    1077
-  ],
-  "assets/graphics/clue25/design2/N.png": [
-    787,
-    929
-  ],
-  "assets/graphics/clue25/design2/O.png": [
-    829,
-    860
-  ],
-  "assets/graphics/clue25/design2/P.png": [
-    740,
-    916
-  ],
-  "assets/graphics/clue25/design2/Q.png": [
-    1118,
-    1213
-  ],
-  "assets/graphics/clue25/design2/R.png": [
-    889,
-    1063
-  ],
-  "assets/graphics/clue25/design2/S.png": [
-    790,
-    986
-  ],
-  "assets/graphics/clue25/design2/T.png": [
-    1002,
-    1101
-  ],
-  "assets/graphics/clue25/design2/U.png": [
-    892,
-    1029
-  ],
-  "assets/graphics/clue25/design2/V.png": [
-    865,
-    860
-  ],
-  "assets/graphics/clue25/design2/W.png": [
-    985,
-    814
-  ],
-  "assets/graphics/clue25/design2/X.png": [
-    1129,
-    1245
-  ],
-  "assets/graphics/clue25/design2/Y.png": [
-    866,
-    939
-  ],
-  "assets/graphics/clue25/design2/Z.png": [
-    1038,
-    1107
-  ],
-  "assets/graphics/clue26/design1/10.png": [
-    1478,
-    2066
-  ],
-  "assets/graphics/clue26/design1/10a.png": [
-    1348,
-    1610
-  ],
-  "assets/graphics/clue26/design1/24.png": [
-    1368,
-    839
-  ],
-  "assets/graphics/clue26/design1/24a.png": [
-    1760,
-    1206
-  ],
-  "assets/graphics/clue26/design1/6.png": [
-    1240,
-    2388
-  ],
-  "assets/graphics/clue26/design1/6a.png": [
-    1488,
-    2355
-  ],
-  "assets/graphics/clue26/design1/Cake.png": [
-    1135,
-    1544
-  ],
-  "assets/graphics/clue26/design1/Hairband.png": [
-    1079,
-    890
-  ],
-  "assets/graphics/clue26/design1/Sofa.png": [
-    1620,
-    700
-  ],
-  "assets/graphics/clue26/design1/Television.png": [
-    1612,
-    1057
-  ],
-  "assets/graphics/clue26/design1/Tree.png": [
-    990,
-    1675
-  ],
-  "assets/graphics/clue26/design1/basket.png": [
-    899,
+    321,
     1040
   ],
+  "assets/graphics/clue23/design1/Key 3.png": [
+    302,
+    1040
+  ],
+  "assets/graphics/clue23/design1/Key 4.png": [
+    333,
+    1040
+  ],
+  "assets/graphics/clue23/design1/Key 5.png": [
+    360,
+    1040
+  ],
+  "assets/graphics/clue23/design1/Lock 1.png": [
+    378,
+    506
+  ],
+  "assets/graphics/clue23/design1/Lock 2.png": [
+    379,
+    506
+  ],
+  "assets/graphics/clue23/design1/Lock 3.png": [
+    379,
+    505
+  ],
+  "assets/graphics/clue23/design1/Lock 4.png": [
+    379,
+    506
+  ],
+  "assets/graphics/clue23/design1/Lock 5.png": [
+    379,
+    506
+  ],
+  "assets/graphics/clue23/design2/Key 1.png": [
+    379,
+    1008
+  ],
+  "assets/graphics/clue23/design2/Key 2.png": [
+    321,
+    1040
+  ],
+  "assets/graphics/clue23/design2/Key 3.png": [
+    300,
+    1040
+  ],
+  "assets/graphics/clue23/design2/Key 4.png": [
+    333,
+    1040
+  ],
+  "assets/graphics/clue23/design2/Key 5.png": [
+    360,
+    1040
+  ],
+  "assets/graphics/clue23/design2/Lock 1.png": [
+    378,
+    506
+  ],
+  "assets/graphics/clue23/design2/Lock 2.png": [
+    379,
+    506
+  ],
+  "assets/graphics/clue23/design2/Lock 3.png": [
+    379,
+    505
+  ],
+  "assets/graphics/clue23/design2/Lock 4.png": [
+    379,
+    506
+  ],
+  "assets/graphics/clue23/design2/Lock 5.png": [
+    379,
+    506
+  ],
+  "assets/graphics/clue24/design1/A/1.png": [
+    292,
+    438
+  ],
+  "assets/graphics/clue24/design1/A/2.png": [
+    290,
+    438
+  ],
+  "assets/graphics/clue24/design1/A/3.png": [
+    272,
+    438
+  ],
+  "assets/graphics/clue24/design1/A/4.png": [
+    293,
+    438
+  ],
+  "assets/graphics/clue24/design1/A/5.png": [
+    280,
+    438
+  ],
+  "assets/graphics/clue24/design1/A/6.png": [
+    280,
+    438
+  ],
+  "assets/graphics/clue24/design1/B/1.png": [
+    282,
+    438
+  ],
+  "assets/graphics/clue24/design1/B/2.png": [
+    292,
+    438
+  ],
+  "assets/graphics/clue24/design1/B/3.png": [
+    278,
+    438
+  ],
+  "assets/graphics/clue24/design1/B/4.png": [
+    306,
+    438
+  ],
+  "assets/graphics/clue24/design1/B/5.png": [
+    285,
+    438
+  ],
+  "assets/graphics/clue24/design1/B/6.png": [
+    292,
+    438
+  ],
+  "assets/graphics/clue24/design2/A/1.png": [
+    257,
+    352
+  ],
+  "assets/graphics/clue24/design2/A/2.png": [
+    257,
+    352
+  ],
+  "assets/graphics/clue24/design2/A/3.png": [
+    257,
+    352
+  ],
+  "assets/graphics/clue24/design2/A/4.png": [
+    257,
+    352
+  ],
+  "assets/graphics/clue24/design2/A/5.png": [
+    257,
+    352
+  ],
+  "assets/graphics/clue24/design2/A/6.png": [
+    257,
+    352
+  ],
+  "assets/graphics/clue24/design2/B/1.png": [
+    257,
+    352
+  ],
+  "assets/graphics/clue24/design2/B/2.png": [
+    257,
+    352
+  ],
+  "assets/graphics/clue24/design2/B/3.png": [
+    257,
+    352
+  ],
+  "assets/graphics/clue24/design2/B/4.png": [
+    257,
+    352
+  ],
+  "assets/graphics/clue24/design2/B/5.png": [
+    257,
+    352
+  ],
+  "assets/graphics/clue24/design2/B/6.png": [
+    257,
+    352
+  ],
+  "assets/graphics/clue24/design3/A/1.png": [
+    212,
+    438
+  ],
+  "assets/graphics/clue24/design3/A/2.png": [
+    211,
+    438
+  ],
+  "assets/graphics/clue24/design3/A/3.png": [
+    210,
+    438
+  ],
+  "assets/graphics/clue24/design3/A/4.png": [
+    217,
+    438
+  ],
+  "assets/graphics/clue24/design3/A/5.png": [
+    216,
+    438
+  ],
+  "assets/graphics/clue24/design3/A/6.png": [
+    208,
+    438
+  ],
+  "assets/graphics/clue24/design3/B/1.png": [
+    257,
+    438
+  ],
+  "assets/graphics/clue24/design3/B/2.png": [
+    258,
+    438
+  ],
+  "assets/graphics/clue24/design3/B/3.png": [
+    259,
+    438
+  ],
+  "assets/graphics/clue24/design3/B/4.png": [
+    261,
+    438
+  ],
+  "assets/graphics/clue24/design3/B/5.png": [
+    259,
+    438
+  ],
+  "assets/graphics/clue24/design3/B/6.png": [
+    258,
+    438
+  ],
+  "assets/graphics/clue25/design2/A.png": [
+    593,
+    614
+  ],
+  "assets/graphics/clue25/design2/B.png": [
+    512,
+    614
+  ],
+  "assets/graphics/clue25/design2/C.png": [
+    536,
+    614
+  ],
+  "assets/graphics/clue25/design2/D.png": [
+    537,
+    614
+  ],
+  "assets/graphics/clue25/design2/E.png": [
+    486,
+    614
+  ],
+  "assets/graphics/clue25/design2/F.png": [
+    465,
+    614
+  ],
+  "assets/graphics/clue25/design2/G.png": [
+    561,
+    614
+  ],
+  "assets/graphics/clue25/design2/H.png": [
+    539,
+    614
+  ],
+  "assets/graphics/clue25/design2/I.png": [
+    269,
+    614
+  ],
+  "assets/graphics/clue25/design2/J.png": [
+    502,
+    614
+  ],
+  "assets/graphics/clue25/design2/K.png": [
+    561,
+    614
+  ],
+  "assets/graphics/clue25/design2/L.png": [
+    490,
+    614
+  ],
+  "assets/graphics/clue25/design2/M.png": [
+    635,
+    614
+  ],
+  "assets/graphics/clue25/design2/N.png": [
+    520,
+    614
+  ],
+  "assets/graphics/clue25/design2/O.png": [
+    592,
+    614
+  ],
+  "assets/graphics/clue25/design2/P.png": [
+    496,
+    614
+  ],
+  "assets/graphics/clue25/design2/Q.png": [
+    566,
+    614
+  ],
+  "assets/graphics/clue25/design2/R.png": [
+    513,
+    614
+  ],
+  "assets/graphics/clue25/design2/S.png": [
+    492,
+    614
+  ],
+  "assets/graphics/clue25/design2/T.png": [
+    538,
+    591
+  ],
+  "assets/graphics/clue25/design2/U.png": [
+    532,
+    614
+  ],
+  "assets/graphics/clue25/design2/V.png": [
+    617,
+    614
+  ],
+  "assets/graphics/clue25/design2/W.png": [
+    743,
+    614
+  ],
+  "assets/graphics/clue25/design2/X.png": [
+    557,
+    614
+  ],
+  "assets/graphics/clue25/design2/Y.png": [
+    545,
+    591
+  ],
+  "assets/graphics/clue25/design2/Z.png": [
+    576,
+    614
+  ],
+  "assets/graphics/clue26/design1/10.png": [
+    369,
+    516
+  ],
+  "assets/graphics/clue26/design1/10a.png": [
+    1137,
+    1358
+  ],
+  "assets/graphics/clue26/design1/24.png": [
+    398,
+    244
+  ],
+  "assets/graphics/clue26/design1/24a.png": [
+    398,
+    273
+  ],
+  "assets/graphics/clue26/design1/6.png": [
+    296,
+    569
+  ],
+  "assets/graphics/clue26/design1/6a.png": [
+    296,
+    468
+  ],
+  "assets/graphics/clue26/design1/Cake.png": [
+    398,
+    541
+  ],
+  "assets/graphics/clue26/design1/Hairband.png": [
+    489,
+    403
+  ],
+  "assets/graphics/clue26/design1/Sofa.png": [
+    898,
+    388
+  ],
+  "assets/graphics/clue26/design1/Television.png": [
+    665,
+    436
+  ],
+  "assets/graphics/clue26/design1/Tree.png": [
+    466,
+    789
+  ],
+  "assets/graphics/clue26/design1/basket.png": [
+    443,
+    513
+  ],
   "assets/graphics/clue26/design2/10.png": [
-    1200,
-    1900
+    341,
+    540
   ],
   "assets/graphics/clue26/design2/10a.png": [
-    1063,
-    1342
+    341,
+    431
   ],
   "assets/graphics/clue26/design2/24.png": [
-    584,
-    337
+    432,
+    249
   ],
   "assets/graphics/clue26/design2/6.png": [
-    1200,
-    1771
+    341,
+    503
   ],
   "assets/graphics/clue26/design2/6a.png": [
     308,
     590
   ],
   "assets/graphics/clue26/design2/Cake.png": [
-    1135,
-    1544
+    398,
+    541
   ],
   "assets/graphics/clue26/design2/Hairband.png": [
-    3171,
-    2502
+    489,
+    386
   ],
   "assets/graphics/clue26/design2/Sofa.png": [
-    4116,
-    1889
+    898,
+    412
   ],
   "assets/graphics/clue26/design2/Television.png": [
-    2949,
-    1797
+    665,
+    405
   ],
   "assets/graphics/clue26/design2/Tree.png": [
-    2688,
-    3494
+    466,
+    606
   ],
   "assets/graphics/clue26/design2/basket.png": [
-    672,
-    766
+    443,
+    505
   ],
   "assets/graphics/clue27.png": [
     1057,
     1579
   ],
   "assets/graphics/clue27/design1.png": [
-    2937,
-    5162
+    1465,
+    2575
   ],
   "assets/graphics/clue27/design2.png": [
     1978,
     2202
   ],
   "assets/graphics/clue27/design3.png": [
-    4176,
-    5168
+    1837,
+    2274
   ],
   "assets/graphics/clue32/design1.png": [
     841,
     1517
   ],
   "assets/graphics/clue32/design2.png": [
-    3345,
-    4952
+    949,
+    1405
   ],
   "assets/graphics/clue32/design3.png": [
-    1374,
-    1996
+    949,
+    1379
   ],
   "assets/graphics/clue7.svg": [
     2480.0,
     3508.0
   ],
   "assets/graphics/happyeaster/design1/butterfly1.png": [
-    693,
-    641
+    148,
+    137
   ],
   "assets/graphics/happyeaster/design1/butterfly2.png": [
-    628,
-    644
+    148,
+    152
   ],
   "assets/graphics/happyeaster/design3/butterfly1.png": [
-    1166,
-    987
+    182,
+    154
   ],
   "assets/graphics/happyeaster/design3/butterfly2.png": [
-    1182,
-    1026
+    182,
+    158
   ],
   "assets/graphics/theme1/1.png": [
-    1158,
-    1979
+    739,
+    1263
   ],
   "assets/graphics/theme1/10.png": [
-    1478,
-    2066
+    488,
+    682
   ],
   "assets/graphics/theme1/11.png": [
-    1369,
-    1611
+    364,
+    428
   ],
   "assets/graphics/theme1/12.png": [
     366,
     1818
   ],
   "assets/graphics/theme1/13.png": [
-    328,
-    394
+    213,
+    256
   ],
   "assets/graphics/theme1/14.png": [
-    318,
-    486
+    167,
+    256
   ],
   "assets/graphics/theme1/15.png": [
-    248,
-    370
+    171,
+    256
   ],
   "assets/graphics/theme1/16.png": [
-    366,
-    410
+    228,
+    256
   ],
   "assets/graphics/theme1/17.png": [
-    1165,
-    1860
+    160,
+    256
   ],
   "assets/graphics/theme1/2.png": [
-    1983,
-    2805
+    603,
+    853
   ],
   "assets/graphics/theme1/21.png": [
-    1331,
-    1716
+    659,
+    850
   ],
   "assets/graphics/theme1/22.png": [
-    1843,
-    2240
+    478,
+    580
   ],
   "assets/graphics/theme1/24.png": [
-    1368,
-    839
+    671,
+    411
   ],
   "assets/graphics/theme1/25.png": [
-    1224,
-    1622
+    580,
+    768
   ],
   "assets/graphics/theme1/26.png": [
-    1478,
-    1929
+    796,
+    1039
   ],
   "assets/graphics/theme1/3.png": [
-    2965,
-    2406
+    849,
+    689
   ],
   "assets/graphics/theme1/4.png": [
-    1432,
-    1552
+    956,
+    1036
   ],
   "assets/graphics/theme1/5.png": [
-    1838,
-    2876
+    519,
+    811
   ],
   "assets/graphics/theme1/6.png": [
-    1240,
-    2388
+    459,
+    883
   ],
   "assets/graphics/theme1/7.png": [
-    1630,
-    2445
+    489,
+    733
   ],
   "assets/graphics/theme1/8.png": [
     1492,
     2588
   ],
   "assets/graphics/theme1/9.png": [
-    1693,
-    2403
+    588,
+    835
   ],
   "assets/graphics/theme3/1.png": [
-    1100,
-    2041
+    369,
+    686
   ],
   "assets/graphics/theme3/10.png": [
     187,
     379
   ],
   "assets/graphics/theme3/11.png": [
-    916,
-    1470
+    510,
+    818
   ],
   "assets/graphics/theme3/12.png": [
-    1194,
-    1957
+    406,
+    665
   ],
   "assets/graphics/theme3/13.png": [
-    1760,
-    1214
+    699,
+    482
   ],
   "assets/graphics/theme3/15.png": [
-    1251,
-    984
+    779,
+    613
   ],
   "assets/graphics/theme3/16.png": [
-    1295,
-    1492
+    563,
+    648
   ],
   "assets/graphics/theme3/17.png": [
-    987,
-    1379
+    563,
+    786
   ],
   "assets/graphics/theme3/18.png": [
     382,
     838
   ],
   "assets/graphics/theme3/19.png": [
-    1433,
-    1413
+    1023,
+    1009
   ],
   "assets/graphics/theme3/2.png": [
-    917,
-    1840
+    412,
+    825
   ],
   "assets/graphics/theme3/20.png": [
-    1556,
-    1552
+    557,
+    556
   ],
   "assets/graphics/theme3/27.png": [
-    1171,
-    1892
+    409,
+    661
   ],
   "assets/graphics/theme3/3.png": [
     295,
@@ -1045,8 +1045,8 @@ export const ASSET_DIMS = {
     608
   ],
   "assets/graphics/theme3/5.png": [
-    1568,
-    2595
+    684,
+    1133
   ],
   "assets/graphics/theme3/6.png": [
     280,
@@ -1057,16 +1057,16 @@ export const ASSET_DIMS = {
     507
   ],
   "assets/graphics/theme3/8(1).png": [
-    1272,
-    1168
+    233,
+    214
   ],
   "assets/graphics/theme3/8.png": [
-    1631,
-    1196
+    665,
+    488
   ],
   "assets/graphics/theme3/9.png": [
-    1434,
-    2880
+    396,
+    794
   ],
   "assets/icons/icon-180.png": [
     180,
