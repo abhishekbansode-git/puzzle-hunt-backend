@@ -28,6 +28,7 @@ function corsHeaders(request, env) {
   const headers = {
     'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
     'Access-Control-Allow-Headers': 'Content-Type',
+    'Access-Control-Max-Age': '86400',
     'Vary': 'Origin'
   };
   if (allowedOrigin) headers['Access-Control-Allow-Origin'] = allowedOrigin;
@@ -66,12 +67,12 @@ function validateCluesInput(clues) {
   return clues;
 }
 
-function jsonResponse(data, status, request, env) {
+function jsonResponse(data, status, request, env, cacheControl = 'no-store') {
   return new Response(JSON.stringify(data), {
     status,
     headers: {
       'Content-Type': 'application/json; charset=utf-8',
-      'Cache-Control': 'no-store',
+      'Cache-Control': cacheControl,
       ...corsHeaders(request, env)
     }
   });
@@ -116,7 +117,7 @@ export async function handleRequest(request, env = {}) {
         edition: bodyEdition,
         maxThemeId: MAX_THEME_ID,
         clues
-      }, 200, request, env);
+      }, 200, request, env, request.method === 'GET' ? 'public, max-age=3600' : 'no-store');
     }
 
     if (request.method === 'POST' && path === '/api/map') {

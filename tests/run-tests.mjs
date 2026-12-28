@@ -25,6 +25,7 @@ await test('OPTIONS preflight CORS', async () => {
   const r = await call('/api/render-deck', 'OPTIONS');
   assert.equal(r.status, 204);
   assert.equal(r.headers.get('Access-Control-Allow-Origin'), 'https://easter-scavenger-hunt.pages.dev');
+  assert.equal(r.headers.get('Access-Control-Max-Age'), '86400');
 });
 
 await test('GET /api/health', async () => {
@@ -44,6 +45,7 @@ await test('GET /api/init?edition=easter returns 24 clues', async () => {
   const r = await call('/api/init?edition=easter');
   assert.equal(r.status, 200);
   assert.equal(r.data.clues.length, 24);
+  assert.equal(r.headers.get('Cache-Control'), 'public, max-age=3600');
 });
 
 await test('Invalid themeId rejected with 400', async () => {
