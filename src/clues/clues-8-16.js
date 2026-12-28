@@ -66,22 +66,73 @@ const Path2D = globalThis.RecordedPath2D;
   // CLUE 9 (puzzleId 9 -> renderClue12): 8x8 Word Search Grid
   async function drawClue9(ctx, spot, isAnswer, themeId, clueNum) {
     const { CARD_W, FONT_FRANKLIN, FONT_ROBOTO, drawClueHeader, cleanLetters, loadImage, drawImgByBox } = H();
-    drawClueHeader(ctx, clueNum || 9, ['Solve this word to find the last clue.', 'It is inside somewhere waiting for you!'], themeId);
+    drawClueHeader(ctx, clueNum || 9, ['Find the hidden word inside the grid', 'to see where the next clue waits for you!'], themeId);
 
     const cleaned = cleanLetters(spot);
     const target = cleaned ? cleaned.slice(0, 8) : 'WARDROBE';
     const chars = target.split('');
 
-    const REFERENCE_GRID = [
-      ['C', 'D', 'O', 'P', 'O', 'C', 'I', 'U'],
-      ['U', 'D', 'U', 'O', 'R', 'P', 'K', 'O'],
-      ['P', 'O', 'C', 'R', 'D', 'O', 'O', 'A'],
-      ['B', 'A', 'P', 'D', 'G', 'U', 'N', 'R'],
-      ['O', 'U', 'A', 'C', 'J', 'A', 'P', 'C'],
-      ['A', 'P', 'R', 'U', 'L', 'R', 'D', 'U'],
-      ['R', 'C', 'D', 'O', 'B', 'D', 'U', 'P'],
-      ['D', 'K', 'N', 'A', 'U', 'P', 'P', 'D']
-    ];
+    // Deterministic seeded placement & A-Z filler (zero Math.random(), zero leftover reference word)
+    const GRID_SIZE = 8;
+    const len = chars.length;
+    let seed = 2166136261;
+    for (let i = 0; i < target.length; i++) {
+      seed ^= target.charCodeAt(i);
+      seed = Math.imul(seed, 16777619);
+    }
+    const rand = () => {
+      seed = Math.imul(seed ^ (seed >>> 15), seed | 1);
+      seed ^= seed + Math.imul(seed ^ (seed >>> 7), seed | 61);
+      return ((seed ^ (seed >>> 14)) >>> 0) / 4294967296;
+    };
+
+    // Kid-friendly directions: horizontal (→), vertical (↓), diagonal (↘)
+    const dirs = [[0, 1], [1, 0], [1, 1]];
+    const [dr, dc] = dirs[Math.floor(rand() * dirs.length)];
+    const maxR = dr === 0 ? GRID_SIZE - 1 : GRID_SIZE - len;
+    const maxC = dc === 0 ? GRID_SIZE - 1 : GRID_SIZE - len;
+    const r0 = Math.floor(rand() * (maxR + 1));
+    const c0 = Math.floor(rand() * (maxC + 1));
+
+    const targetMap = new Map();
+    for (let i = 0; i < len; i++) {
+      targetMap.set(`${r0 + i * dr},${c0 + i * dc}`, chars[i]);
+    }
+
+    const ALL_DIRS = [[0, 1], [1, 0], [1, 1], [0, -1], [-1, 0], [-1, -1], [1, -1], [-1, 1]];
+    const hasExtraOccurrence = (g) => {
+      if (len < 2) return false;
+      for (let r = 0; r < GRID_SIZE; r++) {
+        for (let c = 0; c < GRID_SIZE; c++) {
+          for (const [rr, cc] of ALL_DIRS) {
+            if (r === r0 && c === c0 && rr === dr && cc === dc) continue;
+            let ok = true;
+            for (let i = 0; i < len; i++) {
+              const nr = r + i * rr, nc = c + i * cc;
+              if (nr < 0 || nr >= GRID_SIZE || nc < 0 || nc >= GRID_SIZE || g[nr][nc] !== chars[i]) {
+                ok = false;
+                break;
+              }
+            }
+            if (ok) return true;
+          }
+        }
+      }
+      return false;
+    };
+
+    const ALPHA = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+    let grid;
+    for (let attempt = 0; attempt < 20; attempt++) {
+      grid = Array.from({ length: GRID_SIZE }, (_, r) =>
+        Array.from({ length: GRID_SIZE }, (_, c) => {
+          const key = `${r},${c}`;
+          if (targetMap.has(key)) return targetMap.get(key);
+          return ALPHA[Math.floor(rand() * ALPHA.length)];
+        })
+      );
+      if (!hasExtraOccurrence(grid)) break;
+    }
 
     const cellSize = 26, colGap = 9, rowGap = 11;
     const stepX = cellSize + colGap; // 35
@@ -91,11 +142,10 @@ const Path2D = globalThis.RecordedPath2D;
     const startY = 196;
 
     ctx.save();
-    for (let r = 0; r < 8; r++) {
-      for (let c = 0; c < 8; c++) {
-        let ch = REFERENCE_GRID[r][c];
-        let isTarget = false;
-        if (c === 0 && r < chars.length) { ch = chars[r]; isTarget = true; }
+    for (let r = 0; r < GRID_SIZE; r++) {
+      for (let c = 0; c < GRID_SIZE; c++) {
+        const ch = grid[r][c];
+        const isTarget = targetMap.has(`${r},${c}`);
         const cx = startX + c * stepX + cellSize / 2;
         const cy = startY + r * stepY + cellSize / 2;
         if (isAnswer && isTarget) {
