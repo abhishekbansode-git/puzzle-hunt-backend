@@ -773,7 +773,8 @@ const Path2D = globalThis.RecordedPath2D;
       if (!imgCache.has(k)) imgCache.set(k, await resolveImg(s.type, s.file));
     }));
 
-    let ry = 257;
+    const totalGridH = data.rows.length * eqBlockH + Math.max(0, data.rows.length - 1) * rowGap;
+    let ry = 257 + Math.max(0, Math.round((388 - totalGridH) * 0.42));
     data.rows.forEach(row => {
       const rowW = row.length * 120 + Math.max(0, row.length - 1) * colGap;
       let ex = (CARD_W - rowW) / 2;
