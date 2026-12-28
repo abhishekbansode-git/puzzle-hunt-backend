@@ -908,10 +908,6 @@ export const ASSET_DIMS = {
     364,
     428
   ],
-  "assets/graphics/theme1/12.png": [
-    366,
-    1818
-  ],
   "assets/graphics/theme1/13.png": [
     213,
     256
@@ -976,10 +972,6 @@ export const ASSET_DIMS = {
     489,
     733
   ],
-  "assets/graphics/theme1/8.png": [
-    1492,
-    2588
-  ],
   "assets/graphics/theme1/9.png": [
     588,
     835
@@ -987,10 +979,6 @@ export const ASSET_DIMS = {
   "assets/graphics/theme3/1.png": [
     369,
     686
-  ],
-  "assets/graphics/theme3/10.png": [
-    187,
-    379
   ],
   "assets/graphics/theme3/11.png": [
     510,
@@ -1036,14 +1024,6 @@ export const ASSET_DIMS = {
     409,
     661
   ],
-  "assets/graphics/theme3/3.png": [
-    295,
-    600
-  ],
-  "assets/graphics/theme3/4.png": [
-    359,
-    608
-  ],
   "assets/graphics/theme3/5.png": [
     684,
     1133
@@ -1051,10 +1031,6 @@ export const ASSET_DIMS = {
   "assets/graphics/theme3/6.png": [
     280,
     569
-  ],
-  "assets/graphics/theme3/7.png": [
-    322,
-    507
   ],
   "assets/graphics/theme3/8(1).png": [
     233,
@@ -1188,15 +1164,7 @@ export const ASSET_DIMS = {
     800,
     1097
   ],
-  "assets/theme 2/eggs/E20.png": [
-    800,
-    1097
-  ],
   "assets/theme 2/eggs/E3.png": [
-    800,
-    1097
-  ],
-  "assets/theme 2/eggs/E4.png": [
     800,
     1097
   ],
@@ -1213,10 +1181,6 @@ export const ASSET_DIMS = {
     1097
   ],
   "assets/theme 2/eggs/E8.png": [
-    800,
-    1097
-  ],
-  "assets/theme 2/eggs/E9.png": [
     800,
     1097
   ],
