@@ -189,5 +189,21 @@ await test('Rate limit returns 429 with CORS, blocks listed IPs, and fails open'
   assert.equal((await worker.fetch(req('192.0.2.1'), { ...ENV, RATE_LIMITER: { limit: async () => { throw new Error('down'); } } })).status, 200);
 });
 
+await test('Bathroom Cabinet (15 letters w/ repeats) fits Easter and upgraded capacities hold', async () => {
+  const init = await call('/api/init?edition=easter');
+  const clues = init.data.clues;
+  clues[0].location = 'Bathroom Cabinet';
+  const r = await call('/api/map', 'POST', { edition: 'easter', clues });
+  const bc = r.data.activeClues.find(c => c.location === 'Bathroom Cabinet');
+  assert.ok(bc && bc.maxLen >= 15, `Bathroom Cabinet failed to map to 15-letter slot: ${JSON.stringify(bc)}`);
+
+  const std = await call('/api/init?edition=standard');
+  const byId = Object.fromEntries(std.data.clues.map(c => [c.puzzleId, c.maxLen]));
+  assert.equal(byId[1], 15);
+  assert.equal(byId[5], 15);
+  assert.equal(byId[18], 12);
+  assert.equal(byId[19], 12);
+});
+
 console.log(`\nALL ${passed} BACKEND TESTS PASSED`);
 

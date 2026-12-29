@@ -55,14 +55,27 @@ const Path2D = globalThis.RecordedPath2D;
     const raw = (spot || '').trim().toUpperCase();
     const word = raw || 'DOORMAT';
     const chars = word.split('');
-    const symW = chars.length > 10 ? Math.max(22, Math.floor(340 / chars.length)) : 32;
-    const symH = 38;
-    const symGap = chars.length > 10 ? 4 : 7;
+    const maxRowW = 385;
+    let symW = chars.length > 10 ? Math.max(20, Math.floor(340 / chars.length)) : 32;
+    let symH = 38;
+    let symGap = chars.length > 10 ? 4 : 7;
+    let spaceW = 14;
+    let ansFs = chars.length > 10 ? 15.68 : 18.4;
     const strokeW = 0.5;
     const color = '#1e293b';
 
-    const colWidths = chars.map(c => /^[A-Z]$/.test(c) ? symW : 14);
-    const totalW = colWidths.reduce((a, b) => a + b, 0) + Math.max(0, chars.length - 1) * symGap;
+    let colWidths = chars.map(c => /^[A-Z]$/.test(c) ? symW : spaceW);
+    let totalW = colWidths.reduce((a, b) => a + b, 0) + Math.max(0, chars.length - 1) * symGap;
+    if (totalW > maxRowW) {
+      const sc = maxRowW / totalW;
+      symW *= sc;
+      symH *= sc;
+      symGap *= sc;
+      spaceW *= sc;
+      ansFs *= sc;
+      colWidths = chars.map(c => /^[A-Z]$/.test(c) ? symW : spaceW);
+      totalW = colWidths.reduce((a, b) => a + b, 0) + Math.max(0, chars.length - 1) * symGap;
+    }
     let cx = (CARD_W - totalW) / 2;
     const symTop = 240.77;
     const underlineY = 236.27;
@@ -72,7 +85,7 @@ const Path2D = globalThis.RecordedPath2D;
       const w = colWidths[i];
       if (/^[A-Z]$/.test(c)) {
         if (isAnswer) {
-          ctx.font = `700 ${chars.length > 10 ? 15.68 : 18.4}px ${FONT_FRANKLIN}`;
+          ctx.font = `700 ${ansFs}px ${FONT_FRANKLIN}`;
           ctx.fillStyle = '#16a34a';
           ctx.textAlign = 'center'; ctx.textBaseline = 'bottom';
           ctx.fillText(c, cx + w / 2, underlineY - 4);
@@ -404,7 +417,7 @@ const Path2D = globalThis.RecordedPath2D;
     const { CARD_W, FONT_FRANKLIN, FONT_ROBOTO, drawClueHeader, getLetterCountLocal, limitToMaxLettersLocal, loadImage } = H();
     drawClueHeader(ctx, clueNum, ['You are the best!', 'Follow the numbers and', 'you will know where to go next!'], themeId);
     const raw = (spot || '').trim().toUpperCase();
-    const rawWord = getLetterCountLocal(raw) > 0 ? limitToMaxLettersLocal(raw, 14).trim() : 'FRIDGE';
+    const rawWord = getLetterCountLocal(raw) > 0 ? limitToMaxLettersLocal(raw, 15).trim() : 'FRIDGE';
     const words = rawWord.split(' ').filter(Boolean);
     const totalLetters = words.reduce((a, w) => a + w.length, 0);
     const totalSpaces = Math.max(0, words.length - 1);

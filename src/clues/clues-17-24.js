@@ -99,7 +99,7 @@ const Path2D = globalThis.RecordedPath2D;
     drawClueHeader(ctx, clueNum || 18, ['Here is your next clue.', 'Match the numbers with each hue!'], themeId);
 
     const cleaned = cleanLetters(spot);
-    const target = cleaned ? cleaned.slice(0, 6) : 'COUCH';
+    const target = cleaned ? cleaned.slice(0, 12) : 'COUCH';
     const HUE_GRID = [
       ['A', 'Y', 'U', 'P', 'T', 'R', 'G', 'B', 'J'],
       ['O', 'M', 'V', 'S', 'O', 'E', 'N', 'A', 'I'],
@@ -190,32 +190,55 @@ const Path2D = globalThis.RecordedPath2D;
       }
     }
 
-    // Answer slots at left: center+5.5, top: 588
-    let effDW = 38, effDG = 7;
-    const natW = target.length * effDW + (target.length - 1) * effDG;
-    const sc = natW > 410 ? 410 / natW : 1;
-    effDW = Math.max(16, effDW * sc); effDG = Math.max(3, effDG * sc);
-    const numFs = Math.max(12, 23 * sc), solFs = Math.max(12, 22 * sc);
-    const totalAnsW = target.length * (effDW + effDG);
-    let ax = CARD_W / 2 + 5.5 - totalAnsW / 2;
-    const dashY = 588;
-    encoded.forEach(it => {
-      const midX = ax + effDG / 2 + effDW / 2;
-      if (isAnswer) {
-        ctx.font = `700 ${solFs}px ${FONT_FRANKLIN}`;
-        ctx.fillStyle = '#16a34a';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'bottom';
-        ctx.fillText(it.char, midX, dashY - 4);
+    // Answer slots: single row at y=588 for <=6 letters; balanced 2 rows (growing upward, reading top->bottom) for 7-12 letters
+    let rows;
+    if (encoded.length <= 6) {
+      rows = [encoded];
+    } else {
+      const rawWords = String(spot || '').trim().toUpperCase().replace(/[^A-Z ]/g, '').split(/\s+/).filter(Boolean);
+      let splitAt = Math.ceil(encoded.length / 2);
+      if (rawWords.length >= 2) {
+        let acc = 0;
+        for (let i = 0; i < rawWords.length - 1; i++) {
+          acc += rawWords[i].length;
+          if (acc <= 6 && encoded.length - acc <= 6) { splitAt = acc; break; }
+        }
       }
-      ctx.fillStyle = '#5a3825';
-      ctx.fillRect(ax + effDG / 2, dashY, effDW, 2.5);
-      ctx.font = `800 ${numFs}px ${FONT_FRANKLIN}`;
-      ctx.fillStyle = activeColors[it.row] || '#1e293b';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'top';
-      ctx.fillText(String(it.col), midX, dashY + 4.5);
-      ax += effDW + effDG;
+      rows = [encoded.slice(0, splitAt), encoded.slice(splitAt)];
+    }
+    const twoRows = rows.length === 2;
+    const baseDW = twoRows ? 36 : 38;
+    const baseDG = twoRows ? 7 : 7;
+    const rowYList = twoRows ? [540, 602] : [588];
+    rows.forEach((rowItems, rIdx) => {
+      let effDW = baseDW, effDG = baseDG;
+      const natW = rowItems.length * effDW + Math.max(0, rowItems.length - 1) * effDG;
+      const sc = natW > 270 ? 270 / natW : 1;
+      effDW = Math.max(16, effDW * sc);
+      effDG = Math.max(3, effDG * sc);
+      const numFs = twoRows ? Math.max(12, 20 * sc) : Math.max(12, 23 * sc);
+      const solFs = twoRows ? Math.max(12, 19 * sc) : Math.max(12, 22 * sc);
+      const totalAnsW = rowItems.length * (effDW + effDG);
+      let ax = CARD_W / 2 + 5.5 - totalAnsW / 2;
+      const dashY = rowYList[rIdx];
+      rowItems.forEach(it => {
+        const midX = ax + effDG / 2 + effDW / 2;
+        if (isAnswer) {
+          ctx.font = `700 ${solFs}px ${FONT_FRANKLIN}`;
+          ctx.fillStyle = '#16a34a';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'bottom';
+          ctx.fillText(it.char, midX, dashY - 4);
+        }
+        ctx.fillStyle = '#5a3825';
+        ctx.fillRect(ax + effDG / 2, dashY, effDW, 2.5);
+        ctx.font = `800 ${numFs}px ${FONT_FRANKLIN}`;
+        ctx.fillStyle = activeColors[it.row] || '#1e293b';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'top';
+        ctx.fillText(String(it.col), midX, dashY + 4.5);
+        ax += effDW + effDG;
+      });
     });
     ctx.restore();
 
@@ -241,7 +264,7 @@ const Path2D = globalThis.RecordedPath2D;
     ], themeId, { headerTop: 54 });
 
     const cleaned = cleanLetters(spot);
-    const target = cleaned ? cleaned.slice(0, 10) : 'FRIDGE';
+    const target = cleaned ? cleaned.slice(0, 12) : 'FRIDGE';
     const N = target.length;
     const phoneMap = {
       A: '2', B: '22', C: '222', D: '3', E: '33', F: '333', G: '4', H: '44', I: '444',
@@ -249,10 +272,17 @@ const Path2D = globalThis.RecordedPath2D;
       T: '8', U: '88', V: '888', W: '9', X: '99', Y: '999', Z: '9999'
     };
 
+    const maxRowW = 390;
     let effDW = 42, effDG = 17.5;
-    const natW = N * effDW + (N - 1) * effDG;
-    const sc = natW > 410 ? 410 / natW : 1;
-    effDW = Math.max(18, effDW * sc); effDG = Math.max(4, effDG * sc);
+    const natW = N * effDW + Math.max(0, N - 1) * effDG;
+    const sc = natW > maxRowW ? maxRowW / natW : 1;
+    if (N >= 11) {
+      effDG = 6;
+      effDW = (maxRowW - (N - 1) * effDG) / N;
+    } else {
+      effDW = Math.max(18, effDW * sc);
+      effDG = Math.max(4, effDG * sc);
+    }
     const tapFs = Math.max(12, Math.round(19 * sc * 10) / 10);
     const solFs = Math.max(12, Math.round(16 * sc * 10) / 10);
     const tapLS = N >= 9 ? 0 : (N >= 7 ? 0.5 : 1);
