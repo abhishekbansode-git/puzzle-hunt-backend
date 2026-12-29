@@ -1682,6 +1682,7 @@ function mapHuntClues(rawClues, edition = 'standard') {
   // Assign dynamic puzzles greedily while keeping the remaining words feasible
   const sortedEntries = [...dynamicEntries].sort((a, b) => getLetterCount(b.location) - getLetterCount(a.location));
   const usedIds = new Set(usedStaticIds);
+  const reuseCounts = new Map();
   for (const entry of sortedEntries) {
     const word = entry.location;
     // Prefer keeping current puzzleId if it fits and remains feasible
@@ -1704,8 +1705,15 @@ function mapHuntClues(rawClues, edition = 'standard') {
       }
       if (chosenIdx === -1 && cands.length > 0) chosenIdx = cands[0].i;
     }
-    if (chosenIdx !== -1) {
-      const p = availableDynamic[chosenIdx];
+    let p = chosenIdx !== -1 ? availableDynamic[chosenIdx] : null;
+    if (!p) {
+      // No unused puzzle fits. Reuse the least-used one that does, so an answer is never cut short.
+      p = MASTER_DYNAMIC_PUZZLES
+        .filter(slot => canWordUseSlot(word, slot))
+        .sort((a, b) => (reuseCounts.get(a.puzzleId) || 0) - (reuseCounts.get(b.puzzleId) || 0) || a.maxLen - b.maxLen)[0] || null;
+      if (p) reuseCounts.set(p.puzzleId, (reuseCounts.get(p.puzzleId) || 0) + 1);
+    }
+    if (p) {
       usedIds.add(p.puzzleId);
       entry.__assignedId = p.puzzleId;
       entry.puzzleId = p.puzzleId;

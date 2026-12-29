@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { handleRequest } from '../src/index.js';
+import worker, { handleRequest } from '../src/index.js';
 
 const ENV = { ALLOWED_ORIGINS: 'https://abhishekbansode-git.github.io,https://easter-scavenger-hunt.pages.dev' };
 
@@ -160,6 +160,33 @@ await test('Concurrent standard and easter editions stay isolated', async () => 
   const c23 = await call('/api/preview-card', 'POST', { edition: 'standard', themeId: 1, isAnswer: true, cardIndex: 0, clues: [{ puzzleId: 23, location: 'STOVE', maxLen: 5 }] });
   const c23Letters = c23.data.card.ops.filter(op => op[0] === 'ft' && op[3] > 600 && /^[A-Z]$/.test(op[1])).map(op => op[1]);
   assert.equal(new Set(c23Letters).size, c23Letters.length);
+});
+
+await test('Two long names are never cut short', async () => {
+  const init = await call('/api/init?edition=easter');
+  const clues = init.data.clues;
+  clues[15].location = 'Bathroom Mirror';
+  clues[9].location = 'Laundry Basket';
+  const r = await call('/api/map', 'POST', { edition: 'easter', clues });
+  for (const c of r.data.activeClues) {
+    if (!c.isStatic) assert.ok(c.location.replace(/[^a-z]/gi, '').length <= c.maxLen, `${c.location} does not fit puzzle ${c.puzzleId}`);
+  }
+});
+
+await test('Rate limit returns 429 with CORS, blocks listed IPs, and fails open', async () => {
+  const origin = 'https://easter-scavenger-hunt.pages.dev';
+  const req = (ip, method = 'GET') => new Request('https://api.test/api/health', { method, headers: { Origin: origin, 'CF-Connecting-IP': ip } });
+  const counts = {};
+  const env = { ...ENV, BLOCKED_IPS: '192.0.2.9', RATE_LIMITER: { limit: async ({ key }) => ({ success: (counts[key] = (counts[key] || 0) + 1) <= 3 }) } };
+  const codes = [];
+  let last;
+  for (let i = 0; i < 5; i++) { last = await worker.fetch(req('192.0.2.1'), env); codes.push(last.status); }
+  assert.deepEqual(codes, [200, 200, 200, 429, 429]);
+  assert.equal(last.headers.get('Access-Control-Allow-Origin'), origin);
+  assert.equal((await worker.fetch(req('192.0.2.1', 'OPTIONS'), env)).status, 204);
+  assert.equal((await worker.fetch(req('192.0.2.2'), env)).status, 200);
+  assert.equal((await worker.fetch(req('192.0.2.9'), env)).status, 403);
+  assert.equal((await worker.fetch(req('192.0.2.1'), { ...ENV, RATE_LIMITER: { limit: async () => { throw new Error('down'); } } })).status, 200);
 });
 
 console.log(`\nALL ${passed} BACKEND TESTS PASSED`);

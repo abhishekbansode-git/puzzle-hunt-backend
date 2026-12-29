@@ -222,7 +222,30 @@ export async function handleRequest(request, env = {}) {
   }
 }
 
+/**
+ * BLOCKED_IPS is an optional comma-separated secret. RATE_LIMITER is set in wrangler.toml.
+ * If the limiter is missing or fails, requests are allowed so buyers are not locked out.
+ */
+export async function checkAccess(request, env = {}) {
+  if (request.method === 'OPTIONS') return null;
+  const ip = request.headers.get('CF-Connecting-IP') || '';
+  if (!ip) return null;
+  const blocked = String(env.BLOCKED_IPS || '').split(',').map(s => s.trim()).filter(Boolean);
+  if (blocked.includes(ip)) return jsonResponse({ ok: false, error: 'Access blocked' }, 403, request, env);
+  if (env.RATE_LIMITER) {
+    try {
+      const { success } = await env.RATE_LIMITER.limit({ key: ip });
+      if (!success) return jsonResponse({ ok: false, error: 'Too many requests. Please wait a minute.' }, 429, request, env);
+    } catch (err) {
+      console.error('Rate limiter unavailable', err);
+    }
+  }
+  return null;
+}
+
 export default {
-  fetch: handleRequest
+  async fetch(request, env) {
+    return (await checkAccess(request, env)) || handleRequest(request, env);
+  }
 };
 
