@@ -90,7 +90,7 @@ await test('Clue 16 emits 1 recorded offscreen sub-canvas', async () => {
   });
   assert.equal(r.status, 200);
   assert.equal(r.data.card.subs.length, 1);
-  assert.equal(r.data.card.subs[0].w, 1000);
+  assert.equal(r.data.card.subs[0].w, 1800);
 });
 
 await test('Clue 7 emits tinted maze draw op', async () => {

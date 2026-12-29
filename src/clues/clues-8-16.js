@@ -878,7 +878,7 @@ const Path2D = globalThis.RecordedPath2D;
     }
   }
 
-  // CLUE 16 (puzzleId 16 -> renderClue16): Candy Christmas Strip Puzzle (offscreen 1000x1000 canvas!)
+  // CLUE 16 (puzzleId 16 -> renderClue16): Candy Christmas Strip Puzzle (offscreen 1800x1800 canvas for >=300 PPI on A4)
   async function drawClue16(ctx, spot, isAnswer, themeId, clueNum) {
     const { FONT_CANDY, drawClueHeader, cleanLetters, loadImage, drawTrackedText } = H();
     drawClueHeader(ctx, clueNum || 16, ['Cut out pieces, fit them in place,', 'solve the puzzle to continue the race!'], themeId);
@@ -886,26 +886,27 @@ const Path2D = globalThis.RecordedPath2D;
     const cleaned = cleanLetters(spot);
     const word = (cleaned ? cleaned.slice(0, 6) : 'PILLOW').toUpperCase();
     const puzzleSize = 321, count = 10, dashWidth = 1.4, dashLen = 5.5, dashGap = 3.5, dashColor = '#1a2e2b', stripScale = 0.76;
+    const SUB = 1800, k = SUB / 1000;
     let fontColor = 'rgb(206, 138, 109)', imagePath = 'assets/graphics/clue16/clue16_design1.webp';
     if (themeId === 2) { fontColor = 'rgb(88, 88, 88)'; imagePath = 'assets/graphics/clue16/clue16_design2.webp'; }
     else if (themeId === 4) { fontColor = '#66b8ae'; imagePath = 'assets/graphics/clue16/clue16_design4.webp'; }
 
     const bgImg = await loadImage(imagePath);
-    const art = ctx.__createSubCanvas(1000, 1000);
+    const art = ctx.__createSubCanvas(SUB, SUB);
     try {
       const actx = art.getContext('2d');
       actx.fillStyle = '#ffffff';
-      actx.fillRect(0, 0, 1000, 1000);
-      actx.drawImage(bgImg, 0, 0, 1000, 1000);
+      actx.fillRect(0, 0, SUB, SUB);
+      actx.drawImage(bgImg, 0, 0, SUB, SUB);
       actx.fillStyle = fontColor;
-      actx.font = `400 316px ${FONT_CANDY}`;
+      actx.font = `400 ${316 * k}px ${FONT_CANDY}`;
       actx.textBaseline = 'middle';
-      drawTrackedText(actx, word, 499, 500, 12, 'center');
+      drawTrackedText(actx, word, 499 * k, 500 * k, 12 * k, 'center');
 
       ctx.save();
       if (isAnswer) {
         const sx = 240 - puzzleSize / 2, sy = 237;
-        ctx.drawImage(art, 0, 0, 1000, 1000, sx, sy, puzzleSize, puzzleSize);
+        ctx.drawImage(art, 0, 0, SUB, SUB, sx, sy, puzzleSize, puzzleSize);
         ctx.strokeStyle = dashColor; ctx.lineWidth = dashWidth; ctx.lineCap = 'butt';
         ctx.setLineDash([dashLen, dashGap]);
         ctx.beginPath();
@@ -927,12 +928,12 @@ const Path2D = globalThis.RecordedPath2D;
         ];
         const stripW = (puzzleSize / count) * stripScale;
         const stripH = puzzleSize * stripScale;
-        const sliceW = 1000 / count;
+        const sliceW = SUB / count;
         strips.forEach(s => {
           ctx.save();
           ctx.translate(s.cx, s.cy);
           ctx.rotate((s.angle * Math.PI) / 180);
-          ctx.drawImage(art, s.slice * sliceW, 0, sliceW, 1000, -stripW / 2, -stripH / 2, stripW, stripH);
+          ctx.drawImage(art, s.slice * sliceW, 0, sliceW, SUB, -stripW / 2, -stripH / 2, stripW, stripH);
           ctx.strokeStyle = dashColor; ctx.lineWidth = dashWidth; ctx.lineCap = 'butt';
           ctx.setLineDash([dashLen, dashGap]);
           ctx.strokeRect(-stripW / 2 + dashWidth / 2, -stripH / 2 + dashWidth / 2, stripW - dashWidth, stripH - dashWidth);

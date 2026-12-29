@@ -185,16 +185,16 @@ export const ASSET_DIMS = {
     529
   ],
   "assets/graphics/clue16/clue16_design1.webp": [
-    1000,
-    1000
+    1800,
+    1800
   ],
   "assets/graphics/clue16/clue16_design2.webp": [
-    1000,
-    1000
+    1800,
+    1800
   ],
   "assets/graphics/clue16/clue16_design4.webp": [
-    1000,
-    1000
+    1800,
+    1800
   ],
   "assets/graphics/clue18.webp": [
     344,
