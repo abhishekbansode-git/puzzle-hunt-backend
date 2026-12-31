@@ -15,7 +15,7 @@ const Path2D = globalThis.RecordedPath2D;
     const target = cleaned ? cleaned.slice(0, 10) : 'CUPBOARD';
     const numLetters = target.length;
 
-    const maxAvailW = 410;
+    const maxAvailW = 365;
     let effDashW = 43.5, effDashGap = 8.5;
     const natTotalW = numLetters * effDashW + (numLetters - 1) * effDashGap;
     let sc = 1.0;
