@@ -327,13 +327,14 @@ globalThis.RecordedPath2D = RecordedPath2D;
       if (includeGift) rows.push({ label: 'GIFT LOCATION-', val: giftLead });
       return rows;
     };
+    // Reserve space above bottom borders and corner artwork so long 24-stop wrapped names never collide or clip.
+    const safeBottom = themeId === 3 ? 550 : (themeId === 1 ? 560 : 616);
     if (!isTwoCol) {
-      ctx.__emit(['hor', buildRows(1, count, true), null, textWidth, listTop, linePx, rowGap, colGap, false, CARD_W]);
+      ctx.__emit(['hor', buildRows(1, count, true), null, textWidth, listTop, linePx, rowGap, colGap, false, CARD_W, safeBottom]);
     } else {
       const half = Math.ceil((count + 1) / 2);
       const colW = (textWidth - colGap) / 2;
-      ctx.__emit(['hor', buildRows(1, half, false), textLeft, colW, listTop, linePx, rowGap, colGap, true, CARD_W]);
-      ctx.__emit(['hor', buildRows(half + 1, count, true), textLeft + colW + colGap, colW, listTop, linePx, rowGap, colGap, true, CARD_W]);
+      ctx.__emit(['hor', buildRows(1, half, false), textLeft, colW, listTop, linePx, rowGap, colGap, true, CARD_W, safeBottom, buildRows(half + 1, count, true)]);
     }
     ctx.restore();
   }
