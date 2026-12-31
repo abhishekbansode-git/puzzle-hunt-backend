@@ -1033,8 +1033,8 @@ export const ASSET_DIMS = {
     569
   ],
   "assets/graphics/theme3/8(1).webp": [
-    233,
-    214
+    400,
+    367
   ],
   "assets/graphics/theme3/8.webp": [
     665,

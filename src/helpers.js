@@ -128,8 +128,10 @@ globalThis.RecordedPath2D = RecordedPath2D;
     ctx.drawImage(img, cx - dw / 2, cy - dh / 2, dw, dh);
   }
 
-  function drawTrackedText(ctx, text, x, y, tracking, align = 'center') {
-    ctx.__emit(['tt', String(text || ''), x, y, tracking, align]);
+  function drawTrackedText(ctx, text, x, y, tracking, align = 'center', maxW = 0) {
+    const op = ['tt', String(text || ''), x, y, tracking, align];
+    if (maxW > 0) op.push(maxW);
+    ctx.__emit(op);
   }
 
   // Safari 15-safe rounded rectangles using quadraticCurveTo

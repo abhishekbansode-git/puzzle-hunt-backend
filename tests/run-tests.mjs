@@ -205,5 +205,14 @@ await test('Bathroom Cabinet (15 letters w/ repeats) fits Easter and upgraded ca
   assert.equal(byId[19], 12);
 });
 
+await test('Damaged clue entries return 400, not 500', async () => {
+  for (const path of ['/api/map', '/api/preview-card', '/api/render-deck']) {
+    for (const clues of [[null], ['Sofa'], [[]]]) {
+      const r = await call(path, 'POST', { edition: 'easter', clues });
+      assert.equal(r.status, 400, `${path} ${JSON.stringify(clues)}`);
+    }
+  }
+});
+
 console.log(`\nALL ${passed} BACKEND TESTS PASSED`);
 

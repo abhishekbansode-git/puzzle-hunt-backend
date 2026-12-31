@@ -777,14 +777,16 @@ const Path2D = globalThis.RecordedPath2D;
     });
     ctx.restore();
 
+    // Long answers use the full card width, so shrink the corner pictures to keep them off the writing lines.
+    const smallArt = letters.length > 5;
     if (themeId === 1) {
       const [lImg, rImg] = await Promise.all([loadImage('assets/graphics/theme1/3.webp'), loadImage('assets/graphics/theme1/10.webp')]);
-      drawImgByBox(ctx, lImg, { left: -16, bottom: 8, width: 144 });
-      drawImgByBox(ctx, rImg, { right: 3, bottom: 12, width: 84 });
+      drawImgByBox(ctx, lImg, { left: smallArt ? -8 : -16, bottom: 8, width: smallArt ? 96 : 144 });
+      drawImgByBox(ctx, rImg, { right: 3, bottom: 12, width: smallArt ? 52 : 84 });
     } else if (themeId === 3) {
       const [lImg, rImg] = await Promise.all([loadImage('assets/graphics/theme3/15.webp'), loadImage('assets/graphics/theme3/9.webp')]);
-      drawImgByBox(ctx, lImg, { left: 1, bottom: 2, width: 137 });
-      drawImgByBox(ctx, rImg, { right: 9, bottom: 4, width: 60 });
+      drawImgByBox(ctx, lImg, { left: 1, bottom: 2, width: smallArt ? 100 : 137 });
+      drawImgByBox(ctx, rImg, { right: 9, bottom: 4, width: smallArt ? 40 : 60 });
     }
   }
 
@@ -901,7 +903,7 @@ const Path2D = globalThis.RecordedPath2D;
       actx.fillStyle = fontColor;
       actx.font = `400 ${316 * k}px ${FONT_CANDY}`;
       actx.textBaseline = 'middle';
-      drawTrackedText(actx, word, 499 * k, 500 * k, 12 * k, 'center');
+      drawTrackedText(actx, word, 499 * k, 500 * k, 12 * k, 'center', 1620);
 
       ctx.save();
       if (isAnswer) {

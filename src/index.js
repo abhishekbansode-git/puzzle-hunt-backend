@@ -96,6 +96,9 @@ function validateCluesInput(clues) {
   if (!Array.isArray(clues) || clues.length > MAX_CLUES) {
     throw new Error(`Invalid parameter: clues must be an array of at most ${MAX_CLUES} items`);
   }
+  if (clues.some(c => !c || typeof c !== 'object' || Array.isArray(c))) {
+    throw new Error('Invalid parameter: each clue must be an object');
+  }
   return clues;
 }
 
