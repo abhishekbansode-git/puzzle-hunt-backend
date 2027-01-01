@@ -332,7 +332,8 @@ globalThis.RecordedPath2D = RecordedPath2D;
     if (!isTwoCol) {
       ctx.__emit(['hor', buildRows(1, count, true), null, textWidth, listTop, linePx, rowGap, colGap, false, CARD_W, safeBottom]);
     } else {
-      const half = Math.ceil((count + 1) / 2);
+      // Keep up to 13 rows (Clues 1–13, same as a full 24-clue page) in column 1, remaining in column 2.
+      const half = count > 24 ? Math.ceil((count + 1) / 2) : 13;
       const colW = (textWidth - colGap) / 2;
       ctx.__emit(['hor', buildRows(1, half, false), textLeft, colW, listTop, linePx, rowGap, colGap, true, CARD_W, safeBottom, buildRows(half + 1, count, true)]);
     }
