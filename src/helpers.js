@@ -28,30 +28,36 @@ globalThis.RecordedPath2D = RecordedPath2D;
   const FONT_CANDY = "'Candy Christmas', cursive, sans-serif";
 
   // Exact Design 2 Egg Border slots (from old/v1/index.html)
-  const EGG_BORDER_SLOTS = [
-    { x: 19.3, y: 1.5, rot: 75, scale: 1 },
-    { x: 41.5, y: 1.0, rot: -90, scale: 1 },
-    { x: 59.9, y: 1.3, rot: 93, scale: 1 },
-    { x: 81.0, y: 1.0, rot: -86, scale: 1 },
-    { x: 98.8, y: 3.7, rot: -142, scale: 1 },
-    { x: 98.1, y: 17.8, rot: 137, scale: 1 },
-    { x: 98.8, y: 33.7, rot: -39, scale: 1 },
-    { x: 98.8, y: 49.6, rot: -159, scale: 1 },
-    { x: 98.1, y: 66.7, rot: 35, scale: 1 },
-    { x: 97.7, y: 81.1, rot: 142, scale: 1 },
-    { x: 98.4, y: 96.0, rot: -152, scale: 1 },
-    { x: 81.0, y: 98.9, rot: -90, scale: 1 },
-    { x: 59.5, y: 99.2, rot: 96, scale: 1 },
-    { x: 42.2, y: 98.7, rot: -90, scale: 1 },
-    { x: 19.7, y: 99.4, rot: 81, scale: 1 },
-    { x: 1.6, y: 96.3, rot: 151, scale: 1 },
-    { x: 2.6, y: 80.9, rot: -142, scale: 1 },
-    { x: 2.6, y: 66.9, rot: -27, scale: 1 },
-    { x: 1.3, y: 50.1, rot: 157, scale: 1 },
-    { x: 2.3, y: 34.0, rot: 38, scale: 1 },
-    { x: 3.0, y: 17.4, rot: -154, scale: 1 },
-    { x: 1.6, y: 3.9, rot: 143, scale: 1 }
-  ];
+  // Symmetrical Design 2 egg border slots (mirrored across X=50% and Y=50% with flipped stripes)
+  const EGG_BORDER_SLOTS = (() => {
+    const mirror = (x, y, rot, sx = 1, sy = 1, scale = 1) => ({ x, y, rot, sx, sy, scale });
+    const slots = [];
+    const topLeft = [
+      { x: 19.5, y: 1.2, rot: 80, scale: 1 },
+      { x: 41.0, y: 1.2, rot: -90, scale: 1 }
+    ];
+    for (const s of topLeft) {
+      slots.push(mirror(s.x, s.y, s.rot, 1, 1, s.scale));
+      slots.push(mirror(100 - s.x, s.y, -s.rot, -1, 1, s.scale));
+      slots.push(mirror(s.x, 100 - s.y, -s.rot, 1, -1, s.scale));
+      slots.push(mirror(100 - s.x, 100 - s.y, s.rot, -1, -1, s.scale));
+    }
+    const sideUpperLeft = [
+      { x: 1.5, y: 3.8, rot: 143, scale: 1 },
+      { x: 1.8, y: 17.6, rot: -145, scale: 1 },
+      { x: 1.5, y: 33.8, rot: 38, scale: 1 }
+    ];
+    for (const s of sideUpperLeft) {
+      slots.push(mirror(s.x, s.y, s.rot, 1, 1, s.scale));
+      slots.push(mirror(100 - s.x, s.y, -s.rot, -1, 1, s.scale));
+      slots.push(mirror(s.x, 100 - s.y, -s.rot, 1, -1, s.scale));
+      slots.push(mirror(100 - s.x, 100 - s.y, s.rot, -1, -1, s.scale));
+    }
+    // Horizontal midline egg mirrored left to right only.
+    slots.push(mirror(1.4, 50.0, 158, 1, 1, 1));
+    slots.push(mirror(98.6, 50.0, -158, -1, 1, 1));
+    return slots;
+  })();
 
   // Exact Design 2 egg mapping per puzzleId (from old/v1/index.html)
   const THEME2_CLUE_EGGS = {
@@ -175,6 +181,7 @@ globalThis.RecordedPath2D = RecordedPath2D;
       ctx.save();
       ctx.translate(cx, cy);
       ctx.rotate((slot.rot * Math.PI) / 180);
+      if (slot.sx !== 1 || slot.sy !== 1) ctx.scale(slot.sx, slot.sy);
       drawImgContain(ctx, img, 0, 0, w, h);
       ctx.restore();
     }
