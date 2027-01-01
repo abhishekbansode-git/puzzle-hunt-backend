@@ -190,7 +190,8 @@ export async function handleRequest(request, env = {}) {
       const active = mapped.activeClues;
       if (!active.length) return jsonResponse({ ok: false, error: 'No active clues provided.' }, 400, request, env);
 
-      const pageSpecs = [{ type: 'intro1', activeClues: active }, { type: 'intro2' }];
+      const horVersion = body.horVersion === 2 ? 2 : 1;
+      const pageSpecs = [{ type: 'intro1', activeClues: active, horVersion }, { type: 'intro2' }];
       active.forEach((item, idx) => {
         pageSpecs.push({
           type: 'clue',

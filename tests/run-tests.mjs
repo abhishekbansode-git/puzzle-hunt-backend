@@ -214,5 +214,21 @@ await test('Damaged clue entries return 400, not 500', async () => {
   }
 });
 
+await test('Host Guide negotiates hor format for legacy and v2 clients', async () => {
+  const init = await call('/api/init?edition=easter');
+  const legacy = await call('/api/render-deck', 'POST', { edition: 'easter', themeId: 2, isAnswer: false, clues: init.data.clues });
+  const legacyHors = legacy.data.pages[0].ops.filter(o => o[0] === 'hor');
+  assert.equal(legacyHors.length, 2, 'Legacy client must receive 2 separate hor ops');
+  assert.equal(legacyHors[0][1].length, 13);
+  assert.equal(legacyHors[1][1].length, 12);
+  assert.ok(legacyHors[1][1].some(r => r.label === 'GIFT LOCATION-'));
+
+  const v2 = await call('/api/render-deck', 'POST', { edition: 'easter', themeId: 2, isAnswer: false, horVersion: 2, clues: init.data.clues });
+  const v2Hors = v2.data.pages[0].ops.filter(o => o[0] === 'hor');
+  assert.equal(v2Hors.length, 1, 'v2 client must receive 1 paired hor op');
+  assert.equal(v2Hors[0][1].length, 13);
+  assert.equal(v2Hors[0][11].length, 12);
+});
+
 console.log(`\nALL ${passed} BACKEND TESTS PASSED`);
 

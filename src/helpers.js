@@ -252,7 +252,7 @@ globalThis.RecordedPath2D = RecordedPath2D;
     ctx.restore();
   }
 
-  async function drawHidingOrder(ctx, activeClues, themeId) {
+  async function drawHidingOrder(ctx, activeClues, themeId, horVersion = 1) {
     await drawBorderForPage(ctx, 'intro1', themeId, 0, 0);
 
     const count = activeClues.length > 0 ? activeClues.length : 12;
@@ -335,7 +335,15 @@ globalThis.RecordedPath2D = RecordedPath2D;
       // Keep up to 13 rows (Clues 1–13, same as a full 24-clue page) in column 1, remaining in column 2.
       const half = count > 24 ? Math.ceil((count + 1) / 2) : 13;
       const colW = (textWidth - colGap) / 2;
-      ctx.__emit(['hor', buildRows(1, half, false), textLeft, colW, listTop, linePx, rowGap, colGap, true, CARD_W, safeBottom, buildRows(half + 1, count, true)]);
+      const leftRows = buildRows(1, half, false);
+      const rightRows = buildRows(half + 1, count, true);
+      if (horVersion >= 2) {
+        ctx.__emit(['hor', leftRows, textLeft, colW, listTop, linePx, rowGap, colGap, true, CARD_W, safeBottom, rightRows]);
+      } else {
+        // Legacy tabs without horVersion=2 ignore rightRows, so send two separate hor ops.
+        ctx.__emit(['hor', leftRows, textLeft, colW, listTop, linePx, rowGap, colGap, true, CARD_W]);
+        ctx.__emit(['hor', rightRows, textLeft + colW + colGap, colW, listTop, linePx, rowGap, colGap, true, CARD_W]);
+      }
     }
     ctx.restore();
   }
@@ -434,7 +442,7 @@ export async function recordCard(pageSpec, themeId, isAnswer, edition = 'standar
   const ctx = rec.ctx;
   ctx.__edition = edition;
   if (pageSpec.type === 'intro1') {
-    await globalThis.PureCanvasHelpers.__drawHidingOrder(ctx, pageSpec.activeClues, themeId);
+    await globalThis.PureCanvasHelpers.__drawHidingOrder(ctx, pageSpec.activeClues, themeId, pageSpec.horVersion || 1);
   } else if (pageSpec.type === 'intro2') {
     await globalThis.PureCanvasHelpers.__drawHappyEaster(ctx, themeId);
   } else {
