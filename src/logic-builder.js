@@ -1675,7 +1675,11 @@ function mapHuntClues(rawClues, edition = 'standard') {
       c.isStatic = true;
     } else {
       c.isStatic = false;
-      dynamicEntries.push(c);
+      if (getLetterCount(c.location) === 0) {
+        c.selectedForHunt = false;
+      } else {
+        dynamicEntries.push(c);
+      }
     }
   }
 
@@ -1726,6 +1730,7 @@ function mapHuntClues(rawClues, edition = 'standard') {
 
   const activeClues = clues.filter(c => {
     if (c.disabled) return false;
+    if (getLetterCount(c.location) === 0) return false;
     return c.isStatic ? (c.staticChecked !== false) : !!c.selectedForHunt;
   });
   return { edition: isEaster ? 'easter' : 'standard', clues, activeClues };

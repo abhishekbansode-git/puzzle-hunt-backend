@@ -230,5 +230,30 @@ await test('Host Guide negotiates hor format for legacy and v2 clients', async (
   assert.equal(v2Hors[0][11].length, 12);
 });
 
+await test('Easter empty static rows are dropped and removeAll rejects export', async () => {
+  const init = await call('/api/init?edition=easter');
+  // removeTV (stale isStatic/selectedForHunt sent by older client)
+  const tvClues = init.data.clues.map(c => c.location.toUpperCase() === 'TELEVISION' ? { ...c, location: '', isStatic: true, selectedForHunt: true } : c);
+  const tvMap = await call('/api/map', 'POST', { edition: 'easter', clues: tvClues });
+  assert.equal(tvMap.status, 200);
+  assert.equal(tvMap.data.activeClues.length, 23);
+  const tvDeck = await call('/api/render-deck', 'POST', { edition: 'easter', themeId: 2, isAnswer: true, horVersion: 2, clues: tvClues });
+  assert.equal(tvDeck.status, 200);
+  assert.equal(tvDeck.data.totalPages, 25);
+  assert.ok(!JSON.stringify(tvDeck.data.pages[0]).includes('Location 4'));
+
+  // removeSix
+  const sixSet = new Set(['TELEVISION', 'FRIDGE', 'COUCH', 'DINING TABLE', 'DOOR', 'SINK']);
+  const sixClues = init.data.clues.map(c => sixSet.has(c.location.toUpperCase()) ? { ...c, location: '', isStatic: true, selectedForHunt: true } : c);
+  const sixMap = await call('/api/map', 'POST', { edition: 'easter', clues: sixClues });
+  assert.equal(sixMap.status, 200);
+  assert.equal(sixMap.data.activeClues.length, 18);
+
+  // removeAll
+  const allEmpty = init.data.clues.map(c => ({ ...c, location: '', isStatic: true, selectedForHunt: true }));
+  const emptyDeck = await call('/api/render-deck', 'POST', { edition: 'easter', themeId: 2, isAnswer: false, clues: allEmpty });
+  assert.equal(emptyDeck.status, 400);
+});
+
 console.log(`\nALL ${passed} BACKEND TESTS PASSED`);
 
